@@ -824,10 +824,7 @@
     "sidebar.selectable": "Auswählbar",
     "sidebar.color": "Farbe",
     "ui.page.documentation.9e9cf3": "Dokumentation",
-    "ui.page.in.this.guide.fec75f": "In diesem Ratgeber",
     "ui.page.documentation.sections.05ee4a": "Dokumentationsabschnitte",
-    "ui.page.learn.to.design.with.kercad.527e8b": "kerCAD-Benutzerhandbuch",
-    "ui.page.find.user.guides.tutorials.and.resources.for.lea.d0ae27": "Richte kerCAD ein, organisiere Projekte, modelliere in 3D, erstelle Skizzen und bereite angeleitete Aufgaben vor.",
     "ui.layout.kercad.parametric.cad.for.learning.9bfd81": "kerCAD – Parametrisches CAD zum Lernen",
     "ui.layout.local.open.source.parametric.cad.editor.designed.e15816": "Lokaler, quelloffener parametrischer CAD-Editor für den Bildungsbereich.",
     "ui.page.solicitud.de.migracion.invalida.741d9b": "Ungültige Migrationsanfrage.",
@@ -1594,7 +1591,8 @@
     "package.invalidStep": "Die eingebettete STEP-Datei ist ungültig.",
     "package.stepIntegrity": "Die Integritätsprüfung der eingebetteten STEP-Geometrie ist fehlgeschlagen.",
     "package.stepLimit": "Die STEP-Geometrie überschreitet die Grenze von 128 MB.",
-    "package.stepExportFailed": "STEP-Geometrie konnte nicht eingebettet werden: {reason}"
+    "package.stepExportFailed": "STEP-Geometrie konnte nicht eingebettet werden: {reason}",
+    "documentation.toolbarGroupImage": "Werkzeuggruppe {group}"
   },
   "content": {
     "tutorial": {
@@ -1929,12 +1927,12 @@
             {
               "id": "project-manage",
               "title": "Öffnen, bearbeiten und duplizieren",
-              "content": "Öffne die Projektkachel, um weiterzuarbeiten. Über ihre Aktionen kannst du das Projekt umbenennen, duplizieren, exportieren oder löschen. Ein Duplikat ist eigenständig. Ist eine gemeinsame Bibliothek verfügbar, öffnet sich ein geteiltes Projekt als lokale Kopie. Änderungen müssen ausdrücklich veröffentlicht werden.\n\n[Geteilte Projekte](https://github.com/pgilfernandez/kerCAD/blob/main/docs/shared-projects.md)"
+              "content": "Öffne die Projektkachel, um weiterzuarbeiten."
             },
             {
               "id": "project-import",
               "title": "Importieren",
-              "content": "Wähle **Importieren** und wähle eine Datei aus oder ziehe sie in den Dialog. In der Bibliothek entsteht ein lokales Projekt. Im Editor kannst du ein kerCAD-Projekt separat öffnen oder seine Objekte zum aktuellen Entwurf hinzufügen.\n\n| Datei | Ergebnis |\n| --- | --- |\n| .kercad, kompatible .json | Bearbeitbares Projekt mit seiner parametrischen Struktur. |\n| .step, .stp | CAD-Volumenkörper, den du mit weiteren Operationen bearbeiten kannst. |\n| .stl, .obj | Referenznetz zum Nachzeichnen oder Vergleichen. |\n| .svg | Vektorzeichnung, die aus der 3D-Ansicht als Skizze mit Extrusion importiert wird. |\n| .jpg, .jpeg, .png | Ebenes Referenzbild, das du verschieben, drehen und skalieren kannst. |"
+              "content": "| Datei | Ergebnis |\n| --- | --- |\n| .kercad, kompatible .json | Bearbeitbares Projekt mit seiner parametrischen Struktur. |\n| .step, .stp | CAD-Volumenkörper, den du mit weiteren Operationen bearbeiten kannst. |\n| .stl, .obj | Referenznetz zum Nachzeichnen oder Vergleichen. |\n| .svg | Vektorzeichnung, die aus der 3D-Ansicht als Skizze mit Extrusion importiert wird. |\n| .jpg, .jpeg, .png | Ebenes Referenzbild, das du verschieben, drehen und skalieren kannst. |"
             },
             {
               "id": "project-export",
@@ -1961,7 +1959,7 @@
             {
               "id": "manipulators",
               "title": "Manipulatoren",
-              "content": "Die verfügbaren Griffe hängen von der Auswahl ab. Du kannst sie über die Kontextsteuerung einblenden.\n\n#### Verschieben und drehen\nZiehe einen Pfeil, um entlang einer Achse zu verschieben. X ist rot, Y grün und Z blau. Die temporäre Bemaßung zeigt die Strecke seit Beginn des Ziehens. Ziehe einen Bogen, um um den Ursprung des ausgewählten Elements zu drehen. Genaue Koordinaten und Winkel kannst du in den Eigenschaften eingeben.\n\n#### Skalieren\nZiehe einen rautenförmigen Eckgriff. Die gegenüberliegende Ecke bleibt fest. Halte die **Umschalttaste** für proportionale Skalierung. Die temporären Maße X, Y und Z geben die Größe des Begrenzungsrahmens an. In einer exakten Seitenansicht wird das Maß entlang der Kameraachse ausgeblendet, solange es unverändert bleibt.\n\n#### Parameter und Verformung\nÄndere etwa die Breite, den Verrundungsradius oder die Extrusionslänge über einen Griff. Nachfolgende Operationen werden neu berechnet. Ein Verjüngungswinkel macht geeignete Extrusionen enger oder weiter. Bei elliptischen Querschnitten kannst du die beiden Abmessungen getrennt verändern."
+              "content": "Die verfügbaren Griffe hängen von der Auswahl ab. Du kannst sie über die Kontextsteuerung einblenden."
             },
             {
               "id": "numeric-fields",
@@ -1976,7 +1974,7 @@
             {
               "id": "modeling-tools",
               "title": "3D-Werkzeuge",
-              "content": "#### Verlauf und Zwischenablage\nMache Änderungen rückgängig oder stelle sie wieder her. Kopiere, füge ein oder dupliziere Objekte und Operationen. Prüfe vor dem Löschen die ausgewählte Ebene im Baum. Kontrolliere das Ergebnis, wenn du abhängige Operationen umsortierst.\n\n#### Erstellen\nFüge eine Form hinzu und ändere ihre Parameter in den Eigenschaften.\n\n| Form | Wichtige Parameter |\n| --- | --- |\n| Quader und abgerundeter Quader | Breite, Tiefe, Höhe und gegebenenfalls Eckenradius. |\n| Zylinder und Rohr | Radius und Höhe. Beim Rohr Wandstärke und je nach Variante ein elliptischer Querschnitt. |\n| Kegel und Pyramide | Grundfläche, Höhe und oberer Radius. |\n| Polygonprisma | Profilgröße, Seitenzahl und Höhe. |\n| Keil, Dach und Runddach | Breite, Tiefe und Profilhöhe. |\n| Torus | Hauptradius, Rohrradius, je nach Variante Ellipse oder Umlaufwinkel. |\n| Kugel und Halbkugel | Radius, getrennte Abmessungen im Ellipsoidmodus und Höhe der Halbkugel. |\n| Extrudierter Text | Text, Schrift, Stil, Größe, Abstand, Ausrichtung und Extrusionshöhe. |\n| Platonischer Körper | Typ und Größe. Tetraeder, Würfel, Oktaeder, Dodekaeder oder Ikosaeder. |\n| Zahnrad | Außengröße, Höhe, Zahnzahl, Zahntiefe und Bohrungsradius. |\n\nErstelle eine Skizze für ein Profil oder einen Pfad. Schließe Profile zur Bildung eines Körpers. Verwende für eine Extrusion entlang eines Pfads getrennte Skizzen für Querschnitt und Pfad.\n\n#### Ändern\n- **Fase oder Verrundung.** Wähle Kanten und gib Fasengröße oder Radius an.\n- **Extrusion, Rotation und Pfadextrusion.** Extrudiere ein geschlossenes Profil oder eine Fläche, drehe ein Profil um eine Achse oder folge einem getrennten Pfad. Je nach Operation entsteht ein Körper oder Material wird hinzugefügt beziehungsweise entfernt.\n- **Aushöhlen.** Stelle die Wandstärke ein und wähle die Flächen, die offen bleiben sollen.\n- **Spiegelung und Muster.** Spiegle an einer Ebene oder Fläche und behalte bei Bedarf das Original. Wiederhole entlang einer Richtung oder um eine Achse und definiere Anzahl, Abstand oder Winkel.\n- **Boolesche Operationen.** Vereinigung verbindet das Material, Differenz zieht den zweiten Körper ab und Schnittmenge behält das gemeinsame Volumen.\n\n#### Hilfen und Anmerkungen\nDie Schnittansicht zeigt das Innere. Lege die Arbeitsebene auf eine geeignete Fläche, setze die globale Ebene zurück oder setze die Auswahl auf der aktiven Ebene ab. Passe den Rasterfang an. Richte am zuletzt gewählten Element oder am Begrenzungsrahmen der Gruppe aus. Pro Achse stehen Minimum, Mitte und Maximum zur Wahl.\n\nEin Längenmaß verbindet zwei Punkte. Blende den Wert ein oder aus und wähle Linienart und Endmarken für Bemaßung, Pfeil oder Hilfslinie. Ergänze Winkelmaße, Texte oder kreisförmige, elliptische und rechteckige Markierungen. Über die Verwaltungswerkzeuge erreichst du Dateifunktionen und Einstellungen."
+              "content": ""
             }
           ]
         },
@@ -1993,7 +1991,7 @@
             {
               "id": "sketch-tools",
               "title": "Skizzenwerkzeuge",
-              "content": "#### Zeichnen\nZeichne Linienzüge, Bézierkurven, Rechtecke aus gegenüberliegenden Ecken oder aus Mitte und Ecke sowie Rechtecke mit abgerundeten Ecken. Ergänze Kreise, Kreisbögen über ihren Mittelpunkt, Ellipsen, regelmäßige Vielecke und gerade oder gebogene Schlitze. Freihandlinien lassen sich glätten. Auch Text kann zur Geometrie gehören.\n\n#### Punkte und Pfade bearbeiten\nEcken erlauben einen Knick. Unabhängige Tangentengriffe lassen sich einzeln einstellen. Symmetrische Griffe bleiben ausgerichtet und gleich lang. Automatische Glättung berechnet die Tangenten. Wandle einen Pfad in Konstruktionsgeometrie um, füge Knoten ein, verbinde oder vereinige Enden, entferne Knoten mit Neuverbindung oder vereinfache, trenne und trimme Pfade. Verlauf und Zwischenablage wirken auf die aktuelle Skizze.\n\n#### Anmerkungen und SVG-Import\nErgänze Längen- und Winkelmaße, Pfeile, Linien, Text und Markierungen. Anmerkungen erläutern die Skizze. Zwangsbedingungen steuern ihre Geometrie. Importiere eine bearbeitbare SVG-Datei und prüfe Maßstab und geschlossene Konturen."
+              "content": ""
             },
             {
               "id": "sketch-display",
@@ -2003,7 +2001,7 @@
             {
               "id": "sketch-constraints",
               "title": "Zwangsbedingungen",
-              "content": "Wähle Geometrie, um passende Werkzeuge zu aktivieren.\n\n| Geometrische Bedingung | Wirkung |\n| --- | --- |\n| Horizontal oder vertikal | Richtet ein Segment an der entsprechenden Achse aus. |\n| Parallel oder senkrecht | Hält zwei Segmente parallel oder im Winkel von 90°. |\n| Konzentrisch | Gibt zwei Kreisen denselben Mittelpunkt. |\n| Gleich | Gleicht geeignete Streckenlängen oder Radien an. |\n| Mittelpunkt | Hält einen Punkt in der Mitte einer Strecke. |\n| Punkt auf Geometrie | Hält einen Punkt auf einer Strecke, einem Kreis oder Bogen. |\n| Tangential | Hält geeignete Elemente in Kontakt mit gleicher Richtung am Berührpunkt. |\n| Symmetrisch | Spiegelt zwei Punkte an einer Linie. |\n| Koinzident | Legt zwei Punkte auf dieselbe Position. |\n| Punkt fixieren | Sperrt beide Koordinaten eines Punkts. |\n\nLänge, X-Abstand und Y-Abstand steuern den tatsächlichen, horizontalen oder vertikalen Abstand der Endpunkte. Durchmesser und Radius bestimmen die Größe geeigneter Kreise und Bögen. Ein Winkel bestimmt die Orientierung eines Segments, den Winkel zwischen zwei Segmenten oder den Öffnungswinkel eines Bogens.\n\nFixiere bei einer rechteckigen Platte eine Ecke, richte die Seiten horizontal und vertikal aus und bemaße eine Seite pro Richtung."
+              "content": "Wähle Geometrie, um passende Werkzeuge zu aktivieren."
             }
           ]
         },
@@ -2020,11 +2018,669 @@
             {
               "id": "challenge-manage",
               "title": "Herausforderungen verwalten",
-              "content": "#### Erstellen\nLege eine Herausforderung mit Titel, Beschreibung, Autor und Kategorien an. Lade ein Titelbild hoch, erstelle eine Aufnahme oder wähle ein Bild aus einem Schritt. Ohne Titelbild nutzt die Karte einen hellen Ton der Palette und das Symbol in einer dunkleren Nuance. Die Farbe bleibt der Herausforderung zugeordnet. Schreibe die Schritte, ergänze Werte oder Bilder, bereite das Ausgangsmodell vor und schließe die Bearbeitung ab.\n\n#### Bearbeiten, duplizieren und verteilen\nBearbeite die Daten, das Titelbild, die Schritte oder das Ausgangsmodell und speichere über **Fertigstellen**. Dupliziere die Herausforderung für eine eigenständige Variante. Importiere oder exportiere sie als kerCAD-ZIP zur Installation oder Verteilung. Das abzugebende .kercad-Projekt ist eine separate Datei.\n\n[Herausforderungen im Unterricht verteilen](https://github.com/pgilfernandez/kerCAD/blob/main/docs/classroom-challenges.md)"
+              "content": "#### Erstellen\nLege eine Herausforderung mit Titel, Beschreibung, Autor und Kategorien an. Lade ein Titelbild hoch, erstelle eine Aufnahme oder wähle ein Bild aus einem Schritt. Ohne Titelbild nutzt die Karte einen hellen Ton der Palette und das Symbol in einer dunkleren Nuance. Die Farbe bleibt der Herausforderung zugeordnet. Schreibe die Schritte, ergänze Werte oder Bilder, bereite das Ausgangsmodell vor und schließe die Bearbeitung ab."
             }
           ]
         }
-      ]
+      ],
+      "illustrations": {
+        "project-create": {
+          "image": "/assets/kercad/documentation/projects.webp",
+          "width": 860,
+          "height": 465,
+          "alt": "Projektbibliothek mit einer Kachel für neue Entwürfe und einem gespeicherten Entwurf.",
+          "caption": "In der Projektbibliothek kannst du einen Entwurf erstellen, öffnen oder eine Datei importieren."
+        },
+        "workspace-panels": {
+          "image": "/assets/kercad/documentation/workspace.webp",
+          "width": 1440,
+          "height": 900,
+          "alt": "3D-Ansicht mit ausgewähltem Quader, Griffen am Bauteil und Parameterbereich rechts.",
+          "caption": "Oben sind die Werkzeuge gruppiert. Rechts siehst du den Verlauf und die Parameter der Auswahl."
+        },
+        "manipulators": {
+          "image": "/assets/kercad/documentation/scale.webp",
+          "width": 650,
+          "height": 560,
+          "alt": "Quader mit blauen rautenförmigen Griffen und temporären Maßen für X, Y und Z.",
+          "caption": "Ziehe an einer Raute, um die Größe des Begrenzungsrahmens entlang jeder Achse zu sehen."
+        },
+        "sketch-constraints": {
+          "image": "/assets/kercad/documentation/sketch.webp",
+          "width": 930,
+          "height": 475,
+          "alt": "Rechteckige Skizze auf dem Raster mit Werkzeugen für Zwangsbedingungen rechts.",
+          "caption": "Wähle ein Segment aus, um die passenden Zwangsbedingungen zu aktivieren."
+        },
+        "challenge-manage": {
+          "image": "/assets/kercad/documentation/challenge.webp",
+          "width": 1150,
+          "height": 792,
+          "alt": "Editor für Herausforderungen mit einem bearbeitbaren Schritt und dem Ausgangsmodell in der 3D-Ansicht.",
+          "caption": "Schreibe den Schritt im Bedienfeld, während du das Ausgangsmodell in der 3D-Ansicht vorbereitest."
+        },
+        "project-import": {
+          "image": "/assets/kercad/documentation/import.webp",
+          "width": 576,
+          "height": 706,
+          "alt": "Importdialog mit einem Ablagebereich und einer Liste der unterstützten Formate.",
+          "caption": "Ziehe eine Datei in den Dialog oder klicke auf den Ablagebereich, um sie auf deinem Gerät zu suchen."
+        },
+        "project-export": {
+          "image": "/assets/kercad/documentation/export.webp",
+          "width": 456,
+          "height": 573,
+          "alt": "Exportbereich mit den Optionen kerCAD-Projekt, STEP und STL.",
+          "caption": "Verwende kerCAD für den Verlauf, STEP für den Austausch von Volumenkörpern und STL für ein Netz."
+        },
+        "challenge-play": {
+          "image": "/assets/kercad/documentation/challenge-player.webp",
+          "width": 1150,
+          "height": 660,
+          "alt": "Anleitungsbereich einer Herausforderung neben der 3D-Projektansicht.",
+          "caption": "Lies den aktuellen Schritt, während du am Modell arbeitest. Die Schaltflächen in der Kopfzeile verschieben den Bereich."
+        },
+        "view-3d": {
+          "image": "/assets/kercad/documentation/3d-toolbar.webp",
+          "width": 1440,
+          "height": 77,
+          "alt": "Vollständige 3D-Werkzeugleiste mit Verlauf, Zwischenablage, Erstellen, Ändern, Hilfen, Anmerkungen und Verwaltung.",
+          "caption": "Werkzeugleiste der 3D-Ansicht. Öffne das Bild, um es in voller Größe anzusehen."
+        },
+        "sketches": {
+          "image": "/assets/kercad/documentation/sketch-toolbar.webp",
+          "width": 1440,
+          "height": 77,
+          "alt": "Vollständige Skizzenwerkzeugleiste mit Verlauf, Zwischenablage, Auswählen, Zeichnen, Punkt, Bearbeiten, Anmerkungen und Import.",
+          "caption": "Werkzeugleiste der Skizzenansicht. Öffne das Bild, um es in voller Größe anzusehen."
+        },
+        "getting-started": {
+          "image": "/assets/kercad/documentation/welcome.webp",
+          "width": 440,
+          "height": 560,
+          "alt": "Willkommensdialog mit ausgewähltem Englisch, Designoptionen und Farbfeldern.",
+          "caption": "Wähle vor dem Start die Sprache, das helle oder dunkle Design und die Akzentfarbe."
+        },
+        "view-cube": {
+          "image": "/assets/kercad/documentation/view-cube.webp",
+          "width": 226,
+          "height": 226,
+          "alt": "Navigationswürfel mit sichtbarer Oberseite, rechter Fläche und Vorderseite.",
+          "caption": "Wähle eine Fläche für eine ausgerichtete Ansicht. Kanten und Ecken führen zu schrägen Ansichten."
+        },
+        "toolbar-3d-create": {
+          "image": "/assets/kercad/documentation/shapes.webp",
+          "width": 488,
+          "height": 590,
+          "alt": "Menü zum Hinzufügen von Formen mit Vorschauen der verfügbaren Formen und Pfade.",
+          "caption": "Wähle im Menü eine Form und passe anschließend ihre Maße in den Eigenschaften an."
+        },
+        "toolbar-sketch-draw": {
+          "image": "/assets/kercad/documentation/sketch-tools.webp",
+          "width": 1020,
+          "height": 410,
+          "alt": "Skizzenleiste mit Werkzeugen zum Auswählen, Zeichnen, Bearbeiten und Beschriften.",
+          "caption": "Die Skizzenleiste enthält die Werkzeuge zum Zeichnen und Bearbeiten von Pfaden."
+        }
+      },
+      "manipulatorIllustrations": {
+        "position": {
+          "image": "/assets/kercad/documentation/manipulator-position.webp",
+          "width": 470,
+          "height": 456,
+          "alt": "Drei farbige Pfeile, die vom Ursprung des Quaders ausgehen.",
+          "caption": "Ziehe einen Pfeil, um die Auswahl entlang seiner Achse zu verschieben."
+        },
+        "rotation": {
+          "image": "/assets/kercad/documentation/manipulator-rotation.webp",
+          "width": 470,
+          "height": 456,
+          "alt": "Drei farbige Ringe um den Ursprung des Quaders.",
+          "caption": "Ziehe einen Ring, um um seine Achse zu drehen."
+        },
+        "parameters": {
+          "image": "/assets/kercad/documentation/manipulator-parameters.webp",
+          "width": 470,
+          "height": 456,
+          "alt": "Drei gelbe runde Griffe am Quader.",
+          "caption": "Ziehe einen Griff, um einen Parameter der ausgewählten Operation zu ändern."
+        },
+        "scale": {
+          "image": "/assets/kercad/documentation/manipulator-scale.webp",
+          "width": 470,
+          "height": 456,
+          "alt": "Blaue rautenförmige Griffe an den Ecken des Begrenzungsrahmens.",
+          "caption": "Ziehe an einer Raute, um die Größe von einer Ecke aus zu ändern."
+        }
+      },
+      "numericFieldIllustrations": {
+        "simple": {
+          "image": "/assets/kercad/documentation/numeric-field.webp",
+          "width": 506,
+          "height": 76,
+          "alt": "Feld für den Verjüngungswinkel mit dem Wert null Grad.",
+          "caption": "Einzelfeld. Wert und Einheit stehen in derselben Zeile."
+        },
+        "grouped": {
+          "image": "/assets/kercad/documentation/numeric-group.webp",
+          "width": 506,
+          "height": 180,
+          "alt": "Maßgruppe mit ausgewählter Breite, Tiefe und Höhe.",
+          "caption": "Gruppierte Felder. Ziehe vertikal, um mehrere Zeilen auszuwählen und gemeinsam zu bearbeiten."
+        }
+      },
+      "toolbarGroups": {
+        "modeling-tools": [
+          {
+            "id": "toolbar-3d-history",
+            "image": "/assets/kercad/documentation/toolbar-3d-history.webp",
+            "width": 186,
+            "height": 152,
+            "title": "Verlauf",
+            "content": "**Rückgängig** nimmt die letzte Änderung am Modell zurück. **Wiederholen** wendet sie erneut an."
+          },
+          {
+            "id": "toolbar-3d-clipboard",
+            "image": "/assets/kercad/documentation/toolbar-3d-clipboard.webp",
+            "width": 358,
+            "height": 152,
+            "title": "Zwischenablage",
+            "content": "**Kopieren** und **Einfügen** dienen zur Wiederverwendung einer Auswahl. **Duplizieren** kopiert sie direkt. Prüfe vor dem **Löschen** die ausgewählte Ebene im Baum. Kontrolliere das Ergebnis, wenn du abhängige Operationen umsortierst oder löschst."
+          },
+          {
+            "id": "toolbar-3d-create",
+            "image": "/assets/kercad/documentation/toolbar-3d-create.webp",
+            "width": 188,
+            "height": 152,
+            "title": "Erstellen",
+            "content": "Füge eine Form hinzu und ändere ihre Parameter in den Eigenschaften."
+          },
+          {
+            "id": "toolbar-3d-modify",
+            "image": "/assets/kercad/documentation/toolbar-3d-modify.webp",
+            "width": 874,
+            "height": 152,
+            "title": "Ändern",
+            "content": "- **Fase oder Verrundung.** Wähle Kanten und gib Fasengröße oder Radius an.\n- **Extrusion, Rotation und Pfadextrusion.** Extrudiere ein geschlossenes Profil oder eine Fläche, drehe ein Profil um eine Achse oder folge einem getrennten Pfad. Je nach Operation entsteht ein Körper oder Material wird hinzugefügt beziehungsweise entfernt.\n- **Aushöhlen.** Stelle die Wandstärke ein und wähle die Flächen, die offen bleiben sollen.\n- **Spiegelung und Muster.** Spiegle an einer Ebene oder Fläche und behalte bei Bedarf das Original. Wiederhole entlang einer Richtung oder um eine Achse und definiere Anzahl, Abstand oder Winkel.\n- **Boolesche Operationen.** Vereinigung verbindet das Material, Differenz zieht den zweiten Körper ab und Schnittmenge behält das gemeinsame Volumen."
+          },
+          {
+            "id": "toolbar-3d-helpers",
+            "image": "/assets/kercad/documentation/toolbar-3d-helpers.webp",
+            "width": 444,
+            "height": 152,
+            "title": "Hilfsmittel",
+            "content": "Die Schnittansicht zeigt das Innere. Lege die Arbeitsebene auf eine geeignete Fläche, setze die globale Ebene zurück oder setze die Auswahl auf der aktiven Ebene ab. Raste die Auswahl entsprechend der Schrittweite am Raster ein. Richte am zuletzt gewählten Element oder am Begrenzungsrahmen der Gruppe aus. Pro Achse stehen Minimum, Mitte und Maximum zur Wahl."
+          },
+          {
+            "id": "toolbar-3d-annotations",
+            "image": "/assets/kercad/documentation/toolbar-3d-annotations.webp",
+            "width": 444,
+            "height": 152,
+            "title": "Anmerkungen",
+            "content": "Ein Längenmaß verbindet zwei Punkte. Blende den Wert ein oder aus und wähle Linienart und Endmarken für Bemaßung, Pfeil oder Hilfslinie. Ergänze Winkelmaße, Texte oder kreisförmige, elliptische und rechteckige Markierungen."
+          },
+          {
+            "id": "toolbar-3d-manage",
+            "image": "/assets/kercad/documentation/toolbar-3d-manage.webp",
+            "width": 306,
+            "height": 152,
+            "title": "Verwalten",
+            "content": "**Importieren** öffnet Dateien oder fügt sie zum Projekt hinzu. **Exportieren** speichert ein bearbeitbares Projekt oder erzeugt eine Datei für Austausch oder Fertigung. Unter **Einstellungen** findest du Optionen für Editor, Ansicht, Einheiten und Raster."
+          }
+        ],
+        "sketch-tools": [
+          {
+            "id": "toolbar-sketch-history",
+            "image": "/assets/kercad/documentation/toolbar-sketch-history.webp",
+            "width": 186,
+            "height": 152,
+            "title": "Verlauf",
+            "content": "**Skizze rückgängig** nimmt die letzte Änderung der aktuellen Skizze zurück. **Skizze wiederholen** wendet sie erneut an."
+          },
+          {
+            "id": "toolbar-sketch-clipboard",
+            "image": "/assets/kercad/documentation/toolbar-sketch-clipboard.webp",
+            "width": 358,
+            "height": 152,
+            "title": "Zwischenablage",
+            "content": "**Kopieren** merkt sich die ausgewählte Geometrie oder Anmerkung. **Einfügen** setzt die Kopie ein. **Duplizieren** kopiert die Auswahl direkt. **Löschen** entfernt die Auswahl oder aktiviert das Löschwerkzeug."
+          },
+          {
+            "id": "toolbar-sketch-select",
+            "image": "/assets/kercad/documentation/toolbar-sketch-select.webp",
+            "width": 176,
+            "height": 152,
+            "title": "Auswählen",
+            "content": "Mit **Auswählen** markierst du einen Punkt, ein Segment oder eine Figur zur Bearbeitung oder zum Anwenden einer Zwangsbedingung."
+          },
+          {
+            "id": "toolbar-sketch-draw",
+            "image": "/assets/kercad/documentation/toolbar-sketch-draw.webp",
+            "width": 530,
+            "height": 152,
+            "title": "Zeichnen",
+            "content": ""
+          },
+          {
+            "id": "toolbar-sketch-point",
+            "image": "/assets/kercad/documentation/toolbar-sketch-point.webp",
+            "width": 358,
+            "height": 152,
+            "title": "Punkt",
+            "content": "- **Ecke.** Erlaubt einen Knick zwischen Segmenten.\n- **Griffe trennen.** Tangenten lassen sich unabhängig einstellen.\n- **Glätten.** Hält Griffe ausgerichtet und symmetrisch.\n- **Automatisch glätten.** Berechnet Tangenten aus benachbarten Segmenten."
+          },
+          {
+            "id": "toolbar-sketch-edit",
+            "image": "/assets/kercad/documentation/toolbar-sketch-edit.webp",
+            "width": 530,
+            "height": 152,
+            "title": "Bearbeiten",
+            "content": "- **Konstruktionsgeometrie.** Macht einen Pfad zur Hilfslinie und schließt ihn aus dem Körperprofil aus.\n- **Knoten hinzufügen.** Fügt einen Scheitelpunkt in ein Segment ein.\n- **Knoten verbinden.** Verbindet zwei Punkte durch ein Segment.\n- **Offene Scheitelpunkte vereinen.** Führt zwei offene Endpunkte zusammen.\n- **Knoten löschen und neu verbinden.** Entfernt einen Knoten und verbindet seine Nachbarn.\n- **Knoten trennen.** Teilt eine Verbindung in unabhängige Endpunkte."
+          },
+          {
+            "id": "toolbar-sketch-annotations",
+            "image": "/assets/kercad/documentation/toolbar-sketch-annotations.webp",
+            "width": 444,
+            "height": 152,
+            "title": "Anmerkungen",
+            "content": "Das Menü für **Längenmaße** enthält Bemaßungen, Pfeile und gestrichelte Linien. Weitere Schaltflächen fügen ein **Winkelmaß**, eine **kreisförmige oder elliptische Markierung**, eine **rechteckige Markierung** oder **Text** hinzu. Anmerkungen erklären die Skizze. Zwangsbedingungen steuern ihre Geometrie."
+          },
+          {
+            "id": "toolbar-sketch-import",
+            "image": "/assets/kercad/documentation/toolbar-sketch-import.webp",
+            "width": 176,
+            "height": 152,
+            "title": "Importieren",
+            "content": "**Bearbeitbares SVG importieren** fügt Vektorpfade in die Skizze ein. Prüfe den Maßstab, schließe die Konturen zur Extrusion und bearbeite bei Bedarf Knoten und Segmente."
+          }
+        ]
+      },
+      "iconTables": {
+        "toolbar-3d-create": {
+          "tables": [
+            {
+              "id": "shapes",
+              "headers": [
+                "Symbol",
+                "Form oder Werkzeug",
+                "Parameter oder Verwendung"
+              ],
+              "rows": [
+                {
+                  "id": "box",
+                  "image": "/assets/old/shape-icons-gray/box.png",
+                  "name": "Quader",
+                  "description": "Breite, Tiefe und Höhe."
+                },
+                {
+                  "id": "roundedBox",
+                  "image": "/assets/kercad/toolbar-3d/shapes/box_rounded.svg",
+                  "name": "Abgerundeter Quader",
+                  "description": "Breite, Tiefe, Höhe und Eckenradius."
+                },
+                {
+                  "id": "cylinder",
+                  "image": "/assets/old/shape-icons-gray/cylinder.png",
+                  "name": "Zylinder",
+                  "description": "Radius und Höhe."
+                },
+                {
+                  "id": "tube",
+                  "image": "/assets/old/shape-icons-gray/tube.png",
+                  "name": "Rohr",
+                  "description": "Außenradius, Wandstärke und Höhe. Eine Variante bietet einen elliptischen Querschnitt."
+                },
+                {
+                  "id": "cone",
+                  "image": "/assets/old/shape-icons-gray/cone.png",
+                  "name": "Kegel",
+                  "description": "Grundradius, oberer Radius und Höhe."
+                },
+                {
+                  "id": "pyramid",
+                  "image": "/assets/old/shape-icons-gray/pyramid.png",
+                  "name": "Pyramide",
+                  "description": "Breite und Tiefe der Grundfläche, Höhe und oberer Radius."
+                },
+                {
+                  "id": "polygon",
+                  "image": "/assets/kercad/toolbar-3d/shapes/polygon.svg",
+                  "name": "Polygon",
+                  "description": "Profilgröße, Seitenzahl und Höhe."
+                },
+                {
+                  "id": "wedge",
+                  "image": "/assets/kercad/toolbar-3d/shapes/wedge.svg",
+                  "name": "Keil",
+                  "description": "Breite, Tiefe und Höhe des geneigten Profils."
+                },
+                {
+                  "id": "roof",
+                  "image": "/assets/kercad/toolbar-3d/shapes/roof.svg",
+                  "name": "Dach",
+                  "description": "Breite, Tiefe und Höhe des Satteldachprofils."
+                },
+                {
+                  "id": "roundRoof",
+                  "image": "/assets/old/shape-icons-gray/round-roof.png",
+                  "name": "Runddach",
+                  "description": "Breite, Tiefe und Höhe des gebogenen Profils."
+                },
+                {
+                  "id": "torus",
+                  "image": "/assets/kercad/toolbar-3d/shapes/torus.svg",
+                  "name": "Torus",
+                  "description": "Hauptradius, Rohrradius, je nach Variante Ellipse oder Umlaufwinkel."
+                },
+                {
+                  "id": "sphere",
+                  "image": "/assets/old/shape-icons-gray/sphere.png",
+                  "name": "Kugel",
+                  "description": "Radius oder getrennte Abmessungen im Ellipsoidmodus."
+                },
+                {
+                  "id": "halfSphere",
+                  "image": "/assets/old/shape-icons-gray/half-sphere.png",
+                  "name": "Halbkugel",
+                  "description": "Grundradius und Höhe."
+                },
+                {
+                  "id": "text",
+                  "image": "/assets/old/shape-icons-gray/raw/text.png",
+                  "name": "Text",
+                  "description": "Text, Schrift, Stil, Größe, Abstand, Ausrichtung und Extrusionshöhe."
+                },
+                {
+                  "id": "platonic",
+                  "image": "/assets/kercad/toolbar-3d/shapes/platonic.svg",
+                  "name": "Platonischer Körper",
+                  "description": "Typ und Größe. Tetraeder, Würfel, Oktaeder, Dodekaeder oder Ikosaeder."
+                },
+                {
+                  "id": "gear",
+                  "image": "/assets/old/gear-types/spur.png",
+                  "name": "Zahnrad",
+                  "description": "Außengröße, Höhe, Zahnzahl, Zahntiefe und Bohrungsradius."
+                },
+                {
+                  "id": "spiral",
+                  "image": "/assets/kercad/toolbar-3d/shapes/spiral.svg",
+                  "name": "Spirale",
+                  "description": "Spiraltyp, Innen- und Außenradius, Anzahl der Umdrehungen und Drehrichtung."
+                },
+                {
+                  "id": "helix",
+                  "image": "/assets/kercad/toolbar-3d/shapes/helix.svg",
+                  "name": "Helix",
+                  "description": "Radius, Steigung, Anzahl der Umdrehungen und Drehrichtung."
+                },
+                {
+                  "id": "create-sketch",
+                  "image": "/assets/kercad/documentation/create-sketch-icon.webp",
+                  "name": "Skizze erstellen",
+                  "description": "Erstelle eine Skizze für ein Profil oder einen Pfad. Schließe Profile zur Bildung eines Körpers. Verwende für eine Extrusion entlang eines Pfads getrennte Skizzen für Querschnitt und Pfad."
+                }
+              ]
+            }
+          ],
+          "after": ""
+        },
+        "toolbar-sketch-draw": {
+          "tables": [
+            {
+              "id": "drawing",
+              "headers": [
+                "Symbol",
+                "Werkzeug",
+                "Verwendung"
+              ],
+              "rows": [
+                {
+                  "id": "line",
+                  "image": "/assets/kercad/toolbar-sketch/line.svg",
+                  "name": "Linie",
+                  "description": "Setze durch gerade Segmente verbundene Punkte. Schließe das Profil am ersten Punkt."
+                },
+                {
+                  "id": "bezier",
+                  "image": "/assets/kercad/toolbar-sketch/bezier.svg",
+                  "name": "Bézierkurve",
+                  "description": "Setze Knoten und passe ihre Tangentengriffe an."
+                },
+                {
+                  "id": "rectangle",
+                  "image": "/assets/kercad/toolbar-sketch/rectangle.svg",
+                  "name": "Rechteck",
+                  "description": "Wähle zwei gegenüberliegende Ecken."
+                },
+                {
+                  "id": "centerRectangle",
+                  "image": "/assets/kercad/toolbar-sketch/center-rectangle.svg",
+                  "name": "Zentriertes Rechteck",
+                  "description": "Wähle den Mittelpunkt und eine Ecke."
+                },
+                {
+                  "id": "roundedRectangle",
+                  "image": "/assets/kercad/toolbar-sketch/rounded-rectangle.svg",
+                  "name": "Abgerundetes Rechteck",
+                  "description": "Wähle die Ecken und stelle den Eckenradius ein."
+                },
+                {
+                  "id": "circle",
+                  "image": "/assets/kercad/toolbar-sketch/circle.svg",
+                  "name": "Kreis",
+                  "description": "Wähle den Mittelpunkt und lege den Radius fest."
+                },
+                {
+                  "id": "centerArc",
+                  "image": "/assets/kercad/toolbar-sketch/center-arc.svg",
+                  "name": "Mittelpunktbogen",
+                  "description": "Wähle Mittelpunkt, Anfang und Ende des Bogens."
+                },
+                {
+                  "id": "ellipse",
+                  "image": "/assets/kercad/toolbar-sketch/ellipse.svg",
+                  "name": "Ellipse",
+                  "description": "Platziere die Figur und stelle ihre beiden Hauptabmessungen ein."
+                },
+                {
+                  "id": "polygon",
+                  "image": "/assets/kercad/toolbar-sketch/polygon-6.svg",
+                  "name": "Polygon",
+                  "description": "Wähle Seitenzahl und Größe des Umkreises."
+                },
+                {
+                  "id": "slot",
+                  "image": "/assets/kercad/toolbar-sketch/slot.svg",
+                  "name": "Langloch",
+                  "description": "Lege einen geraden Pfad und die Schlitzbreite fest."
+                },
+                {
+                  "id": "arcSlot",
+                  "image": "/assets/kercad/toolbar-sketch/arc-slot.svg",
+                  "name": "Bogenlangloch",
+                  "description": "Lege einen Bogen und die Schlitzbreite fest."
+                },
+                {
+                  "id": "smoothFreehand",
+                  "image": "/assets/kercad/toolbar-sketch/smooth-freehand.svg",
+                  "name": "Geglättete Freihand",
+                  "description": "Zeichne mit dem Zeiger. Der Pfad wird geglättet."
+                },
+                {
+                  "id": "freehand",
+                  "image": "/assets/kercad/toolbar-sketch/freehand.svg",
+                  "name": "Freihand",
+                  "description": "Zeichne einen Pfad entlang der Zeigerbewegung."
+                }
+              ]
+            }
+          ],
+          "after": ""
+        },
+        "sketch-constraints": {
+          "tables": [
+            {
+              "id": "geometric",
+              "headers": [
+                "Symbol",
+                "Geometrische Bedingung",
+                "Wirkung"
+              ],
+              "rows": [
+                {
+                  "id": "horizontal",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/horizontal.svg",
+                  "name": "Horizontal",
+                  "description": "Richtet ein Segment an der horizontalen Skizzenachse aus."
+                },
+                {
+                  "id": "vertical",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/vertical.svg",
+                  "name": "Vertikal",
+                  "description": "Richtet ein Segment an der vertikalen Skizzenachse aus."
+                },
+                {
+                  "id": "parallel",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/parallel.svg",
+                  "name": "Parallel",
+                  "description": "Hält zwei Segmente parallel."
+                },
+                {
+                  "id": "perpendicular",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/perpendicular.svg",
+                  "name": "Senkrecht",
+                  "description": "Hält zwei Segmente im Winkel von 90°."
+                },
+                {
+                  "id": "concentric",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/concentric.svg",
+                  "name": "Konzentrisch",
+                  "description": "Gibt zwei Kreisen denselben Mittelpunkt."
+                },
+                {
+                  "id": "equal",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/equal.svg",
+                  "name": "Gleich",
+                  "description": "Gleicht geeignete Streckenlängen oder Radien an."
+                },
+                {
+                  "id": "midpoint",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/midpoint.svg",
+                  "name": "Mittelpunkt",
+                  "description": "Hält einen Punkt in der Mitte einer Strecke."
+                },
+                {
+                  "id": "pointOnGeometry",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/point-on-geometry.svg",
+                  "name": "Punkt auf Geometrie",
+                  "description": "Hält einen Punkt auf einer Strecke, einem Kreis oder Bogen."
+                },
+                {
+                  "id": "tangent",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/tangent.svg",
+                  "name": "Tangente",
+                  "description": "Hält geeignete Elemente in Kontakt mit gleicher Richtung am Berührpunkt."
+                },
+                {
+                  "id": "symmetry",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/symmetry.svg",
+                  "name": "Symmetrie",
+                  "description": "Spiegelt zwei Punkte an einer Linie."
+                },
+                {
+                  "id": "coincident",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/coincident.svg",
+                  "name": "Koinzident",
+                  "description": "Legt zwei Punkte auf dieselbe Position."
+                },
+                {
+                  "id": "fixPoint",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/fix-point.svg",
+                  "name": "Punkt fixieren",
+                  "description": "Sperrt beide Koordinaten eines Punkts."
+                }
+              ]
+            },
+            {
+              "id": "dimensional",
+              "headers": [
+                "Symbol",
+                "Bemaßungen",
+                "Wirkung"
+              ],
+              "rows": [
+                {
+                  "id": "distanceX",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/distance-x.svg",
+                  "name": "X-Abstand",
+                  "description": "Steuert den waagerechten Abstand zwischen Endpunkten."
+                },
+                {
+                  "id": "distanceY",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/distance-y.svg",
+                  "name": "Y-Abstand",
+                  "description": "Steuert den senkrechten Abstand zwischen Endpunkten."
+                },
+                {
+                  "id": "dimensionLength",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/length.svg",
+                  "name": "Länge",
+                  "description": "Steuert die Länge entlang eines Segments."
+                },
+                {
+                  "id": "radius",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/radius.svg",
+                  "name": "Radius",
+                  "description": "Steuert den Radius eines Kreises oder Bogens."
+                },
+                {
+                  "id": "diameter",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/diameter.svg",
+                  "name": "Durchmesser",
+                  "description": "Steuert den Durchmesser eines Kreises oder Bogens."
+                },
+                {
+                  "id": "angle",
+                  "image": "/assets/kercad/toolbar-vertical/constraints/angle.svg",
+                  "name": "Winkel",
+                  "description": "Steuert die Richtung eines Segments, den Winkel zwischen Segmenten oder den Öffnungswinkel eines Bogens."
+                }
+              ]
+            }
+          ],
+          "after": "Fixiere bei einer rechteckigen Platte eine Ecke, richte die Seiten horizontal und vertikal aus und bemaße eine Seite pro Richtung."
+        }
+      },
+      "manipulatorDetails": {
+        "position": "Ziehe einen Pfeil, um entlang einer Achse zu verschieben. X ist rot, Y grün und Z blau. Die temporäre Bemaßung zeigt die Strecke seit Beginn des Ziehens.",
+        "rotation": "Ziehe einen Bogen, um um den Ursprung des ausgewählten Elements zu drehen. Genaue Koordinaten und Winkel kannst du in den Eigenschaften eingeben.",
+        "parameters": "Ändere etwa die Breite, den Verrundungsradius oder die Extrusionslänge über einen Griff. Nachfolgende Operationen werden neu berechnet.",
+        "scale": "Ziehe einen rautenförmigen Eckgriff. Die gegenüberliegende Ecke bleibt fest. Halte die **Umschalttaste** für proportionale Skalierung. Die temporären Maße X, Y und Z geben die Größe des Begrenzungsrahmens an. In einer exakten Seitenansicht wird das Maß entlang der Kameraachse ausgeblendet, solange es unverändert bleibt.",
+        "deformation": "#### Verformung\n\nEin Verjüngungswinkel macht geeignete Extrusionen enger oder weiter. Bei elliptischen Querschnitten kannst du die beiden Abmessungen getrennt verändern."
+      },
+      "dashboardDetails": {
+        "project-manage": {
+          "edit": "Ändere den Projektnamen und den Autor über die Projektkachel.",
+          "share": "Veröffentliche das Projekt, wenn eine gemeinsame Bibliothek verfügbar ist. Ein geteiltes Projekt öffnet sich als lokale Kopie. Die Veröffentlichung oder Aktualisierung der geteilten Version erfolgt ausdrücklich. [Geteilte Projekte](https://github.com/pgilfernandez/kerCAD/blob/main/docs/shared-projects.md)",
+          "duplicate": "Erstelle eine eigenständige Kopie, um eine Variante auszuprobieren.",
+          "export": "Lade eine bearbeitbare Kopie über die Kachel herunter. Der Editor bietet außerdem Formate für Austausch und Fertigung.",
+          "delete": "Entferne das Projekt aus der lokalen Bibliothek."
+        },
+        "project-import": {
+          "import": "Wähle eine Datei aus oder ziehe sie in den Dialog. In der Bibliothek entsteht ein lokales Projekt. Im Editor kannst du ein kerCAD-Projekt separat öffnen oder seine Objekte zum aktuellen Entwurf hinzufügen."
+        },
+        "project-export": {
+          "export": "Lade eine bearbeitbare Kopie über die Kachel herunter. Der Editor bietet außerdem Formate für Austausch und Fertigung."
+        },
+        "challenge-manage": {
+          "import": "Wähle in der Bibliothek eine kerCAD-ZIP-Datei. Sie installiert Anleitungen, Ressourcen und ein gegebenenfalls enthaltenes Ausgangsmodell.",
+          "edit": "Öffne den Editor über die Kachel, um Daten, Titelbild, Schritte oder Ausgangsmodell zu ändern. Verwende **Fertigstellen** zum Speichern. Exportiere die ZIP-Datei erneut, um die Änderungen zu verteilen.",
+          "duplicate": "Erstelle eine eigenständige Kopie der Anleitungen, Bilder und des Ausgangsmodells für eine Variante.",
+          "export": "Lade die ZIP-Datei über die Kachel herunter, um die Herausforderung und ihre Ressourcen zu verteilen. Exportiere das abzugebende Projekt separat als `.kercad`. [Herausforderungen im Unterricht verteilen](https://github.com/pgilfernandez/kerCAD/blob/main/docs/classroom-challenges.md)",
+          "delete": "Entferne die Herausforderung aus der lokalen Bibliothek."
+        }
+      }
     },
     "primitives": {
       "platonic": {
