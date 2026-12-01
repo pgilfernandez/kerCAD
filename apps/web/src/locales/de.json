@@ -1382,8 +1382,8 @@
     "ui.legacyworkplaneeditor.mcp.alignment.already.aed090": "MCP-Ausrichtung bereits {value0}",
     "ui.legacyworkplaneeditor.unknown.mcp.command.b5c218": "Unbekannter MCP-Befehl: {value0}",
     "ui.legacyworkplaneeditor.saved.to.a56aa0": "{value0} in {value1} gespeichert",
-    "ui.legacyworkplaneeditor.saved.step.bod.to.f77db4": "STEP ({value0} bod{value1}) in {value2}{value3} gespeichert",
-    "ui.legacyworkplaneeditor.exported.step.b.rep.with.bod.063abd": "Exportiert STEP B-Rep mit {value0} bod{value1}{value2}",
+    "ui.legacyworkplaneeditor.saved.step.bod.to.f77db4": "STEP ({value1}) in {value2}{value3} gespeichert",
+    "ui.legacyworkplaneeditor.exported.step.b.rep.with.bod.063abd": "STEP-B-Rep mit {value1}{value2} exportiert",
     "ui.legacyworkplaneeditor.saved.design.with.shape.fc5b9e": "Gespeichertes Design mit {value0} Form{value1}",
     "ui.legacyworkplaneeditor.validating.before.opening.it.as.a.new.project.ad87fb": "Überprüfen Sie {value0}, bevor Sie es als neues Projekt öffnen",
     "ui.legacyworkplaneeditor.import.of.files.cancelled.because.the.project.ch.72fe71": "Der Import von {value0}-Dateien wurde aufgrund einer Projektänderung abgebrochen",
@@ -1595,7 +1595,11 @@
     "documentation.toolbarGroupImage": "Werkzeuggruppe {group}",
     "documentation.collapseIndex": "Inhaltsverzeichnis einklappen",
     "documentation.expandIndex": "Inhaltsverzeichnis ausklappen",
-    "documentation.backToTop": "Nach oben"
+    "documentation.backToTop": "Nach oben",
+    "model.body.one": "{count} Körper",
+    "model.body.other": "{count} Körper",
+    "model.skippedNonPrimitive.one": " · {count} nicht primitive Form übersprungen",
+    "model.skippedNonPrimitive.other": " · {count} nicht primitive Formen übersprungen"
   },
   "content": {
     "tutorial": {

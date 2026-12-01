@@ -4,6 +4,7 @@ import locale1 from "./en.json";
 import locale2 from "./es.json";
 import locale3 from "./fr.json";
 import locale4 from "./it.json";
+import locale5 from "./pt-BR.json";
 
 export const languageCatalogs = {
   "de": locale0,
@@ -11,4 +12,5 @@ export const languageCatalogs = {
   "es": locale2,
   "fr": locale3,
   "it": locale4,
+  "pt-BR": locale5,
 } as const;

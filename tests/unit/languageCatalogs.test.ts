@@ -21,10 +21,11 @@ describe("language catalogs", () => {
     expect(normalizeKercadLocale("ES_mx")).toBe("es");
     expect(normalizeKercadLocale(" en-US ")).toBe("en");
     expect(normalizeKercadLocale("not-a-language")).toBe("en");
-    expect(KERCAD_LOCALES.map(getLanguageName)).toEqual(expect.arrayContaining(["English", "Español", "Français", "Italiano", "Deutsch"]));
+    expect(KERCAD_LOCALES.map(getLanguageName)).toEqual(expect.arrayContaining(["English", "Español", "Français", "Italiano", "Deutsch", "Português"]));
     expect(normalizeKercadLocale("fr-CA")).toBe("fr");
     expect(normalizeKercadLocale("it-IT")).toBe("it");
     expect(normalizeKercadLocale("de-AT")).toBe("de");
+    expect(normalizeKercadLocale("pt_BR")).toBe("pt-BR");
   });
 
   it("uses the selected language for tutorials, documentation and primitive labels", () => {
@@ -36,7 +37,7 @@ describe("language catalogs", () => {
   });
 
   it("applies stored language, URL preference and text direction before hydration", () => {
-    for (const [query, saved, expected] of [["", "es", "es"], ["?lang=en", "es", "en"], ["?lang=ES-MX", null, "es"], ["", "invalid", "en"]]) {
+    for (const [query, saved, expected] of [["", "es", "es"], ["?lang=en", "es", "en"], ["?lang=ES-MX", null, "es"], ["?lang=pt-br", "es", "pt-BR"], ["", "invalid", "en"]]) {
       const document = { documentElement: { lang: "", dir: "" } };
       runInNewContext(APP_LOCALE_INITIAL_SCRIPT, { document, URLSearchParams, location: { search: query }, localStorage: { getItem: () => saved } });
       expect(document.documentElement).toEqual({ lang: expected, dir: "ltr" });

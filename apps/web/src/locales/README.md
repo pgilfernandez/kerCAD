@@ -25,7 +25,7 @@ also watches this directory: adding, removing or editing a catalog refreshes the
 registry and interface without restarting. Commit the catalog and `registry.generated.ts` together.
 
 **Every text change must include translations for every installed language.**
-Currently these are English, Spanish, French, Italian and German. Update both
+Currently these are English, Spanish, French, Italian, German and Portuguese. Update both
 `messages` and any affected `content` entries in all catalogs. Normal validation
 fails if a message or structured content entry is missing in any language. Run
 `npm run i18n` before considering the change complete. Keep technical IDs and

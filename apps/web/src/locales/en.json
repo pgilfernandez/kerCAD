@@ -1380,8 +1380,8 @@
     "ui.legacyworkplaneeditor.mcp.alignment.already.aed090": "MCP alignment already {value0}",
     "ui.legacyworkplaneeditor.unknown.mcp.command.b5c218": "Unknown MCP command: {value0}",
     "ui.legacyworkplaneeditor.saved.to.a56aa0": "Saved {value0} to {value1}",
-    "ui.legacyworkplaneeditor.saved.step.bod.to.f77db4": "Saved STEP ({value0} bod{value1}) to {value2}{value3}",
-    "ui.legacyworkplaneeditor.exported.step.b.rep.with.bod.063abd": "Exported STEP B-Rep with {value0} bod{value1}{value2}",
+    "ui.legacyworkplaneeditor.saved.step.bod.to.f77db4": "Saved STEP ({value1}) to {value2}{value3}",
+    "ui.legacyworkplaneeditor.exported.step.b.rep.with.bod.063abd": "Exported STEP B-Rep with {value1}{value2}",
     "ui.legacyworkplaneeditor.saved.design.with.shape.fc5b9e": "Saved design with {value0} shape{value1}",
     "ui.legacyworkplaneeditor.validating.before.opening.it.as.a.new.project.ad87fb": "Validating {value0} before opening it as a new project",
     "ui.legacyworkplaneeditor.import.of.files.cancelled.because.the.project.ch.72fe71": "Import of {value0} files cancelled because the project changed",
@@ -1595,7 +1595,11 @@
     "documentation.toolbarGroupImage": "{group} toolbar group",
     "documentation.collapseIndex": "Collapse index",
     "documentation.expandIndex": "Expand index",
-    "documentation.backToTop": "Back to top"
+    "documentation.backToTop": "Back to top",
+    "model.body.one": "{count} body",
+    "model.body.other": "{count} bodies",
+    "model.skippedNonPrimitive.one": " · skipped {count} non-primitive shape",
+    "model.skippedNonPrimitive.other": " · skipped {count} non-primitive shapes"
   },
   "content": {
     "tutorial": {

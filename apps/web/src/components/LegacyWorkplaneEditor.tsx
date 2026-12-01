@@ -8323,11 +8323,14 @@ export function LegacyWorkplaneEditor({
       const { blob, exportedCount, skipped } = await exportShapesToStep(sourceShapes);
       const text = await blob.text();
       const result = await downloadTextFile(projectExportFileName(exportName, "step"), text, "application/step");
-      const skipNote = skipped.length > 0 ? `; skipped ${skipped.length} non-primitive shape${skipped.length === 1 ? "" : "s"}` : "";
+      const skipNote = skipped.length > 0
+        ? uiText(skipped.length === 1 ? "model.skippedNonPrimitive.one" : "model.skippedNonPrimitive.other", { count: skipped.length })
+        : "";
+      const bodies = uiText(exportedCount === 1 ? "model.body.one" : "model.body.other", { count: exportedCount });
       if (result.mode === "folder") {
-        setNotice(uiText("ui.legacyworkplaneeditor.saved.step.bod.to.f77db4", { value0: exportedCount, value1: exportedCount === 1 ? "y" : "ies", value2: result.path, value3: skipNote }));
+        setNotice(uiText("ui.legacyworkplaneeditor.saved.step.bod.to.f77db4", { value1: bodies, value2: result.path, value3: skipNote }));
       } else {
-        setNotice(uiText("ui.legacyworkplaneeditor.exported.step.b.rep.with.bod.063abd", { value0: exportedCount, value1: exportedCount === 1 ? "y" : "ies", value2: skipNote }));
+        setNotice(uiText("ui.legacyworkplaneeditor.exported.step.b.rep.with.bod.063abd", { value1: bodies, value2: skipNote }));
       }
     } catch (error: unknown) {
       setNotice(error instanceof Error ? error.message : uiText("ui.legacyworkplaneeditor.could.not.export.step.44a1e4"));
