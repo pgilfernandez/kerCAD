@@ -21,7 +21,9 @@ const handles = corners.flatMap((corner, vertexIndex) => handleAxes.map((axis) =
 const handleSizePx = 34;
 const cornerHandleSizePx = 33.15;
 
-export function attachScaleManipulator(model: THREE.Group, camera: THREE.Camera, canvas: HTMLCanvasElement, controls: OrbitControls, target: ParametricScaleTarget, snap: number, dark: boolean, invalidate: () => void, onCommit: (factors: THREE.Vector3, pivot: THREE.Vector3) => void) {
+export type ScaleDimension = { axis: ScaleAxis; start: THREE.Vector3; end: THREE.Vector3; outward: THREE.Vector3[]; size: number };
+
+export function attachScaleManipulator(model: THREE.Group, camera: THREE.Camera, canvas: HTMLCanvasElement, controls: OrbitControls, target: ParametricScaleTarget, snap: number, dark: boolean, invalidate: () => void, onCommit: (factors: THREE.Vector3, pivot: THREE.Vector3) => void, onDimensions: (dimensions: ScaleDimension[]) => void) {
   const group = new THREE.Group();
   group.renderOrder = PARAMETER_HANDLE_RENDER_ORDER;
   group.matrixAutoUpdate = false;
@@ -114,6 +116,32 @@ export function attachScaleManipulator(model: THREE.Group, camera: THREE.Camera,
   const raycaster = new THREE.Raycaster(), initialDimensions = target.bounds.getSize(new THREE.Vector3());
   type DragProjection = { plane: THREE.Plane; inverse: THREE.Matrix4; start: THREE.Vector3; proportional?: { startScreen: THREE.Vector2; diagonal: THREE.Vector2 } };
   let drag: { id: number; index: number; projection: DragProjection; pivot: THREE.Vector3; factors: THREE.Vector3; controlsEnabled: boolean; damping: boolean } | null = null;
+  const updateDimensions = () => {
+    if (!drag) return;
+    const { axis, vertexIndex } = handles[drag.index];
+    if (axis !== null) return;
+    const { factors } = drag;
+    const toWorld = (index: number) => vertices[index].clone().applyMatrix4(group.matrixWorld);
+    const start = toWorld(vertexIndex);
+    const adjacent = axes.map((_, index) => toWorld(vertexIndex ^ (1 << index)));
+    const outward = adjacent.map((end) => start.clone().sub(end).normalize());
+    const viewDirection = camera.getWorldDirection(new THREE.Vector3());
+    onDimensions(axes.flatMap((axis, index) => {
+      const alignedWithView = Math.abs(outward[index].dot(viewDirection)) > 1 - 1e-8;
+      if (alignedWithView && Math.abs(factors[axis] - 1) < 1e-7) return [];
+      return [{
+        axis,
+        start,
+        end: adjacent[index],
+        outward: outward.filter((_, otherIndex) => otherIndex !== index),
+        size: start.distanceTo(adjacent[index]),
+      }];
+    }));
+  };
+  const refreshProjection = () => {
+    positionSquares();
+    updateDimensions();
+  };
   const setRay = (event: PointerEvent) => {
     const rect = canvas.getBoundingClientRect();
     raycaster.setFromCamera(new THREE.Vector2((event.clientX - rect.left) / rect.width * 2 - 1, 1 - (event.clientY - rect.top) / rect.height * 2), camera);
@@ -152,6 +180,7 @@ export function attachScaleManipulator(model: THREE.Group, camera: THREE.Camera,
     controls.enableDamping = false;
     canvas.setPointerCapture(event.pointerId);
     colorHandle(index);
+    updateDimensions();
   };
   const move = (event: PointerEvent) => {
     setRay(event);
@@ -188,11 +217,13 @@ export function attachScaleManipulator(model: THREE.Group, camera: THREE.Camera,
     drag.factors = factors;
     const scaled = (corner: THREE.Vector3) => corner.clone().sub(drag!.pivot).multiply(factors).add(drag!.pivot);
     draw(new THREE.Box3(scaled(target.bounds.min), scaled(target.bounds.max)));
+    updateDimensions();
   };
   const settle = (commit: boolean) => {
     if (!drag) return;
     const completed = drag;
     drag = null;
+    onDimensions([]);
     controls.enabled = completed.controlsEnabled;
     controls.enableDamping = completed.damping;
     if (canvas.hasPointerCapture(completed.id)) canvas.releasePointerCapture(completed.id);
@@ -221,15 +252,15 @@ export function attachScaleManipulator(model: THREE.Group, camera: THREE.Camera,
   canvas.addEventListener("pointerleave", leave);
   window.addEventListener("keydown", escape, true);
   window.addEventListener(APP_ACCENT_CHANGE_EVENT, refreshAccent);
-  controls.addEventListener("change", positionSquares);
-  const resize = new ResizeObserver(positionSquares);
+  controls.addEventListener("change", refreshProjection);
+  const resize = new ResizeObserver(refreshProjection);
   resize.observe(canvas);
   refreshAccent();
   draw(target.bounds);
   return { group, dispose: () => {
     settle(false);
     resize.disconnect();
-    controls.removeEventListener("change", positionSquares);
+    controls.removeEventListener("change", refreshProjection);
     window.removeEventListener("keydown", escape, true);
     window.removeEventListener(APP_ACCENT_CHANGE_EVENT, refreshAccent);
     canvas.removeEventListener("pointerdown", down, true);

@@ -1588,6 +1588,7 @@
     "challenge.captureParameters": "Erfassen",
     "challenge.captureParametersHint": "Wähle ein Objekt oder eine Operation aus, um die Parameter zu erfassen.",
     "challenge.parameterAxis": "{parameter} {axis}",
+    "viewport.scaleDimension": "{axis} {value}",
     "challenge.parameterOf": "{name} · {parameter}",
     "challenge.parameterSeparator": "Trennlinie",
     "package.invalidStep": "Die eingebettete STEP-Datei ist ungültig.",

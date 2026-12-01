@@ -1588,6 +1588,7 @@
     "challenge.captureParameters": "Cattura",
     "challenge.captureParametersHint": "Seleziona un oggetto o un’operazione per acquisirne i parametri.",
     "challenge.parameterAxis": "{parameter} {axis}",
+    "viewport.scaleDimension": "{axis} {value}",
     "challenge.parameterOf": "{name} · {parameter}",
     "challenge.parameterSeparator": "Separatore",
     "package.invalidStep": "Il file STEP incorporato non è valido.",

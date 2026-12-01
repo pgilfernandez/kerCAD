@@ -29,7 +29,7 @@ import { ParameterHandleLabels, type ParameterHandleLabel, type ParameterHandleL
 import { localizedParametricOperationDefinition } from "@/lib/parametricOperationCatalog";
 import { createAnnotationScene } from "@/lib/annotationScene";
 import { attachReferenceImageHandle } from "@/lib/referenceImageHandle";
-import { attachScaleManipulator } from "@/lib/viewportScaleManipulator";
+import { attachScaleManipulator, type ScaleDimension } from "@/lib/viewportScaleManipulator";
 import type { ParametricScaleTarget } from "@/lib/parametricScaleManipulator";
 import { referenceTransformPreview } from "@/lib/referenceTransformPreview";
 import { AnnotationInteraction } from "@/components/AnnotationInteraction";
@@ -64,7 +64,59 @@ export type CameraProjection = "perspective" | "orthographic";
 export type ViewportDisplayMode = "solid" | "wireframe";
 export type ViewportShadingMode = "shadows" | "basic" | "noShadows";
 export type CameraOrientation = { azimuth: number; polar: number };
-type ViewportMoveDimension = { originX: number; originY: number; currentX: number; currentY: number; startX: number; startY: number; endX: number; endY: number; labelX: number; labelY: number; value: string };
+type ViewportDimension = { originX: number; originY: number; currentX: number; currentY: number; startX: number; startY: number; endX: number; endY: number; labelX: number; labelY: number; value: number; showLines: boolean; axis?: ScaleDimension["axis"] };
+const manipulatorAxisColors = { x: 0xd84b4b, y: 0x35a85b, z: 0x347fd1 };
+
+function projectViewportDimension(
+  camera: THREE.Camera,
+  canvas: HTMLCanvasElement,
+  start: THREE.Vector3,
+  end: THREE.Vector3,
+  value: number,
+  scale?: Pick<ScaleDimension, "axis" | "outward">,
+): ViewportDimension | null {
+  const project = (point: THREE.Vector3) => {
+    const projected = point.clone().project(camera);
+    return new THREE.Vector2((projected.x + 1) * canvas.clientWidth / 2, (1 - projected.y) * canvas.clientHeight / 2);
+  };
+  const first = project(start);
+  const second = project(end);
+  const direction = second.clone().sub(first);
+  const edgeVisible = direction.length() >= .5;
+  if (!scale && (!edgeVisible || Math.abs(value) < 1e-9)) return null;
+
+  const midpoint = first.clone().lerp(second, .5);
+  const normal = new THREE.Vector2(-direction.y, direction.x).normalize();
+  const offset = 28;
+  const dimensionStart = first.clone().addScaledVector(normal, offset);
+  const dimensionEnd = second.clone().addScaledVector(normal, offset);
+  if (scale) {
+    const worldMidpoint = start.clone().lerp(end, .5);
+    const depth = camera instanceof THREE.PerspectiveCamera
+      ? Math.max(camera.near, -worldMidpoint.clone().applyMatrix4(camera.matrixWorldInverse).z)
+      : 1;
+    const unitsPerPixel = 2 * depth / (Math.max(1, canvas.clientHeight) * Math.abs(camera.projectionMatrix.elements[5]));
+    const projectedMidpoint = project(worldMidpoint);
+    // Choose the outward box axis with the clearest separation from the measured edge.
+    const candidates = scale.outward.map((axis) => {
+      const screen = project(worldMidpoint.clone().addScaledVector(axis, unitsPerPixel)).sub(projectedMidpoint);
+      return { axis, screen, score: edgeVisible ? Math.abs(screen.dot(normal)) : screen.length() };
+    });
+    const outward = candidates.reduce((best, candidate) => candidate.score > best.score ? candidate : best);
+    const extension = outward.axis.clone().multiplyScalar(offset * unitsPerPixel / Math.max(.25, outward.screen.length()));
+    dimensionStart.copy(project(start.clone().add(extension)));
+    dimensionEnd.copy(project(end.clone().add(extension)));
+    normal.copy(dimensionStart).lerp(dimensionEnd, .5).sub(midpoint).normalize();
+  }
+  const label = dimensionStart.clone().lerp(dimensionEnd, .5).addScaledVector(normal, 13);
+  return {
+    originX: first.x, originY: first.y, currentX: second.x, currentY: second.y,
+    startX: dimensionStart.x, startY: dimensionStart.y, endX: dimensionEnd.x, endY: dimensionEnd.y,
+    labelX: label.x, labelY: label.y, value,
+    showLines: dimensionStart.distanceTo(dimensionEnd) >= .5,
+    axis: scale?.axis,
+  };
+}
 export type TopologyFacePick = {
   key: string;
   objectId: string;
@@ -492,9 +544,9 @@ function objectOriginMarker(targetId: string, editable: boolean, targetKind: "ob
   marker.userData.transformTargetId = targetId;
   marker.userData.transformTargetKind = targetKind;
   const axes: Array<["x" | "y" | "z", THREE.Vector3, number, number]> = [
-    ["x", new THREE.Vector3(1, 0, 0), 0xd84b4b, 0xff0000],
-    ["y", new THREE.Vector3(0, 1, 0), 0x35a85b, 0x00ff00],
-    ["z", new THREE.Vector3(0, 0, targetId === SECTION_PLANE_ID ? normalDirection : 1), 0x347fd1, 0x0000ff],
+    ["x", new THREE.Vector3(1, 0, 0), manipulatorAxisColors.x, 0xff0000],
+    ["y", new THREE.Vector3(0, 1, 0), manipulatorAxisColors.y, 0x00ff00],
+    ["z", new THREE.Vector3(0, 0, targetId === SECTION_PLANE_ID ? normalDirection : 1), manipulatorAxisColors.z, 0x0000ff],
   ];
   const translationAxes = targetId === SECTION_PLANE_ID ? axes.filter(([axis]) => axis === "z") : axes;
   if (positionVisible) for (const [axis, direction, color, hoverColor] of translationAxes) {
@@ -595,8 +647,6 @@ function objectOriginMarker(targetId: string, editable: boolean, targetKind: "ob
 
 export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = null, referenceImageSelection = null, onReferenceImageScale, onSectionPlaneSelect, captureFrameActive = false, onCaptureFrame, onCancelCaptureFrame, visualSection = null, onUpdateAnnotation, onCircleAnnotationRadius, onAnnotationSelect, annotationsVisible = true, onMoveAnnotationEndpoint, selectedAnnotationEndpoint = null, onSelectAnnotationEndpoint, annotationTool = null, editingAnnotationId = null, onPlaceAnnotation, onFinishAnnotation, onEditAnnotation, onCancelAnnotationTool, annotations, selectedAnnotationId = null, onProjectRename, mesh, objectRecords = [], objectColors, objectOrigins = [], operationOrigins = [], sketchOverlays = [], editableOriginId = null, selectedObjectOriginId = null, selectedOperationOriginId = null, selectedObjectIds = [], operationContext = null, isolatedHistoryObjectId = null, color, workplane = { width: 200, depth: 200, gridStep: 5, snapSpacing: 1, snapToGrid: true, gridVisible: true, origin: { x: 0, y: 0, z: 0 }, xAxis: { x: 1, y: 0, z: 0 }, yAxis: { x: 0, y: 1, z: 0 }, normal: { x: 0, y: 0, z: 1 } }, view, projection = "orthographic", renderQuality = "normal", displayMode = "solid", shadingMode = "shadows", displayUnit = "mm", locale = "en", parameterHandlesVisible = true, scaleTarget = null, onParametricScale, selection = null, snap = 1, onShapeParameterChange, onOperationModeChange, onObjectOriginMove, onObjectAxisMove, onObjectRotate, onOperationAxisMove, onOperationRotate, onCameraOrientation, onObjectSelect, onObjectsSelect, onEmptySelect, workplaneFaceSelection = false, onWorkplaneFaceSelect, topologyFaceSelection = false, onTopologyFaceSelect, topologyEdgeSelection = false, onTopologyEdgeSelect, topologySelections = [], topologyMultiSelection = true, historicalTopologySelections = [], historicalTopologyRecords = [], faceExtrudeHandle = null, onFaceExtrudeDistanceChange, onFaceExtrudeTaperChange, faceExtrudeDraft = null, onFaceExtrudeAccept, onFaceExtrudeCancel, faceExtrudeCanAccept = true, edgeTreatmentHandle = null, onEdgeTreatmentRadiusChange, onEdgeTreatmentTypeChange, onEdgeTreatmentAccept, onEdgeTreatmentCancel, edgeTreatmentCanAccept = true, revolveHandle = null, onRevolveAngleDragStart, onRevolveAnglePreview, onRevolveAngleChange, onRevolveAngleCancel, revolveDraft = null, onRevolveDraftChange, onRevolveAccept, onRevolveCancel, revolveCanAccept = true, distanceHandle = null, onDistanceParameterDragStart, onDistanceParameterPreview, onDistanceParameterChange, onDistanceParameterCancel, shellDraft = null, onShellDraftChange, onShellCornerTypeChange, onShellAccept, onShellCancel, shellCanAccept = true, floatingFeature = null, booleanObjects = [], patternSources = [], booleanAddOnly = false, operationModesVisible = true, contextToolbarVisible, manipulatorControls, onEditSketch, onEditEdgeTreatmentSelection, onEditFaceExtrudeSelection, onEditShellSelection, onEditRevolveFace, onEditRevolveAxis, onEditMirrorPlane, onFloatingFeatureChange, projectName = uiText("ui.parametricviewport.untitled.design.13ef08", {}, locale), onThumbnail, thumbnailRequestToken = 0, thumbnailRequestOptions, alignmentActive = false, alignmentBusy = false, alignmentTargets = [], alignmentReference = null, onAlignmentSelect, onAlign }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const presentationRef = useRef({ locale, displayUnit });
-  presentationRef.current = { locale, displayUnit };
   const annotationSnapRef = useRef<(event: PointerEvent) => THREE.Vector3 | null>(() => null);
   const sectionPlaneSelectRef = useRef(onSectionPlaneSelect);
   sectionPlaneSelectRef.current = onSectionPlaneSelect;
@@ -622,7 +672,8 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
   const selectionBoxRef = useRef<HTMLDivElement>(null);
   const parameterLabelsRef = useRef<ParameterHandleLabelsApi>(null);
   const handleHoverTimerRef = useRef<number | null>(null);
-  const [moveDimension, setMoveDimension] = useState<ViewportMoveDimension | null>(null);
+  const [moveDimension, setMoveDimension] = useState<ViewportDimension | null>(null);
+  const [scaleDimensions, setScaleDimensions] = useState<ViewportDimension[]>([]);
   const [edgeTreatmentRadiusPreview, setEdgeTreatmentRadiusPreview] = useState<number | null>(null);
   const [revolveAnglePreview, setRevolveAnglePreview] = useState<number | null>(null);
   const [distanceParameterPreview, setDistanceParameterPreview] = useState<number | null>(null);
@@ -1176,30 +1227,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
     let sketchPreviewStartWorldQuaternion: THREE.Quaternion | null = null;
     let pickCandidate: { pointerId: number; pointerType: string; x: number; y: number; dragIntent: ViewportPointerDragIntent } | null = null;
     const updateMoveDimension = (start: THREE.Vector3, end: THREE.Vector3, value: number) => {
-      const project = (point: THREE.Vector3) => {
-        const projected = point.clone().project(camera);
-        return { x: (projected.x + 1) * renderer.domElement.clientWidth / 2, y: (1 - projected.y) * renderer.domElement.clientHeight / 2 };
-      };
-      const first = project(start);
-      const second = project(end);
-      const dx = second.x - first.x;
-      const dy = second.y - first.y;
-      const length = Math.hypot(dx, dy);
-      if (length < 0.5 || Math.abs(value) < 1e-9) { setMoveDimension(null); return; }
-      const offset = 28;
-      const normalX = -dy / length;
-      const normalY = dx / length;
-      const startX = first.x + normalX * offset;
-      const startY = first.y + normalY * offset;
-      const endX = second.x + normalX * offset;
-      const endY = second.y + normalY * offset;
-      setMoveDimension({
-        originX: first.x, originY: first.y, currentX: second.x, currentY: second.y,
-        startX, startY, endX, endY,
-        labelX: (startX + endX) / 2 + normalX * 13,
-        labelY: (startY + endY) / 2 + normalY * 13,
-        value: `${formatDisplayLength(value, presentationRef.current.displayUnit)} ${displayUnitLabel(presentationRef.current.displayUnit)}`,
-      });
+      setMoveDimension(projectViewportDimension(camera, renderer.domElement, start, end, value));
     };
     const disposeTemporaryLineGroup = (group: THREE.Group | null) => {
       if (!group) return;
@@ -4584,7 +4612,15 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
     const model = modelRef.current, camera = cameraRef.current, controls = controlsRef.current;
     const canvas = rendererRef.current?.domElement;
     if (!scaleTarget || !model || !camera || !controls || !canvas) return;
-    const handle = attachScaleManipulator(model, camera, canvas, controls, scaleTarget, workplane.snapToGrid ? workplane.snapSpacing : 0, theme === "dark", () => invalidateRef.current(), (factors, pivot) => scaleCommitRef.current?.(scaleTarget, factors, pivot));
+    const handle = attachScaleManipulator(
+      model, camera, canvas, controls, scaleTarget, workplane.snapToGrid ? workplane.snapSpacing : 0, theme === "dark",
+      () => invalidateRef.current(),
+      (factors, pivot) => scaleCommitRef.current?.(scaleTarget, factors, pivot),
+      (dimensions) => setScaleDimensions(dimensions.flatMap((measurement) => {
+        const dimension = projectViewportDimension(camera, canvas, measurement.start, measurement.end, measurement.size, measurement);
+        return dimension ? [dimension] : [];
+      })),
+    );
     scaleManipulatorRef.current = handle;
     return () => {
       if (scaleManipulatorRef.current === handle) scaleManipulatorRef.current = null;
@@ -4917,6 +4953,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
       controls?.removeEventListener("change", cameraChanged);
     };
   }, [canRenameProject, projection, renderQuality, shadingMode]);
+  const viewportDimensions = moveDimension ? [moveDimension] : scaleDimensions;
   return <div className="parametric-viewport" ref={hostRef} aria-label={uiText("ui.parametricviewport.3d.model.view.6d76d7", {}, locale)}>
     {captureFrameActive && <ChallengeCaptureFrame locale={locale} onCapture={(crop) => onCaptureFrame?.(crop)} onCancel={() => onCancelCaptureFrame?.()} />}
     <AnnotationInteraction host={hostRef} camera={cameraRef} model={modelRef} snapPoint={annotationSnapRef} positionHandleAtPointer={(event) => annotationPositionHandleRef.current(event)} pointHandleAtPointer={(event) => annotationPointHandleRef.current(event)} radiusHandleAtPointer={(event) => annotationRadiusHandleRef.current(event)} selectLabelAtPointer={(event) => annotationLabelSelectRef.current(event)} onCircleRadius={(id, radius) => onCircleAnnotationRadius?.(id, radius)} onCircleLineWidth={(id, width) => onUpdateAnnotation?.(id, (draft) => { if ((draft.kind === "circle" || draft.kind === "rectangle")) draft.lineWidth = width; })} onRectangleHeight={(id, height) => onUpdateAnnotation?.(id, (draft) => { if (draft.kind === "rectangle") draft.height = height; })} workplane={workplane} displayUnit={displayUnit} tool={annotationTool} selected={annotationInteractionSelection ? { ...annotationInteractionSelection, visible: annotationInteractionSelection.visible && annotationsVisible } : undefined} parameterHandlesVisible={parameterHandlesVisible} onSelectEndpoint={(endpoint) => onSelectAnnotationEndpoint?.(endpoint)} onMoveEndpoint={(id, endpoint, position) => onMoveAnnotationEndpoint?.(id, endpoint, position)} onMoveText={(id, position) => onObjectAxisMove?.(id, position)} editing={Boolean(editingAnnotationId && editingAnnotationId === selectedAnnotationId)} locale={locale} onPlace={(kind, start, end, center, rectangle) => onPlaceAnnotation?.(kind, start, end, center, rectangle)} onFinish={(id, text, size) => onFinishAnnotation?.(id, text, size)} onEdit={(id) => onEditAnnotation?.(id)} onCancelTool={() => onCancelAnnotationTool?.()} onPreview={setAnnotationPreview} />
@@ -4991,14 +5028,29 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
         {floatingFeature?.kind === "mirror" ? <><button type="button" className={floatingFeature.duplicate ? "active" : ""} aria-label={uiText("value.duplicate", {}, locale)} title={uiText("value.duplicate", {}, locale)} onClick={() => onFloatingFeatureChange?.(floatingFeature.id, { duplicate: true })}><strong>D</strong></button><button type="button" className={!floatingFeature.duplicate ? "active" : ""} aria-label={uiText("model.transform", {}, locale)} title={uiText("model.transform", {}, locale)} onClick={() => onFloatingFeatureChange?.(floatingFeature.id, { duplicate: false })}><strong>T</strong></button><button type="button" aria-label={uiText("ui.parametricviewport.edit.plane.9af53b", {}, locale)} title={uiText("ui.parametricviewport.edit.plane.9af53b", {}, locale)} onClick={() => onEditMirrorPlane?.(floatingFeature.id)}><ToolbarEditOperationIcon /></button></> : null}
       </div> : null}
     </div> : null}
-    {moveDimension ? <div className="parametric-move-dimension" aria-live="polite">
+    {viewportDimensions.length > 0 ? <div className="parametric-move-dimension" aria-live="polite">
       <svg aria-hidden="true">
         <defs><marker id="parametric-move-arrow" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M 0 0 L 7 3.5 L 0 7 z" /></marker></defs>
-        <line className="extension" x1={moveDimension.originX} y1={moveDimension.originY} x2={moveDimension.startX} y2={moveDimension.startY} />
-        <line className="extension" x1={moveDimension.currentX} y1={moveDimension.currentY} x2={moveDimension.endX} y2={moveDimension.endY} />
-        <line className="distance" x1={moveDimension.startX} y1={moveDimension.startY} x2={moveDimension.endX} y2={moveDimension.endY} />
+        {viewportDimensions.map((dimension) => dimension.showLines ? (
+          <g key={dimension.axis ?? "move"}>
+            <line className="extension" x1={dimension.originX} y1={dimension.originY} x2={dimension.startX} y2={dimension.startY} />
+            <line className="extension" x1={dimension.currentX} y1={dimension.currentY} x2={dimension.endX} y2={dimension.endY} />
+            <line className="distance" x1={dimension.startX} y1={dimension.startY} x2={dimension.endX} y2={dimension.endY} />
+          </g>
+        ) : null)}
       </svg>
-      <span style={{ left: moveDimension.labelX, top: moveDimension.labelY }}>{moveDimension.value}</span>
+      {viewportDimensions.map((dimension) => {
+        const value = `${formatDisplayLength(dimension.value, displayUnit)} ${displayUnitLabel(displayUnit)}`;
+        let label: ReactNode = value;
+        if (dimension.axis) {
+          const [beforeAxis, afterAxis] = uiText("viewport.scaleDimension", { value }, locale).split("{axis}");
+          const axisColor = `#${manipulatorAxisColors[dimension.axis].toString(16).padStart(6, "0")}`;
+          label = <>{beforeAxis}<span className="axis-letter" style={{ color: `color-mix(in srgb, ${axisColor} 80%, white 20%)` }}>{dimension.axis.toUpperCase()}</span>{afterAxis}</>;
+        }
+        return <span key={dimension.axis ?? "move"} style={{ left: dimension.labelX, top: dimension.labelY }}>
+          {label}
+        </span>;
+      })}
     </div> : null}
     <ParameterHandleLabels ref={parameterLabelsRef} host={hostRef} camera={cameraRef} displayUnit={displayUnit} snap={workplane.snapSpacing} getHandles={parameterLabelHandles} invalidate={() => invalidateRef.current()} />
   </div>;

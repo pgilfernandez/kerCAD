@@ -1588,6 +1588,7 @@
     "challenge.captureParameters": "Capturer",
     "challenge.captureParametersHint": "Sélectionnez un objet ou une opération pour capturer ses paramètres.",
     "challenge.parameterAxis": "{parameter} {axis}",
+    "viewport.scaleDimension": "{axis} {value}",
     "challenge.parameterOf": "{name} · {parameter}",
     "challenge.parameterSeparator": "Séparateur",
     "package.invalidStep": "Le fichier STEP intégré est invalide.",

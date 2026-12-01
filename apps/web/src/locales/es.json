@@ -1588,6 +1588,7 @@
     "challenge.captureParameters": "Capturar",
     "challenge.captureParametersHint": "Selecciona un objeto u operación para capturar sus parámetros.",
     "challenge.parameterAxis": "{parameter} {axis}",
+    "viewport.scaleDimension": "{axis} {value}",
     "challenge.parameterOf": "{name} · {parameter}",
     "challenge.parameterSeparator": "Separador",
     "package.invalidStep": "La entrada STEP incorporada no es válida.",
