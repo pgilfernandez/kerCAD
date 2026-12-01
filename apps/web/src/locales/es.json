@@ -1592,7 +1592,10 @@
     "package.stepIntegrity": "La geometría STEP incorporada no ha superado la comprobación de integridad.",
     "package.stepLimit": "La geometría STEP supera el límite de 128 MB.",
     "package.stepExportFailed": "No se ha podido incluir la geometría STEP: {reason}",
-    "documentation.toolbarGroupImage": "Grupo {group} de la barra de herramientas"
+    "documentation.toolbarGroupImage": "Grupo {group} de la barra de herramientas",
+    "documentation.collapseIndex": "Plegar índice",
+    "documentation.expandIndex": "Mostrar índice",
+    "documentation.backToTop": "Volver al inicio"
   },
   "content": {
     "tutorial": {

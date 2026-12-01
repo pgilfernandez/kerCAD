@@ -3837,7 +3837,16 @@ html[data-theme="dark"] .kercad-documentation-page {
 .kercad-documentation-page .kercad-dashboard-brand { color: white; text-decoration: none; }
 .kercad-documentation-page .dashboard-header-actions > button { cursor: pointer; }
 .kercad-documentation-layout { display: grid; grid-template-columns: clamp(240px, 23vw, 305px) minmax(0, 1fr); flex: 1; min-height: 0; }
-.kercad-documentation-sidebar { min-height: 0; overflow-y: auto; padding: 24px 14px; background: var(--theme-surface); border-right: 1px solid var(--theme-line-d9e4eb); }
+.kercad-documentation-layout[data-index-collapsed] { grid-template-columns: 56px minmax(0, 1fr); }
+.kercad-documentation-sidebar { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden; padding: 14px; background: var(--theme-surface); border-inline-end: 1px solid var(--theme-line-d9e4eb); }
+.kercad-documentation-layout[data-index-collapsed] .kercad-documentation-sidebar { padding-inline: 8px; }
+.kercad-documentation-sidebar nav { min-height: 0; overflow-y: auto; }
+.kercad-documentation-control { display: grid; place-items: center; flex-shrink: 0; border: 1px solid var(--theme-line-d9e4eb); color: var(--documentation-text); background: var(--theme-surface); cursor: pointer; }
+.kercad-documentation-control:hover { background: var(--theme-active); }
+.kercad-documentation-control:focus-visible { outline: 2px solid var(--accent-solid); outline-offset: 2px; }
+.kercad-documentation-index-toggle { align-self: flex-end; width: 38px; height: 38px; border-radius: 8px; }
+.kercad-documentation-layout[data-index-collapsed] .kercad-documentation-index-toggle { align-self: center; }
+.kercad-documentation-back-to-top { position: absolute; z-index: 1; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); width: 46px; height: 46px; border-radius: 50%; box-shadow: 0 2px 10px #0002; }
 .kercad-documentation-sidebar ul { margin: 0; padding: 0; list-style: none; }
 .kercad-documentation-sidebar nav > ul > li + li { margin-top: 8px; }
 .kercad-documentation-sidebar li > ul { margin-inline-start: 12px; padding-inline-start: 5px; border-inline-start: 1px solid var(--theme-line-d9e4eb); }
@@ -3895,7 +3904,8 @@ html[data-theme="dark"] .kercad-documentation-page {
 @media (max-width: 640px) {
   .kercad-documentation-header-title { position: static; order: 3; width: 100%; transform: none; text-align: center; }
   .kercad-documentation-layout { display: flex; flex-direction: column; }
-  .kercad-documentation-sidebar { flex-shrink: 0; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--theme-line-d9e4eb); }
+  .kercad-documentation-sidebar { flex-shrink: 0; gap: 4px; padding: 8px 12px; border-inline-end: 0; border-bottom: 1px solid var(--theme-line-d9e4eb); }
+  .kercad-documentation-layout[data-index-collapsed] .kercad-documentation-index-toggle, .kercad-documentation-index-toggle { align-self: flex-start; }
   .kercad-documentation-sidebar nav > ul { display: flex; flex-wrap: wrap; gap: 4px; }
   .kercad-documentation-sidebar nav > ul > li + li { margin-top: 0; }
   .kercad-documentation-sidebar li > ul { display: none; }

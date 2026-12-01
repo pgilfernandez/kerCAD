@@ -1592,7 +1592,10 @@
     "package.stepIntegrity": "La géométrie STEP intégrée a échoué au contrôle d’intégrité.",
     "package.stepLimit": "La géométrie STEP dépasse la limite de 128 Mo.",
     "package.stepExportFailed": "Impossible d’inclure la géométrie STEP : {reason}",
-    "documentation.toolbarGroupImage": "Groupe {group} de la barre d’outils"
+    "documentation.toolbarGroupImage": "Groupe {group} de la barre d’outils",
+    "documentation.collapseIndex": "Replier le sommaire",
+    "documentation.expandIndex": "Afficher le sommaire",
+    "documentation.backToTop": "Revenir en haut"
   },
   "content": {
     "tutorial": {

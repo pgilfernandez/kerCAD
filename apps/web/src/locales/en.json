@@ -1592,7 +1592,10 @@
     "package.stepIntegrity": "The embedded STEP geometry failed its integrity check.",
     "package.stepLimit": "The STEP geometry exceeds the 128 MB limit.",
     "package.stepExportFailed": "Could not include STEP geometry: {reason}",
-    "documentation.toolbarGroupImage": "{group} toolbar group"
+    "documentation.toolbarGroupImage": "{group} toolbar group",
+    "documentation.collapseIndex": "Collapse index",
+    "documentation.expandIndex": "Expand index",
+    "documentation.backToTop": "Back to top"
   },
   "content": {
     "tutorial": {

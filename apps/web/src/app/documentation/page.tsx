@@ -5,7 +5,7 @@ import { DashboardBrandLogo } from "@/components/DashboardBrandLogo";
 import { useEffect, useMemo, useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import Image from "next/image";
 import Markdown from "markdown-to-jsx";
-import { Copy, Download, Share2, Trash2, Upload } from "lucide-react";
+import { ArrowUp, Copy, Download, PanelLeftClose, PanelLeftOpen, Share2, Trash2, Upload } from "lucide-react";
 import { EditorHeaderActions } from "@/components/EditorHeaderActions";
 import { ToolbarEditOperationIcon, ToolbarParameterManipulatorIcon, ToolbarPositionManipulatorIcon, ToolbarRotationManipulatorIcon, ToolbarScaleManipulatorIcon } from "@/components/icons";
 import { uiText, getLocaleContent } from "@/lib/kercadI18n";
@@ -105,7 +105,11 @@ export default function DocumentationPage() {
   const iconTablesByAnchor: Partial<Record<string, GuideIconTableContent>> = iconTables;
   const dashboardDetailsByTopic: Partial<Record<string, Partial<Record<DashboardAction["icon"], string>>>> = dashboardDetails;
   const [activeSection, setActiveSection] = useState(sections[0].id);
+  const [indexCollapsed, setIndexCollapsed] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const content = useRef<HTMLDivElement>(null);
+  const indexToggleLabel = uiText(indexCollapsed ? "documentation.expandIndex" : "documentation.collapseIndex", {}, locale);
+  const backToTopLabel = uiText("documentation.backToTop", {}, locale);
   useEffect(() => {
     const root = content.current;
     if (!root) return;
@@ -123,13 +127,14 @@ export default function DocumentationPage() {
         current = headings.at(-1)?.id ?? current;
       }
       setActiveSection(current);
+      setShowBackToTop(root.scrollTop > 240);
     };
     const scroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     root.addEventListener("scroll", scroll, { passive: true });
     window.addEventListener("resize", scroll);
     update();
     return () => { root.removeEventListener("scroll", scroll); window.removeEventListener("resize", scroll); cancelAnimationFrame(frame); };
-  }, [sections]);
+  }, [sections, indexCollapsed]);
 
   useEffect(() => {
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start", behavior: "instant" });
@@ -141,9 +146,14 @@ export default function DocumentationPage() {
       <h1 className="kercad-documentation-header-title">{uiText("ui.page.documentation.9e9cf3", {}, locale)}</h1>
       <EditorHeaderActions locale={locale} onLocaleChange={setLocale} onShowLanding={() => { window.location.href = "/"; }} showDocumentation={false} startDesigning />
     </header>
-    <div className="kercad-documentation-layout">
+    <div className="kercad-documentation-layout" data-index-collapsed={indexCollapsed || undefined}>
       <aside className="kercad-documentation-sidebar">
-        <nav aria-label={uiText("ui.page.documentation.sections.05ee4a", {}, locale)}>
+        <button type="button" className="kercad-documentation-control kercad-documentation-index-toggle"
+          aria-expanded={!indexCollapsed} aria-controls="documentation-index"
+          aria-label={indexToggleLabel} title={indexToggleLabel} onClick={() => setIndexCollapsed((collapsed) => !collapsed)}>
+          {indexCollapsed ? <PanelLeftOpen size={19} aria-hidden="true" /> : <PanelLeftClose size={19} aria-hidden="true" />}
+        </button>
+        <nav id="documentation-index" hidden={indexCollapsed} aria-label={uiText("ui.page.documentation.sections.05ee4a", {}, locale)}>
           <ul>{sections.map((section) => <li key={section.id}>
             <a href={`#${section.id}`} aria-current={activeSection === section.id ? "location" : undefined}
               data-active={activeSection === section.id || section.topics.some((topic) => topic.id === activeSection) ? true : undefined}>{section.title}</a>
@@ -158,7 +168,7 @@ export default function DocumentationPage() {
           {sections.map((section) => {
             const sectionIllustration = illustrationsByAnchor[section.id];
             return <section className="kercad-documentation-section" key={section.id} aria-labelledby={section.id}>
-              <h2 id={section.id} data-guide-anchor>{section.title}</h2>
+              <h2 id={section.id} tabIndex={section.id === sections[0].id ? -1 : undefined} data-guide-anchor>{section.title}</h2>
               {section.content && <Markdown options={markdownOptions}>{section.content}</Markdown>}
               {sectionIllustration && <GuideFigure illustration={sectionIllustration} panoramic={sectionIllustration.width > 8 * sectionIllustration.height} />}
               {section.topics.map((topic) => {
@@ -221,5 +231,17 @@ export default function DocumentationPage() {
         </article>
       </div>
     </div>
+    {showBackToTop && <button type="button" className="kercad-documentation-control kercad-documentation-back-to-top"
+      aria-label={backToTopLabel} title={backToTopLabel} onClick={() => {
+        const root = content.current;
+        if (!root) return;
+        root.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
+        if (window.location.hash) {
+          window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+        }
+        root.scrollTo({ top: 0 });
+      }}>
+      <ArrowUp size={21} aria-hidden="true" />
+    </button>}
   </main>;
 }

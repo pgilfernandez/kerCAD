@@ -1592,7 +1592,10 @@
     "package.stepIntegrity": "Die Integritätsprüfung der eingebetteten STEP-Geometrie ist fehlgeschlagen.",
     "package.stepLimit": "Die STEP-Geometrie überschreitet die Grenze von 128 MB.",
     "package.stepExportFailed": "STEP-Geometrie konnte nicht eingebettet werden: {reason}",
-    "documentation.toolbarGroupImage": "Werkzeuggruppe {group}"
+    "documentation.toolbarGroupImage": "Werkzeuggruppe {group}",
+    "documentation.collapseIndex": "Inhaltsverzeichnis einklappen",
+    "documentation.expandIndex": "Inhaltsverzeichnis ausklappen",
+    "documentation.backToTop": "Nach oben"
   },
   "content": {
     "tutorial": {
