@@ -3833,9 +3833,7 @@ html[data-theme="dark"] .kercad-documentation-page {
 }
 .kercad-documentation-page article h2 { color: var(--documentation-heading); }
 .kercad-documentation-page > .kercad-dashboard-topbar { position: relative; flex-shrink: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
-html[data-theme="dark"] .kercad-documentation-page > .kercad-dashboard-topbar { background: var(--theme-surface); }
 .kercad-documentation-header-title { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; font-size: 20px; font-weight: 700; pointer-events: none; }
-html[data-theme="dark"] .kercad-documentation-header-title { color: var(--documentation-heading); }
 .kercad-documentation-page .kercad-dashboard-brand { color: white; text-decoration: none; }
 .kercad-documentation-page .dashboard-header-actions > button { cursor: pointer; }
 .kercad-documentation-layout { display: grid; grid-template-columns: clamp(240px, 23vw, 305px) minmax(0, 1fr); flex: 1; min-height: 0; }
