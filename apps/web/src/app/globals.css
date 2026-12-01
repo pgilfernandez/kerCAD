@@ -497,6 +497,7 @@ button {
 .kercad-viewport-context-toolbar .mode-intersect.active { color: var(--theme-text-7f46a5); background: var(--theme-bg-efe3f6); border-color: var(--theme-line-b58acb); }
 .kercad-viewport-context-toolbar button.active { color: var(--theme-text-006b94); background: var(--theme-bg-def5fb); border-color: var(--theme-line-6fc8df); box-shadow: inset 0 0 0 var(--accent-shade-079bc6); }
 .kercad-viewport-context-toolbar button.kercad-alignment-mode { padding: 3px; }
+html[data-theme="dark"] .kercad-viewport-context-toolbar .kercad-alignment-mode > img { filter: brightness(0) invert(1); }
 .kercad-viewport-context-toolbar .cancel { color: var(--theme-text-a3444a); }
 .kercad-viewport-context-toolbar .accept { color: var(--theme-text-23714e); }
 .kercad-viewport-context-toolbar .kercad-viewport-edge-treatment-radius { min-width: 84px; padding: 0 4px; border-top: 0; }
