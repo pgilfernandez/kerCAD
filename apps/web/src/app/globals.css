@@ -9516,6 +9516,7 @@ html[data-theme="dark"] .kercad-dashboard-shell [data-tutorial="dashboard-projec
 .kercad-challenge-card .challenge-open { width: 100%; height: 100%; padding: 13px; display: flex; flex-direction: column; border: 0; background: transparent; text-align: left; }
 .kercad-challenge-card .challenge-cover { position: relative; width: 100%; height: auto; aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; color: var(--theme-link); background: linear-gradient(145deg, var(--accent-shade-eef6ff), var(--accent-shade-e6f7fb)); border-radius: 8px; }
 .kercad-challenge-card .challenge-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.kercad-challenge-cover-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; font-size: 12px; font-weight: 700; }
 .kercad-challenge-new-card .challenge-cover { background: var(--theme-bg-eef5ff); }
 .kercad-challenge-new-card .challenge-cover :is(img, svg) { position: static; width: 82px; height: 82px; object-fit: contain; }
 .kercad-challenge-new-card .challenge-copy > span { min-height: 0; }

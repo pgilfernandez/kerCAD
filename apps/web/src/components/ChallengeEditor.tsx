@@ -8,6 +8,7 @@ import type { CapturedChallengeParameter } from "@/lib/challengeParameterCapture
 import { joinChallengeParameterGroups } from "@/lib/challengeParameters";
 import { ChallengeStepPreview } from "@/components/ChallengePlayer";
 import { ChallengeImageEditor } from "@/components/ChallengeImageEditor";
+import { ChallengeCoverPlaceholder } from "@/components/ChallengeCoverPlaceholder";
 
 export type ChallengeDock = "floating" | "left" | "right";
 type ImageEdit = { target: "cover"; source: string } | { target: "step"; stepId: string; source: string };
@@ -136,7 +137,7 @@ export function ChallengeEditor({ challenge, dock, capture, selectionParameters 
       </section>
       <label><span>{uiText("ui.challengeeditor.challenge.description.7da134")}</span><textarea rows={5} value={draft.description ?? ""} onChange={(event) => setDraft((current) => ({ ...current, description: event.target.value }))} /></label>
       <section className="kercad-challenge-capture">
-        {draft.cover ? <img src={draft.cover} alt={uiText("ui.challengeeditor.challenge.thumbnail.730801")} /> : <div className="kercad-challenge-capture-placeholder"><ImageUp size={35} /><span>{uiText("ui.challengeeditor.challenge.thumbnail.730801")}</span></div>}
+        {draft.cover ? <img src={draft.cover} alt={uiText("ui.challengeeditor.challenge.thumbnail.730801")} /> : <ChallengeCoverPlaceholder challengeId={draft.id} size={35} caption={uiText("ui.challengeeditor.challenge.thumbnail.730801")} />}
         <div className="kercad-challenge-capture-actions">{draft.cover && editImageButton({ target: "cover", source: draft.cover })}<button type="button" title={uiText("ui.challengeeditor.capture.3d.view.7e66f5")} aria-label={uiText("ui.challengeeditor.capture.3d.view.for.thumbnail.7f5ccf")} onClick={() => onCapture("__cover__")}><Camera size={19} /></button><button type="button" title={uiText("ui.challengeeditor.upload.thumbnail.d99bf5")} aria-label={uiText("ui.challengeeditor.upload.thumbnail.d99bf5")} onClick={() => coverInputRef.current?.click()}><ImageUp size={19} /></button>{draft.cover && downloadImageButton(draft.cover, "cover")}</div>
         <small>{uiText("ui.challengeeditor.recommended.image.size.1200.750.px.3f3182")}</small>
         <input ref={coverInputRef} hidden type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" onChange={(event) => { loadImage(event.target.files?.[0], "cover"); event.target.value = ""; }} />

@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, Brush, createLucideIcon, Hand, Maximize, Minus, Plus, Redo2, Square, Trash2, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
-import { ACCENT_COLOR_PRESETS } from "@/components/AccentColorOptions";
+import { ACCENT_COLOR_PRESETS } from "@/lib/colorPalette";
 import { AdvancedNumberInput } from "@/components/AdvancedNumberFields";
 import { uiText } from "@/lib/kercadI18n";
 import { useAppAccent } from "@/lib/useAppAccent";

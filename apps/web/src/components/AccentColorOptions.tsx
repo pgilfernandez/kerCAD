@@ -1,15 +1,10 @@
 "use client";
 
 import { useAppAccent } from "@/lib/useAppAccent";
+import { ACCENT_COLOR_PRESETS } from "@/lib/colorPalette";
 import type { KercadLocale } from "@/lib/kercadI18n";
 import { uiText } from "@/lib/kercadI18n";
 import { Plus } from "lucide-react";
-
-export const ACCENT_COLOR_PRESETS = [
-  // Left-to-right order in public/assets/kercad/logo_color_palette.svg.
-  "#c83f46", "#9b6641", "#d9843d", "#ffea50", "#94bf42",
-  "#54b3c6", "#5476c6", "#9954c6", "#bd54a3",
-];
 
 export function AccentColorOptions({ locale = "en" }: { locale?: KercadLocale }) {
   const { accent, setAccent } = useAppAccent();

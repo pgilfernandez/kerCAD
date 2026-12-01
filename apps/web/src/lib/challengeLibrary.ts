@@ -63,7 +63,7 @@ type ChallengeManifest = {
   description?: string;
   author?: string;
   categories?: string[];
-  cover?: string;
+  cover?: string | null;
   steps: Array<{
     id?: string;
     label?: string;
@@ -172,7 +172,8 @@ export async function importChallengePackage(file: File): Promise<KercadChalleng
     categories: Array.isArray(manifest.categories) ? [...new Set(manifest.categories.map((category) => String(category).trim()).filter(Boolean))].slice(0, 12) : undefined,
     version: manifest.version,
     installedAt: Date.now(),
-    cover: safeAsset(files, manifest.cover) ?? steps.find((step) => step.image)?.image,
+    // Older packages omitted the cover to use the first step image.
+    cover: manifest.cover === null ? undefined : safeAsset(files, manifest.cover) ?? steps.find((step) => step.image)?.image,
     steps,
     workspaceDocument,
   };
@@ -217,7 +218,7 @@ export function exportChallengePackage(challenge: KercadChallenge) {
     description: challenge.description,
     author: challenge.author,
     categories: challenge.categories?.length ? challenge.categories : undefined,
-    cover: imagePath(challenge.cover ?? challenge.steps.find((step) => step.image)?.image, "cover"),
+    cover: imagePath(challenge.cover, "cover") ?? null,
     steps,
     workspace,
   };

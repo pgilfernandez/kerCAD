@@ -1,12 +1,13 @@
 "use client";
 
 import { ChallengeIcon } from "@/components/ChallengeIcon";
+import { ChallengeCoverPlaceholder } from "@/components/ChallengeCoverPlaceholder";
 
 import { DashboardBrandLogo } from "@/components/DashboardBrandLogo";
 
 import { CreateDesignIcon } from "@/components/CreateDesignIcon";
 import { LEGACY_PROJECT_ACCEPT } from "@/lib/legacyBrand";
-import { Copy, Download, FileArchive, Grid3X3, List, PencilRuler, Search, Share2, Trash2, Upload, X } from "lucide-react";
+import { Copy, Download, Grid3X3, List, PencilRuler, Search, Share2, Trash2, Upload, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ToolbarEditOperationIcon } from "@/components/icons";
 import { SharedProjects } from "@/components/SharedProjects";
@@ -138,7 +139,7 @@ export function ProjectDashboard({ projects, sharedEnabled = false, onSharedSave
             </article> : null}
             {visibleChallenges.map((challenge) => <article className="kercad-challenge-card" key={challenge.id}>
               <button className="challenge-open" type="button" onClick={() => onStartChallenge(challenge)}>
-                <span className="challenge-cover">{challenge.cover ? <img src={challenge.cover} alt="" /> : <FileArchive size={52} />}</span>
+                <span className="challenge-cover">{challenge.cover ? <img src={challenge.cover} alt="" /> : <ChallengeCoverPlaceholder challengeId={challenge.id} size={52} />}</span>
                 <span className="challenge-copy"><strong>{challenge.title}</strong><span>{challenge.description || t("dashboard.guided.kercad.activity.4fcbd0")}</span>{challenge.categories?.length ? <span className="challenge-categories">{challenge.categories.map((category) => <i key={category}>{category}</i>)}</span> : null}{challenge.author ? <em>{t("dashboard.by.e13a27", { name: challenge.author })}</em> : null}</span>
               </button>
               <nav className="challenge-actions" aria-label={t("dashboard.actions.for.0a35ec", { name: challenge.title })}>
