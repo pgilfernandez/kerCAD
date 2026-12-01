@@ -3840,7 +3840,8 @@ html[data-theme="dark"] .kercad-documentation-page {
 .kercad-documentation-layout[data-index-collapsed] { grid-template-columns: 56px minmax(0, 1fr); }
 .kercad-documentation-sidebar { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden; padding: 14px; background: var(--theme-surface); border-inline-end: 1px solid var(--theme-line-d9e4eb); }
 .kercad-documentation-layout[data-index-collapsed] .kercad-documentation-sidebar { padding-inline: 8px; }
-.kercad-documentation-sidebar nav { min-height: 0; overflow-y: auto; }
+.kercad-documentation-sidebar nav { min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.kercad-documentation-sidebar nav::-webkit-scrollbar { display: none; }
 .kercad-documentation-control { display: grid; place-items: center; flex-shrink: 0; border: 1px solid var(--theme-line-d9e4eb); color: var(--documentation-text); background: var(--theme-surface); cursor: pointer; }
 .kercad-documentation-control:hover { background: var(--theme-active); }
 .kercad-documentation-control:focus-visible { outline: 2px solid var(--accent-solid); outline-offset: 2px; }
