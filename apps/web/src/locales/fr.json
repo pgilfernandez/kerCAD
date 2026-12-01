@@ -826,8 +826,8 @@
     "ui.page.documentation.9e9cf3": "Documentation",
     "ui.page.in.this.guide.fec75f": "Dans ce guide",
     "ui.page.documentation.sections.05ee4a": "Rubriques documentaires",
-    "ui.page.learn.to.design.with.kercad.527e8b": "Apprenez à concevoir avec kerCAD",
-    "ui.page.find.user.guides.tutorials.and.resources.for.lea.d0ae27": "Trouvez ici des guides d'utilisation, des didacticiels et des ressources pour apprendre la CAO paramétrique. Cette page est en construction.",
+    "ui.page.learn.to.design.with.kercad.527e8b": "Guide d’utilisation de kerCAD",
+    "ui.page.find.user.guides.tutorials.and.resources.for.lea.d0ae27": "Configurez kerCAD, organisez vos projets, modélisez en 3D, créez des esquisses et préparez des activités guidées.",
     "ui.layout.kercad.parametric.cad.for.learning.9bfd81": "kerCAD — CAO paramétrique pour l'apprentissage",
     "ui.layout.local.open.source.parametric.cad.editor.designed.e15816": "Éditeur de CAO paramétrique local et open source conçu pour l'éducation.",
     "ui.page.solicitud.de.migracion.invalida.741d9b": "Demande de migration invalide.",
@@ -1912,18 +1912,117 @@
       "sections": [
         {
           "id": "getting-started",
-          "title": "Commencer",
-          "content": "Créez un projet vide, ajoutez des formes et ajustez leurs paramètres. Utilisez l’arborescence des opérations pour revoir et modifier chaque étape."
+          "title": "Premiers pas",
+          "content": "Dans l’en-tête, choisissez la langue de l’interface, la couleur d’accent et le thème clair ou sombre. L’accent colore les éléments mis en évidence. Pour colorer une pièce, modifiez ses propriétés. Les noms et les consignes que vous saisissez restent dans leur langue d’origine.\n\nOuvrez **Projets** pour concevoir librement ou **Défis** pour suivre une activité guidée.",
+          "topics": []
+        },
+        {
+          "id": "projects",
+          "title": "Projets",
+          "content": "Dans kerCAD, un projet conserve les objets et la suite des opérations qui forment chaque corps. Si vous modifiez une opération antérieure, le résultat est reconstruit.",
+          "topics": [
+            {
+              "id": "project-create",
+              "title": "Créer un projet",
+              "content": "1. Ouvrez **Projets** et sélectionnez la carte de création d’un dessin.\n2. Nommez le projet pour le retrouver dans la bibliothèque.\n3. Depuis **Créer**, ajoutez une forme, commencez une esquisse ou créez un objet vide. L’arborescence de droite affiche les objets et leurs opérations.\n\nLe navigateur enregistre les modifications. La bibliothèque locale dépend du profil du navigateur et de l’adresse du site. Exportez une copie modifiable avant d’effacer les données du site ou de changer d’appareil."
+            },
+            {
+              "id": "project-manage",
+              "title": "Ouvrir, modifier et dupliquer",
+              "content": "Ouvrez la carte d’un projet pour reprendre le dessin. Les actions de la carte permettent de le renommer, le dupliquer, l’exporter ou le supprimer. La copie est indépendante. Si la bibliothèque **Partagés** est disponible, un projet partagé s’ouvre sous forme de copie locale. La publication des changements se fait explicitement.\n\n[Projets partagés](https://github.com/pgilfernandez/kerCAD/blob/main/docs/shared-projects.md)"
+            },
+            {
+              "id": "project-import",
+              "title": "Importer",
+              "content": "Choisissez **Importer**, sélectionnez un fichier ou déposez-le dans la boîte de dialogue. Depuis la bibliothèque, l’import crée un projet local. Dans l’éditeur, vous pouvez ouvrir un projet kerCAD séparément ou ajouter ses objets au dessin actuel.\n\n| Fichier | Résultat |\n| --- | --- |\n| .kercad, .json compatible | Projet modifiable avec sa structure paramétrique. |\n| .step, .stp | Solide CAO auquel vous pouvez ajouter des opérations. |\n| .stl, .obj | Maillage de référence pour tracer ou comparer. |\n| .svg | Dessin vectoriel importé comme esquisse avec extrusion depuis la vue 3D. |\n| .jpg, .jpeg, .png | Image de référence déplaçable, orientable et redimensionnable. |"
+            },
+            {
+              "id": "project-export",
+              "title": "Exporter",
+              "content": "- **Projet kerCAD (.kercad).** Conserve l’historique, les paramètres et les ressources. Le format actuel inclut la géométrie STEP finale.\n- **STEP.** Exporte la géométrie solide vers un autre logiciel de CAO. Choisissez le projet entier ou les objets sélectionnés.\n- **STL.** Exporte un maillage binaire en millimètres pour la fabrication. Choisissez la portée et la résolution du maillage.\n\n[Format des fichiers de projet](https://github.com/pgilfernandez/kerCAD/blob/main/docs/KERCAD_PROJECT_FORMAT.md)"
+            }
+          ]
+        },
+        {
+          "id": "view-3d",
+          "title": "Vue 3D",
+          "content": "Sélectionnez un objet pour modifier le corps entier et sa transformation. Sélectionnez une opération pour modifier une étape de sa construction, par exemple la largeur d’une boîte ou le rayon de son congé.",
+          "topics": [
+            {
+              "id": "workspace-panels",
+              "title": "Panneaux et barres d’outils",
+              "content": "- **Barre du haut.** Historique, presse-papiers, création, modification, aides, annotations et fichiers.\n- **Vue 3D.** Corps, plan de travail et poignées. Certaines opérations demandent de sélectionner des faces ou des arêtes.\n- **Panneau droit.** Arborescence, actions sur la sélection et propriétés. Vous pouvez réordonner les opérations, modifier l’origine et simplifier ou masquer l’arborescence.\n- **Barre gauche et barre contextuelle.** La première gère la caméra et l’affichage. La seconde varie selon l’outil ou la sélection.\n- **Grille.** Réglez séparément l’affichage, le pas visuel et le pas d’accrochage."
+            },
+            {
+              "id": "camera-navigation",
+              "title": "Navigation",
+              "content": "| Action | Souris | Tactile |\n| --- | --- | --- |\n| Déplacer la vue | Faites glisser avec le bouton du milieu. | Déplacez deux doigts ensemble. |\n| Zoomer | Tournez la molette. | Écartez ou rapprochez deux doigts. |\n| Orbiter | Faites glisser avec le bouton droit. | Faites glisser un doigt dans une zone libre. |"
+            },
+            {
+              "id": "manipulators",
+              "title": "Manipulateurs",
+              "content": "Les poignées disponibles dépendent de la sélection. Activez-les dans les commandes contextuelles.\n\n#### Déplacement et rotation\nFaites glisser une flèche pour déplacer le corps sur un seul axe. X est rouge, Y vert et Z bleu. La cote temporaire indique la distance parcourue. Faites glisser un arc pour tourner autour de l’origine de l’élément. Pour saisir des coordonnées ou des angles précis, utilisez les propriétés.\n\n#### Mise à l’échelle\nTirez une poignée en losange. Le sommet opposé reste fixe. Maintenez **Maj** pour conserver les proportions. Les cotes X, Y et Z indiquent les dimensions de la boîte. En vue latérale exacte, la cote suivant l’axe de la caméra est masquée tant que sa valeur reste fixe.\n\n#### Paramètres et déformation\nModifiez la largeur, le rayon d’un congé ou la distance d’extrusion à l’aide des poignées. Les opérations suivantes se reconstruisent. Un angle de dépouille peut rétrécir ou élargir une extrusion compatible. Une section elliptique permet de régler ses deux dimensions séparément."
+            },
+            {
+              "id": "numeric-fields",
+              "title": "Champs numériques",
+              "content": "Saisissez une valeur et validez avec **Entrée**. Dans les champs compatibles, faites glisser horizontalement ou utilisez la molette. Faites glisser verticalement pour sélectionner plusieurs champs groupés et les modifier ensemble. Vous pouvez saisir des calculs comme 30 / 2 ou 2 cm + 5 mm."
+            },
+            {
+              "id": "view-cube",
+              "title": "Cube de navigation et caméra",
+              "content": "Cliquez sur une face du cube pour aligner la vue sur un axe, ou sur une arête ou un sommet pour une vue oblique. La barre gauche permet de revenir à la vue initiale, de passer de la projection orthographique à la perspective, d’afficher le filaire, de cadrer le modèle ou la sélection et de régler le zoom."
+            },
+            {
+              "id": "modeling-tools",
+              "title": "Outils 3D",
+              "content": "#### Historique et presse-papiers\nAnnulez ou rétablissez les modifications. Copiez, collez ou dupliquez des objets et des opérations. Vérifiez le niveau sélectionné avant de supprimer. Contrôlez le résultat après avoir déplacé une opération dont d’autres dépendent.\n\n#### Créer\nAjoutez une forme et réglez ses dimensions dans les propriétés.\n\n| Forme | Paramètres principaux |\n| --- | --- |\n| Boîte et boîte arrondie | Largeur, profondeur, hauteur et, pour la seconde, rayon des coins. |\n| Cylindre et tube | Rayon et hauteur. Pour le tube, épaisseur de paroi et section elliptique selon la variante. |\n| Cône et pyramide | Base, hauteur et rayon supérieur. |\n| Prisme polygonal | Taille du profil, nombre de côtés et hauteur. |\n| Coin, toit et toit arrondi | Largeur, profondeur et hauteur du profil. |\n| Tore | Grand rayon, rayon du tube, paramètres d’ellipse ou de balayage selon la variante. |\n| Sphère et demi-sphère | Rayon, dimensions indépendantes en mode ellipsoïde, hauteur pour la demi-sphère. |\n| Texte extrudé | Texte, police, style, taille, espacement, alignement et hauteur. |\n| Solide de Platon | Type et taille. Tétraèdre, cube, octaèdre, dodécaèdre ou icosaèdre. |\n| Engrenage | Taille extérieure, hauteur, nombre et profondeur des dents, rayon de l’alésage. |\n\nCréez une esquisse pour dessiner un profil ou un trajet. Fermez le profil destiné à former un solide. Utilisez deux esquisses distinctes pour le profil et le trajet d’un balayage.\n\n#### Modifier\n- **Chanfrein ou congé.** Sélectionnez les arêtes et réglez la taille du chanfrein ou le rayon.\n- **Extrusion, révolution et balayage.** Extrudez un profil fermé ou une face, faites tourner un profil autour d’un axe ou suivez un trajet séparé. Selon l’opération, créez un corps, ajoutez ou retirez de la matière.\n- **Coque.** Réglez l’épaisseur et choisissez les faces à ouvrir.\n- **Miroir et répétitions.** Réfléchissez par rapport à un plan ou une face. Répétez suivant une direction ou autour d’un axe en réglant le nombre, le pas ou l’angle.\n- **Booléens entre objets.** L’union combine la matière, la soustraction retire le deuxième volume et l’intersection garde le volume commun.\n\n#### Aides et annotations\nLa vue en coupe montre l’intérieur du corps. Placez le plan de travail sur une face compatible, revenez au plan global ou posez la sélection sur le plan actif. Réglez l’accrochage à la grille. Alignez sur le dernier élément sélectionné ou sur la boîte du groupe, par le minimum, le centre ou le maximum d’un axe.\n\nUne cote linéaire relie deux points. Affichez ou masquez la mesure et choisissez le trait et les extrémités pour créer une cote, une flèche ou un repère. Ajoutez une cote angulaire, une étiquette ou un marqueur circulaire, elliptique ou rectangulaire. La barre de gestion donne accès aux fichiers et aux réglages."
+            }
+          ]
         },
         {
           "id": "sketches",
-          "title": "Esquisses et contraintes",
-          "content": "Dessinez des lignes et des courbes, ajoutez des cotes et des contraintes et enregistrez l'esquisse pour l'utiliser dans des opérations 3D."
+          "title": "Vue d’esquisse",
+          "content": "Une esquisse est une géométrie 2D modifiable sur un plan. Enregistrez l’esquisse pour appliquer les changements ou annulez pour quitter. Fermez les profils destinés à des solides. Les chemins ouverts peuvent guider une autre opération.",
+          "topics": [
+            {
+              "id": "sketch-navigation",
+              "title": "Navigation et sélection",
+              "content": "Déplacez la vue avec le bouton du milieu et zoomez avec la molette. Activez **Sélectionner** et cliquez sur un point, un segment ou une figure. Sélectionnez les éléments requis avant d’appliquer un outil."
+            },
+            {
+              "id": "sketch-tools",
+              "title": "Outils d’esquisse",
+              "content": "#### Dessiner\nTracez des polylignes, des courbes de Bézier, des rectangles par coins opposés ou par centre et coin, et des rectangles arrondis. Ajoutez des cercles, arcs par centre, ellipses, polygones réguliers et rainures droites ou courbes. Le dessin à main levée peut être lissé. Le texte peut aussi faire partie de la géométrie.\n\n#### Modifier les points et les tracés\nUn coin permet une rupture. Les poignées indépendantes se règlent séparément. Le lissage symétrique conserve des poignées alignées et de même longueur. Le lissage automatique calcule les tangentes. Convertissez un tracé en guide de construction, insérez un nœud, reliez ou fusionnez des extrémités, supprimez un nœud et reconnectez ses voisins, simplifiez, séparez ou ajustez aux intersections. L’historique et le presse-papiers s’appliquent à l’esquisse en cours.\n\n#### Annoter et importer un SVG\nAjoutez des cotes linéaires ou angulaires, des flèches, des traits, du texte et des marqueurs. Ces annotations expliquent le dessin. Les contraintes pilotent sa géométrie. Importez un SVG modifiable dans l’esquisse, puis vérifiez l’échelle et la fermeture des profils."
+            },
+            {
+              "id": "sketch-display",
+              "title": "Panneau de gauche",
+              "content": "Revenez à la vue initiale, zoomez et affichez séparément les longueurs, les cotes et les symboles de contrainte. Masquer un symbole conserve la contrainte."
+            },
+            {
+              "id": "sketch-constraints",
+              "title": "Panneau des contraintes",
+              "content": "Sélectionnez la géométrie pour activer les outils correspondants.\n\n| Contrainte géométrique | Effet |\n| --- | --- |\n| Horizontale ou verticale | Aligne un segment sur l’axe correspondant. |\n| Parallèle ou perpendiculaire | Maintient deux segments parallèles ou à 90°. |\n| Concentrique | Donne un centre commun à deux cercles. |\n| Égale | Égalise les longueurs ou les rayons compatibles. |\n| Milieu | Maintient un point au milieu d’un segment. |\n| Point sur géométrie | Maintient un point sur un segment, un cercle ou un arc. |\n| Tangente | Maintient le même sens local au contact de deux éléments compatibles. |\n| Symétrie | Réfléchit deux points par rapport à une ligne. |\n| Coïncidence | Superpose deux points. |\n| Fixer le point | Bloque les deux coordonnées du point. |\n\nUne cote de longueur, de distance X ou de distance Y règle la distance réelle ou sa projection horizontale ou verticale. Le diamètre et le rayon contrôlent la taille d’un cercle ou d’un arc. L’angle règle l’orientation d’un segment, l’angle entre segments ou l’ouverture d’un arc.\n\nPour une plaque rectangulaire, fixez un coin, imposez des côtés horizontaux et verticaux et cotez un côté dans chaque direction."
+            }
+          ]
         },
         {
           "id": "tutorials",
-          "title": "Tutoriels",
-          "content": "À venir : exercices guidés, exemples et ressources pédagogiques."
+          "title": "Défis",
+          "content": "Un défi rassemble des consignes, des images, des valeurs et éventuellement un modèle de départ.",
+          "topics": [
+            {
+              "id": "challenge-play",
+              "title": "Suivre un défi",
+              "content": "Ouvrez la carte d’un défi pour créer un projet local indépendant. Lisez les étapes dans le panneau et utilisez **Précédent** et **Suivant**. Choisissez **Terminer** au dernier pas. Exportez le projet obtenu en .kercad pour le remettre ou le reprendre ailleurs.\n\nAncrez le panneau à gauche ou à droite, ou laissez-le flottant et déplacez-le par son en-tête. Rouvrez-le avec l’icône des défis pour reprendre à la même étape."
+            },
+            {
+              "id": "challenge-manage",
+              "title": "Gérer les défis",
+              "content": "#### Créer\nCréez un défi et indiquez son titre, sa description, son auteur et ses catégories. Importez ou capturez une couverture, ou choisissez l’image d’une étape. Sans image, la couverture utilise une couleur pâle de la palette et l’icône du défi dans une nuance plus foncée. Cette couleur reste associée au défi. Écrivez les étapes, ajoutez des images ou des valeurs, préparez le modèle de départ et terminez.\n\n#### Modifier, dupliquer et distribuer\nModifiez la fiche, la couverture, les étapes ou le modèle et terminez pour enregistrer. Dupliquez le défi pour préparer une variante indépendante. Importez ou exportez un défi au format ZIP kerCAD pour l’installer ou le distribuer. Le projet .kercad de l’élève est un fichier distinct.\n\n[Distribution des défis en classe](https://github.com/pgilfernandez/kerCAD/blob/main/docs/classroom-challenges.md)"
+            }
+          ]
         }
       ]
     },

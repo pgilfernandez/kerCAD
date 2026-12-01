@@ -826,8 +826,8 @@
     "ui.page.documentation.9e9cf3": "Dokumentation",
     "ui.page.in.this.guide.fec75f": "In diesem Ratgeber",
     "ui.page.documentation.sections.05ee4a": "Dokumentationsabschnitte",
-    "ui.page.learn.to.design.with.kercad.527e8b": "Lernen Sie, mit kerCAD zu entwerfen",
-    "ui.page.find.user.guides.tutorials.and.resources.for.lea.d0ae27": "Hier finden Sie Benutzerhandbücher, Tutorials und Ressourcen zum Erlernen parametrischer CAD. Diese Seite befindet sich im Aufbau.",
+    "ui.page.learn.to.design.with.kercad.527e8b": "kerCAD-Benutzerhandbuch",
+    "ui.page.find.user.guides.tutorials.and.resources.for.lea.d0ae27": "Richte kerCAD ein, organisiere Projekte, modelliere in 3D, erstelle Skizzen und bereite angeleitete Aufgaben vor.",
     "ui.layout.kercad.parametric.cad.for.learning.9bfd81": "kerCAD – Parametrisches CAD zum Lernen",
     "ui.layout.local.open.source.parametric.cad.editor.designed.e15816": "Lokaler, quelloffener parametrischer CAD-Editor für den Bildungsbereich.",
     "ui.page.solicitud.de.migracion.invalida.741d9b": "Ungültige Migrationsanfrage.",
@@ -1913,17 +1913,116 @@
         {
           "id": "getting-started",
           "title": "Erste Schritte",
-          "content": "Erstellen Sie ein leeres Projekt, fügen Sie Formen hinzu und passen Sie deren Parameter an. Verwenden Sie den Operationsbaum, um jeden Schritt erneut anzuzeigen und zu bearbeiten."
+          "content": "Wähle in der Kopfzeile die Sprache der Oberfläche, die Akzentfarbe und das helle oder dunkle Design. Die Akzentfarbe hebt Bedienelemente hervor. Die Farbe eines Bauteils änderst du in seinen Eigenschaften. Selbst eingegebene Namen und Anleitungen bleiben in ihrer ursprünglichen Sprache.\n\nÖffne **Projekte** zum freien Konstruieren oder **Herausforderungen** für angeleitete Aufgaben.",
+          "topics": []
+        },
+        {
+          "id": "projects",
+          "title": "Projekte",
+          "content": "Ein kerCAD-Projekt speichert die Objekte und die Folge der Operationen, aus denen ihre Körper entstehen. Wenn du eine frühere Operation änderst, baut kerCAD das Ergebnis neu auf.",
+          "topics": [
+            {
+              "id": "project-create",
+              "title": "Ein Projekt erstellen",
+              "content": "1. Öffne **Projekte** und wähle die Kachel für einen neuen Entwurf.\n2. Benenne das Projekt, damit du es in der Bibliothek wiederfindest.\n3. Füge unter **Erstellen** eine Form hinzu, beginne eine Skizze oder erstelle ein leeres Objekt. Der Baum rechts zeigt die Objekte und ihre Operationen.\n\nDer Browser speichert Änderungen lokal. Die Bibliothek hängt vom Browserprofil und von der Adresse der Anwendung ab. Exportiere eine bearbeitbare Kopie, bevor du die Websitedaten löschst oder das Gerät wechselst."
+            },
+            {
+              "id": "project-manage",
+              "title": "Öffnen, bearbeiten und duplizieren",
+              "content": "Öffne die Projektkachel, um weiterzuarbeiten. Über ihre Aktionen kannst du das Projekt umbenennen, duplizieren, exportieren oder löschen. Ein Duplikat ist eigenständig. Ist eine gemeinsame Bibliothek verfügbar, öffnet sich ein geteiltes Projekt als lokale Kopie. Änderungen müssen ausdrücklich veröffentlicht werden.\n\n[Geteilte Projekte](https://github.com/pgilfernandez/kerCAD/blob/main/docs/shared-projects.md)"
+            },
+            {
+              "id": "project-import",
+              "title": "Importieren",
+              "content": "Wähle **Importieren** und wähle eine Datei aus oder ziehe sie in den Dialog. In der Bibliothek entsteht ein lokales Projekt. Im Editor kannst du ein kerCAD-Projekt separat öffnen oder seine Objekte zum aktuellen Entwurf hinzufügen.\n\n| Datei | Ergebnis |\n| --- | --- |\n| .kercad, kompatible .json | Bearbeitbares Projekt mit seiner parametrischen Struktur. |\n| .step, .stp | CAD-Volumenkörper, den du mit weiteren Operationen bearbeiten kannst. |\n| .stl, .obj | Referenznetz zum Nachzeichnen oder Vergleichen. |\n| .svg | Vektorzeichnung, die aus der 3D-Ansicht als Skizze mit Extrusion importiert wird. |\n| .jpg, .jpeg, .png | Ebenes Referenzbild, das du verschieben, drehen und skalieren kannst. |"
+            },
+            {
+              "id": "project-export",
+              "title": "Exportieren",
+              "content": "- **kerCAD-Projekt (.kercad).** Behält Verlauf, Parameter und Ressourcen. Das aktuelle Format enthält zusätzlich die endgültige STEP-Geometrie.\n- **STEP.** Exportiert Volumengeometrie für andere CAD-Programme. Wähle das Gesamtprojekt oder die ausgewählten Objekte.\n- **STL.** Exportiert ein binäres Netz in Millimetern für die Fertigung. Wähle Umfang und Auflösung.\n\n[Projektdateiformat](https://github.com/pgilfernandez/kerCAD/blob/main/docs/KERCAD_PROJECT_FORMAT.md)"
+            }
+          ]
+        },
+        {
+          "id": "view-3d",
+          "title": "3D-Ansicht",
+          "content": "Wähle ein Objekt, um den ganzen Körper und seine Transformation zu bearbeiten. Wähle eine Operation, um einen Konstruktionsschritt zu ändern, etwa die Breite eines Quaders oder den Radius einer Verrundung.",
+          "topics": [
+            {
+              "id": "workspace-panels",
+              "title": "Bereiche und Werkzeugleisten",
+              "content": "- **Obere Leiste.** Verlauf, Zwischenablage, Erstellen, Ändern, Hilfen, Anmerkungen und Dateien.\n- **3D-Ansicht.** Körper, Arbeitsebene und Griffe. Einige Werkzeuge benötigen ausgewählte Flächen oder Kanten.\n- **Rechter Bereich.** Objekt- und Operationsbaum, Aktionen für die Auswahl und Eigenschaften. Du kannst Operationen umsortieren, den Ursprung bearbeiten und den Baum vereinfachen oder ausblenden.\n- **Linke und kontextabhängige Leiste.** Links steuerst du Kamera und Darstellung. Die kontextabhängige Leiste passt sich Werkzeug und Auswahl an.\n- **Raster.** Stelle Sichtbarkeit, sichtbaren Abstand und Fangschritt getrennt ein."
+            },
+            {
+              "id": "camera-navigation",
+              "title": "Navigation",
+              "content": "| Aktion | Maus | Touch |\n| --- | --- | --- |\n| Ansicht verschieben | Mit der mittleren Taste ziehen. | Zwei Finger gemeinsam verschieben. |\n| Vergrößern oder verkleinern | Am Mausrad drehen. | Zwei Finger auseinander- oder zusammenziehen. |\n| Umkreisen | Mit der rechten Taste ziehen. | Einen Finger über einen freien Bereich ziehen. |"
+            },
+            {
+              "id": "manipulators",
+              "title": "Manipulatoren",
+              "content": "Die verfügbaren Griffe hängen von der Auswahl ab. Du kannst sie über die Kontextsteuerung einblenden.\n\n#### Verschieben und drehen\nZiehe einen Pfeil, um entlang einer Achse zu verschieben. X ist rot, Y grün und Z blau. Die temporäre Bemaßung zeigt die Strecke seit Beginn des Ziehens. Ziehe einen Bogen, um um den Ursprung des ausgewählten Elements zu drehen. Genaue Koordinaten und Winkel kannst du in den Eigenschaften eingeben.\n\n#### Skalieren\nZiehe einen rautenförmigen Eckgriff. Die gegenüberliegende Ecke bleibt fest. Halte die **Umschalttaste** für proportionale Skalierung. Die temporären Maße X, Y und Z geben die Größe des Begrenzungsrahmens an. In einer exakten Seitenansicht wird das Maß entlang der Kameraachse ausgeblendet, solange es unverändert bleibt.\n\n#### Parameter und Verformung\nÄndere etwa die Breite, den Verrundungsradius oder die Extrusionslänge über einen Griff. Nachfolgende Operationen werden neu berechnet. Ein Verjüngungswinkel macht geeignete Extrusionen enger oder weiter. Bei elliptischen Querschnitten kannst du die beiden Abmessungen getrennt verändern."
+            },
+            {
+              "id": "numeric-fields",
+              "title": "Zahlenfelder",
+              "content": "Gib einen Wert ein und bestätige mit **Enter**. In geeigneten Feldern kannst du horizontal ziehen oder das Mausrad verwenden. Ziehe in Feldgruppen vertikal, um mehrere Felder gemeinsam zu bearbeiten. Ausdrücke wie 30 / 2 und 2 cm + 5 mm sind ebenfalls möglich."
+            },
+            {
+              "id": "view-cube",
+              "title": "Navigationswürfel und Kamera",
+              "content": "Klicke auf eine Würfelfläche für eine achsparallele Ansicht oder auf eine Kante oder Ecke für eine schräge Ansicht. Die linke Leiste bietet die Ausgangsansicht, orthografische und perspektivische Projektion, Drahtgitter, Einpassen des Modells oder der Auswahl und Zoom."
+            },
+            {
+              "id": "modeling-tools",
+              "title": "3D-Werkzeuge",
+              "content": "#### Verlauf und Zwischenablage\nMache Änderungen rückgängig oder stelle sie wieder her. Kopiere, füge ein oder dupliziere Objekte und Operationen. Prüfe vor dem Löschen die ausgewählte Ebene im Baum. Kontrolliere das Ergebnis, wenn du abhängige Operationen umsortierst.\n\n#### Erstellen\nFüge eine Form hinzu und ändere ihre Parameter in den Eigenschaften.\n\n| Form | Wichtige Parameter |\n| --- | --- |\n| Quader und abgerundeter Quader | Breite, Tiefe, Höhe und gegebenenfalls Eckenradius. |\n| Zylinder und Rohr | Radius und Höhe. Beim Rohr Wandstärke und je nach Variante ein elliptischer Querschnitt. |\n| Kegel und Pyramide | Grundfläche, Höhe und oberer Radius. |\n| Polygonprisma | Profilgröße, Seitenzahl und Höhe. |\n| Keil, Dach und Runddach | Breite, Tiefe und Profilhöhe. |\n| Torus | Hauptradius, Rohrradius, je nach Variante Ellipse oder Umlaufwinkel. |\n| Kugel und Halbkugel | Radius, getrennte Abmessungen im Ellipsoidmodus und Höhe der Halbkugel. |\n| Extrudierter Text | Text, Schrift, Stil, Größe, Abstand, Ausrichtung und Extrusionshöhe. |\n| Platonischer Körper | Typ und Größe. Tetraeder, Würfel, Oktaeder, Dodekaeder oder Ikosaeder. |\n| Zahnrad | Außengröße, Höhe, Zahnzahl, Zahntiefe und Bohrungsradius. |\n\nErstelle eine Skizze für ein Profil oder einen Pfad. Schließe Profile zur Bildung eines Körpers. Verwende für eine Extrusion entlang eines Pfads getrennte Skizzen für Querschnitt und Pfad.\n\n#### Ändern\n- **Fase oder Verrundung.** Wähle Kanten und gib Fasengröße oder Radius an.\n- **Extrusion, Rotation und Pfadextrusion.** Extrudiere ein geschlossenes Profil oder eine Fläche, drehe ein Profil um eine Achse oder folge einem getrennten Pfad. Je nach Operation entsteht ein Körper oder Material wird hinzugefügt beziehungsweise entfernt.\n- **Aushöhlen.** Stelle die Wandstärke ein und wähle die Flächen, die offen bleiben sollen.\n- **Spiegelung und Muster.** Spiegle an einer Ebene oder Fläche und behalte bei Bedarf das Original. Wiederhole entlang einer Richtung oder um eine Achse und definiere Anzahl, Abstand oder Winkel.\n- **Boolesche Operationen.** Vereinigung verbindet das Material, Differenz zieht den zweiten Körper ab und Schnittmenge behält das gemeinsame Volumen.\n\n#### Hilfen und Anmerkungen\nDie Schnittansicht zeigt das Innere. Lege die Arbeitsebene auf eine geeignete Fläche, setze die globale Ebene zurück oder setze die Auswahl auf der aktiven Ebene ab. Passe den Rasterfang an. Richte am zuletzt gewählten Element oder am Begrenzungsrahmen der Gruppe aus. Pro Achse stehen Minimum, Mitte und Maximum zur Wahl.\n\nEin Längenmaß verbindet zwei Punkte. Blende den Wert ein oder aus und wähle Linienart und Endmarken für Bemaßung, Pfeil oder Hilfslinie. Ergänze Winkelmaße, Texte oder kreisförmige, elliptische und rechteckige Markierungen. Über die Verwaltungswerkzeuge erreichst du Dateifunktionen und Einstellungen."
+            }
+          ]
         },
         {
           "id": "sketches",
-          "title": "Skizzen und Zwangsbedingungen",
-          "content": "Zeichnen Sie Linien und Kurven, fügen Sie Bemaßungen und Zwangsbedingungen hinzu und speichern Sie die Skizze, um sie in 3D-Vorgängen zu verwenden."
+          "title": "Skizzenansicht",
+          "content": "Eine Skizze ist bearbeitbare 2D-Geometrie auf einer Ebene. Speichere sie, um die Änderungen zu übernehmen, oder brich die Bearbeitung ab. Schließe Körperprofile und verwende offene Pfade als Führung für andere Operationen.",
+          "topics": [
+            {
+              "id": "sketch-navigation",
+              "title": "Navigation und Auswahl",
+              "content": "Verschiebe die Ansicht mit der mittleren Maustaste und zoome mit dem Mausrad. Klicke im Auswahlwerkzeug auf einen Punkt, ein Segment oder eine Figur. Wähle die benötigten Elemente vor dem Anwenden eines Werkzeugs aus."
+            },
+            {
+              "id": "sketch-tools",
+              "title": "Skizzenwerkzeuge",
+              "content": "#### Zeichnen\nZeichne Linienzüge, Bézierkurven, Rechtecke aus gegenüberliegenden Ecken oder aus Mitte und Ecke sowie Rechtecke mit abgerundeten Ecken. Ergänze Kreise, Kreisbögen über ihren Mittelpunkt, Ellipsen, regelmäßige Vielecke und gerade oder gebogene Schlitze. Freihandlinien lassen sich glätten. Auch Text kann zur Geometrie gehören.\n\n#### Punkte und Pfade bearbeiten\nEcken erlauben einen Knick. Unabhängige Tangentengriffe lassen sich einzeln einstellen. Symmetrische Griffe bleiben ausgerichtet und gleich lang. Automatische Glättung berechnet die Tangenten. Wandle einen Pfad in Konstruktionsgeometrie um, füge Knoten ein, verbinde oder vereinige Enden, entferne Knoten mit Neuverbindung oder vereinfache, trenne und trimme Pfade. Verlauf und Zwischenablage wirken auf die aktuelle Skizze.\n\n#### Anmerkungen und SVG-Import\nErgänze Längen- und Winkelmaße, Pfeile, Linien, Text und Markierungen. Anmerkungen erläutern die Skizze. Zwangsbedingungen steuern ihre Geometrie. Importiere eine bearbeitbare SVG-Datei und prüfe Maßstab und geschlossene Konturen."
+            },
+            {
+              "id": "sketch-display",
+              "title": "Linker Bereich",
+              "content": "Kehre zur Ausgangsansicht zurück, ändere den Zoom und blende Längen, Maßbeschriftungen und Zwangsbedingungssymbole getrennt ein oder aus. Beim Ausblenden bleibt die jeweilige Bedingung erhalten."
+            },
+            {
+              "id": "sketch-constraints",
+              "title": "Zwangsbedingungen",
+              "content": "Wähle Geometrie, um passende Werkzeuge zu aktivieren.\n\n| Geometrische Bedingung | Wirkung |\n| --- | --- |\n| Horizontal oder vertikal | Richtet ein Segment an der entsprechenden Achse aus. |\n| Parallel oder senkrecht | Hält zwei Segmente parallel oder im Winkel von 90°. |\n| Konzentrisch | Gibt zwei Kreisen denselben Mittelpunkt. |\n| Gleich | Gleicht geeignete Streckenlängen oder Radien an. |\n| Mittelpunkt | Hält einen Punkt in der Mitte einer Strecke. |\n| Punkt auf Geometrie | Hält einen Punkt auf einer Strecke, einem Kreis oder Bogen. |\n| Tangential | Hält geeignete Elemente in Kontakt mit gleicher Richtung am Berührpunkt. |\n| Symmetrisch | Spiegelt zwei Punkte an einer Linie. |\n| Koinzident | Legt zwei Punkte auf dieselbe Position. |\n| Punkt fixieren | Sperrt beide Koordinaten eines Punkts. |\n\nLänge, X-Abstand und Y-Abstand steuern den tatsächlichen, horizontalen oder vertikalen Abstand der Endpunkte. Durchmesser und Radius bestimmen die Größe geeigneter Kreise und Bögen. Ein Winkel bestimmt die Orientierung eines Segments, den Winkel zwischen zwei Segmenten oder den Öffnungswinkel eines Bogens.\n\nFixiere bei einer rechteckigen Platte eine Ecke, richte die Seiten horizontal und vertikal aus und bemaße eine Seite pro Richtung."
+            }
+          ]
         },
         {
           "id": "tutorials",
-          "title": "Tutorials",
-          "content": "Demnächst verfügbar: geführte Übungen, Beispiele und Lehrmaterialien."
+          "title": "Herausforderungen",
+          "content": "Eine Herausforderung enthält Anleitungen, Bilder, Parameterwerte und gegebenenfalls ein Ausgangsmodell.",
+          "topics": [
+            {
+              "id": "challenge-play",
+              "title": "Eine Herausforderung bearbeiten",
+              "content": "Öffne eine Kachel, um in einem eigenständigen lokalen Projekt zu arbeiten. Lies jeden Schritt im Begleitbereich und navigiere mit **Zurück** und **Weiter**. Wähle am letzten Schritt **Fertigstellen**. Exportiere das Ergebnis als .kercad, um es abzugeben oder auf einem anderen Gerät weiterzuarbeiten.\n\nDocke den Bereich links oder rechts an oder lasse ihn frei schweben und ziehe ihn an der Titelzeile. Öffne ihn nach dem Ausblenden über das Symbol erneut, um zum selben Schritt zurückzukehren."
+            },
+            {
+              "id": "challenge-manage",
+              "title": "Herausforderungen verwalten",
+              "content": "#### Erstellen\nLege eine Herausforderung mit Titel, Beschreibung, Autor und Kategorien an. Lade ein Titelbild hoch, erstelle eine Aufnahme oder wähle ein Bild aus einem Schritt. Ohne Titelbild nutzt die Karte einen hellen Ton der Palette und das Symbol in einer dunkleren Nuance. Die Farbe bleibt der Herausforderung zugeordnet. Schreibe die Schritte, ergänze Werte oder Bilder, bereite das Ausgangsmodell vor und schließe die Bearbeitung ab.\n\n#### Bearbeiten, duplizieren und verteilen\nBearbeite die Daten, das Titelbild, die Schritte oder das Ausgangsmodell und speichere über **Fertigstellen**. Dupliziere die Herausforderung für eine eigenständige Variante. Importiere oder exportiere sie als kerCAD-ZIP zur Installation oder Verteilung. Das abzugebende .kercad-Projekt ist eine separate Datei.\n\n[Herausforderungen im Unterricht verteilen](https://github.com/pgilfernandez/kerCAD/blob/main/docs/classroom-challenges.md)"
+            }
+          ]
         }
       ]
     },

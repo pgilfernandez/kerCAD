@@ -824,8 +824,8 @@
     "ui.page.documentation.9e9cf3": "Documentation",
     "ui.page.in.this.guide.fec75f": "In this guide",
     "ui.page.documentation.sections.05ee4a": "Documentation sections",
-    "ui.page.learn.to.design.with.kercad.527e8b": "Learn to design with kerCAD",
-    "ui.page.find.user.guides.tutorials.and.resources.for.lea.d0ae27": "Find user guides, tutorials and resources for learning parametric CAD here. This page is under construction.",
+    "ui.page.learn.to.design.with.kercad.527e8b": "kerCAD user guide",
+    "ui.page.find.user.guides.tutorials.and.resources.for.lea.d0ae27": "Set up kerCAD, organize projects, model in 3D, create sketches, and prepare guided activities.",
     "ui.layout.kercad.parametric.cad.for.learning.9bfd81": "kerCAD — Parametric CAD for learning",
     "ui.layout.local.open.source.parametric.cad.editor.designed.e15816": "Local, open-source parametric CAD editor designed for education.",
     "ui.page.solicitud.de.migracion.invalida.741d9b": "Invalid migration request.",
@@ -1913,17 +1913,116 @@
         {
           "id": "getting-started",
           "title": "Getting started",
-          "content": "Create an empty project, add shapes and adjust their parameters. Use the operation tree to revisit and edit each step."
+          "content": "Use the header to choose the interface language, the accent color and light or dark mode. The accent changes interface highlights. To color a part, edit its properties. Names and instructions you write stay in the language you entered.\n\nOpen **Projects** to design freely or **Challenges** for guided activities.",
+          "topics": []
+        },
+        {
+          "id": "projects",
+          "title": "Projects",
+          "content": "kerCAD is a parametric CAD editor. A project stores objects and the sequence of operations that creates each body. Change an earlier operation and kerCAD rebuilds the result.",
+          "topics": [
+            {
+              "id": "project-create",
+              "title": "Create a project",
+              "content": "1. Open **Projects** and select the new design tile.\n2. Name the project so you can find it in the library.\n3. Add a shape, start a sketch or make an empty object from **Create**. The tree on the right shows the objects and their operations.\n\nProjects save in the browser. The browser profile and site address identify your local library. Export an editable backup before clearing site data or moving to a different device."
+            },
+            {
+              "id": "project-manage",
+              "title": "Open, edit and duplicate",
+              "content": "Open a project tile to keep designing. The tile actions let you rename, duplicate, export or delete it. A duplicate is an independent project. If your installation offers **Shared**, opening a shared project creates a local copy. Publishing changes is an explicit action.\n\n[Shared projects](https://github.com/pgilfernandez/kerCAD/blob/main/docs/shared-projects.md)"
+            },
+            {
+              "id": "project-import",
+              "title": "Import",
+              "content": "Choose **Import** and select a file or drop it in the dialog. Importing from the library creates a local project. In the editor, you can open a kerCAD project on its own or add its objects to the current design.\n\n| File | Result |\n| --- | --- |\n| .kercad, compatible .json | Editable project with its parametric structure. |\n| .step, .stp | CAD solid you can build on with later operations. |\n| .stl, .obj | Reference mesh for tracing or comparison. |\n| .svg | Vector drawing imported as a sketch with an extrusion from the 3D view. |\n| .jpg, .jpeg, .png | Flat reference image you can move, rotate and scale. |"
+            },
+            {
+              "id": "project-export",
+              "title": "Export",
+              "content": "- **kerCAD project (.kercad).** Keeps the operations, parameters and assets. The current format includes final STEP geometry.\n- **STEP.** Exports solid geometry for another CAD program. Choose the project or the selected objects.\n- **STL.** Exports a binary mesh in millimeters for fabrication. Choose the scope and resolution. A finer mesh can produce a larger file.\n\n[Project file format](https://github.com/pgilfernandez/kerCAD/blob/main/docs/KERCAD_PROJECT_FORMAT.md)"
+            }
+          ]
+        },
+        {
+          "id": "view-3d",
+          "title": "3D view",
+          "content": "Select an object to work with a complete body and its transform. Select an operation to change one step in its construction. You can edit the width of a box and then the radius of a fillet applied to it.",
+          "topics": [
+            {
+              "id": "workspace-panels",
+              "title": "Panels and toolbars",
+              "content": "- **Top toolbar.** History, clipboard, creation, modification, helpers, annotations and file actions.\n- **3D view.** Displays the bodies, workplane and handles. Some tools ask you to select faces or edges directly.\n- **Right panel.** Shows the object and operation tree, context actions such as reordering or editing the origin, and the property inspector. You can simplify or hide the tree.\n- **Left toolbar.** Camera and display options.\n- **Context toolbar.** Appears above the 3D view and changes to suit the current tool or selection.\n- **Grid.** Adjust visibility and spacing. Snap uses its own increment."
+            },
+            {
+              "id": "camera-navigation",
+              "title": "Navigation",
+              "content": "| Action | Mouse | Touch |\n| --- | --- | --- |\n| Pan | Drag with the middle button. | Move two fingers together. |\n| Zoom | Turn the wheel. | Pinch or spread two fingers. |\n| Orbit | Drag with the right button. | Drag one finger over an empty area. |"
+            },
+            {
+              "id": "manipulators",
+              "title": "Manipulators",
+              "content": "Available handles depend on the selection. Toggle them from the contextual controls.\n\n#### Move and rotate\nDrag a translation arrow to move along one axis. Red is X, green Y and blue Z. The temporary dimension shows the distance from the start of the drag. Drag a rotation arc to rotate around the selected item's origin. Use the inspector for exact coordinates and angles.\n\n#### Scale\nDrag a diamond corner handle to scale around the opposite corner. Hold **Shift** to scale proportionally. Temporary X, Y and Z dimensions show the box size. In an exact side view the dimension along the camera axis is hidden while its size stays fixed.\n\n#### Parameters and deformation\nDrag a parameter handle to change values such as width, fillet radius or extrusion distance. Later operations rebuild. A taper angle can narrow or widen a compatible extrusion. Shapes with an elliptical option let you edit the section along separate directions."
+            },
+            {
+              "id": "numeric-fields",
+              "title": "Numeric fields",
+              "content": "Type a value and press **Enter**. In compatible fields, drag left or right, or use the mouse wheel, to change it by increments. In a group of editable fields, drag vertically to select several for a joint edit. You can also enter expressions such as 30 / 2 or 2 cm + 5 mm."
+            },
+            {
+              "id": "view-cube",
+              "title": "View cube and camera controls",
+              "content": "Click a cube face for an axis-aligned view, or an edge or corner for an oblique view. The left toolbar lets you return home, switch between orthographic and perspective views, display wireframe, frame the whole model or selection, and zoom in or out."
+            },
+            {
+              "id": "modeling-tools",
+              "title": "3D tools",
+              "content": "#### History and clipboard\nUndo or redo changes. Copy, paste or duplicate objects and operations. Before deleting, check which level of the tree is selected. If you reorder dependent operations, check the rebuilt result.\n\n#### Create\nChoose **Add shape** and edit its parameters in the inspector.\n\n| Shape | Main parameters |\n| --- | --- |\n| Box | Width, depth and height. |\n| Rounded box | Box dimensions and corner radius. |\n| Cylinder | Radius and height. |\n| Tube | Outer radius, wall thickness and height. Elliptical sections use two outer dimensions. |\n| Cone | Base radius, top radius and height. |\n| Pyramid | Base width and depth, height and top radius. |\n| Polygonal prism | Profile size, sides and height. |\n| Wedge | Width, depth and height. |\n| Roof | Width, depth and gable height. |\n| Rounded roof | Width, depth and height of the curved profile. |\n| Torus | Major radius, tube radius, and supported elliptical or sweep settings. |\n| Sphere | Radius and independent axes in ellipsoid mode. |\n| Half sphere | Base radius and height. |\n| Extruded text | Text, font, style, size, spacing, alignment and extrusion height. |\n| Platonic solid | Type and size. Tetrahedron, cube, octahedron, dodecahedron or icosahedron. |\n| Gear | Outer size, height, tooth count, tooth depth and bore radius. |\n\nUse **Create sketch** for a profile or path. A closed contour can define a solid. Use separate sketches for a sweep profile and path.\n\n#### Modify\n- **Chamfer or fillet.** Select edges, then set the bevel size or rounding radius.\n- **Extrude.** Select a closed sketch or compatible face, then set the distance. Depending on the operation, create a solid, add or cut material.\n- **Revolve.** Rotate a profile around an axis through a specified angle.\n- **Sweep.** Move a section along a separate path. Check how the profile meets the start of that path.\n- **Shell.** Set wall thickness and select faces to leave open.\n- **Mirror.** Reflect geometry across a plane or face. The duplicate option keeps the original too.\n- **Linear or polar pattern.** Repeat along a direction or around an axis. Set the count and spacing or angle.\n- **Boolean between objects.** Add combines material, Hole subtracts the second body, and Common keeps shared volume.\n\n#### Helpers\nUse the section view to inspect the interior. Place the workplane on a compatible face or restore the global plane. Toggle grid snap and use **Drop to workplane** to put the selection in contact with it. To align several items, choose **Align to reference** (initially the last item selected) or **Align to group** (the combined bounding box). Select minimum, center or maximum on an axis.\n\n#### Annotations and file actions\nA linear dimension marks two points. Toggle the value, line style and end markers to use it as a dimension, arrow or guide line. Angular dimensions mark a vertex and two directions. Add a label or a circular, elliptical or rectangular marker to explain the drawing. Use **Import**, **Export** and **Settings** for files and editor preferences."
+            }
+          ]
         },
         {
           "id": "sketches",
-          "title": "Sketches and constraints",
-          "content": "Draw lines and curves, add dimensions and constraints, and save the sketch to use it in 3D operations."
+          "title": "Sketch view",
+          "content": "A sketch is editable 2D geometry on a plane. Use **Save sketch** to keep your changes or **Cancel** to leave the edit. Close contours for solid profiles and keep open paths for operations that use them as guides.",
+          "topics": [
+            {
+              "id": "sketch-navigation",
+              "title": "Navigation and selection",
+              "content": "Use the middle mouse button to pan and the wheel to zoom. In **Select**, click a point, segment or figure. Select the required elements before applying a tool. For example, select two straight segments to make them parallel."
+            },
+            {
+              "id": "sketch-tools",
+              "title": "Sketch tools",
+              "content": "#### Draw\n- Use a polyline for straight segments or a Bézier curve for smooth contours with tangent handles.\n- Draw a rectangle from opposite corners, from a center and corner, or with rounded corners.\n- Add a circle by center and radius, an arc by center and endpoints, or an ellipse from its main dimensions.\n- Set the sides and size of a regular polygon. Set the route and width for a straight or curved slot.\n- Draw freehand, with optional smoothing, or add text as sketch geometry.\n\n#### Edit points and paths\nCorner nodes permit sharp turns. Independent tangent handles can be adjusted separately. Symmetric handles stay aligned and equal, and automatic smoothing computes tangents from nearby segments.\n\nConvert a path to construction geometry to use it as a guide. Insert a node, connect or merge endpoints, delete a node and reconnect its neighbors, simplify a path, split a node, or trim at intersections. Undo, redo and clipboard actions apply to the sketch in progress.\n\n#### Annotate and import SVG\nPlace linear and angular dimensions, arrows, lines, text and rectangular or elliptical markers. These labels explain the sketch. Use constraints to control the geometry. **Import editable SVG** adds vector paths to the current sketch. Check their scale and close solid profiles as needed."
+            },
+            {
+              "id": "sketch-display",
+              "title": "Left panel",
+              "content": "Use Home and the zoom controls to frame the sketch. Toggle length measurements, dimensional labels and constraint marks independently. Hiding a mark keeps its constraint in place."
+            },
+            {
+              "id": "sketch-constraints",
+              "title": "Constraints panel",
+              "content": "Select geometry to enable relevant tools. Constraints maintain geometric relationships and dimensions when you edit the sketch.\n\n| Geometric constraint | Effect |\n| --- | --- |\n| Horizontal or vertical | Aligns a segment to the corresponding sketch axis. |\n| Parallel or perpendicular | Keeps two straight segments parallel or at 90°. |\n| Concentric | Gives two circles a common center. |\n| Equal | Matches segment lengths or radii of compatible circles or arcs. |\n| Midpoint | Holds a point halfway along a segment. |\n| Point on geometry | Keeps a point on a line, circle or arc. |\n| Tangent | Keeps compatible lines and curves touching with the same direction at contact. |\n| Symmetric | Reflects two points across a line. |\n| Coincident | Holds two points in the same position. |\n| Fix point | Locks both coordinates of a point. |\n\n| Dimensional constraint | Effect |\n| --- | --- |\n| Length, X distance or Y distance | Controls the actual, horizontal or vertical distance between endpoints. |\n| Diameter or radius | Controls the size of a compatible circle or arc. |\n| Angle | Controls a segment direction, angle between segments or arc sweep. |\n\nFor a rectangular plate, fix one corner, keep the sides horizontal and vertical, and dimension one side in each direction."
+            }
+          ]
         },
         {
           "id": "tutorials",
-          "title": "Tutorials",
-          "content": "Coming soon: guided exercises, examples and teaching resources."
+          "title": "Challenges",
+          "content": "Challenges combine instructions, images, parameter values and an optional starter model.",
+          "topics": [
+            {
+              "id": "challenge-play",
+              "title": "Follow a challenge",
+              "content": "Open a challenge tile to work in an independent local project. Read each step in the companion panel and use **Previous** and **Next** to navigate. Use **Finish** on the last step. Export your resulting project as .kercad to submit it or continue on another device.\n\nDock the panel on the left or right, or float it and drag its header. If you hide it, reopen it with the Challenges icon to return to the same step."
+            },
+            {
+              "id": "challenge-manage",
+              "title": "Manage challenges",
+              "content": "#### Create\nOpen **Create new challenge**. Enter a title, description, author and categories. Upload or capture a cover, or choose a step image. Without a cover image kerCAD shows a pale palette color and a darker version of the same color for the challenge icon. The chosen color stays with the challenge. Continue to write the steps and add images or parameter values. Prepare the starter model, then select **Finish**.\n\n#### Edit or duplicate\nUse **Edit challenge** to change the cover, metadata, starter model or steps. Select **Finish** to save. **Duplicate challenge** makes a separate copy that you can adapt without changing the original.\n\n#### Import or export\nUse **Import challenge** to install a kerCAD ZIP. Use **Export challenge** on its tile to distribute a ZIP with its steps, assets and starter model. The challenge package is separate from the .kercad project a learner submits.\n\n[Classroom challenge distribution](https://github.com/pgilfernandez/kerCAD/blob/main/docs/classroom-challenges.md)"
+            }
+          ]
         }
       ]
     },
