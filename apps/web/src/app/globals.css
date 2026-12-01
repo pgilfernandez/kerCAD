@@ -9395,6 +9395,7 @@ circle.sketch-preview-line {
   .dashboard-header-actions > button > span:not(.kercad-header-svg-icon), .dashboard-header-actions > a > span:not(.kercad-header-svg-icon) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 .kercad-dashboard-mobile-nav { display: none; }
+html[data-theme="dark"] .kercad-dashboard-shell [data-tutorial="dashboard-projects"] > svg { color: #fff; }
 
 .kercad-dashboard-brand { display: flex; align-items: center; gap: 15px; font-size: 27px; letter-spacing: -.5px; }
 .kercad-dashboard-logo { width: 50px; height: 50px; display: block; object-fit: contain; }
