@@ -88,8 +88,8 @@ function GuideInlineIcon({ children }: { children: ReactNode }) {
   return <span className="kercad-documentation-inline-icon" aria-hidden="true">{children}</span>;
 }
 
-function GuideFigure({ illustration, title, panoramic = false }: { illustration: GuideIllustration; title?: ReactNode; panoramic?: boolean }) {
-  return <figure className={`kercad-documentation-figure${panoramic ? " panoramic" : ""}`} style={{ maxWidth: illustration.width }}>
+function GuideFigure({ illustration, title }: { illustration: GuideIllustration; title?: ReactNode }) {
+  return <figure className="kercad-documentation-figure" style={{ maxWidth: illustration.width }}>
     <a href={illustration.image} target="_blank" rel="noopener noreferrer">
       <Image src={illustration.image} alt={illustration.alt} width={illustration.width} height={illustration.height} unoptimized />
     </a>
@@ -170,7 +170,7 @@ export default function DocumentationPage() {
             return <section className="kercad-documentation-section" key={section.id} aria-labelledby={section.id}>
               <h2 id={section.id} tabIndex={section.id === sections[0].id ? -1 : undefined} data-guide-anchor>{section.title}</h2>
               {section.content && <Markdown options={markdownOptions}>{section.content}</Markdown>}
-              {sectionIllustration && <GuideFigure illustration={sectionIllustration} panoramic={sectionIllustration.width > 8 * sectionIllustration.height} />}
+              {sectionIllustration && <GuideFigure illustration={sectionIllustration} />}
               {section.topics.map((topic) => {
                 const illustration = illustrationsByAnchor[topic.id];
                 const topicTables = iconTablesByAnchor[topic.id];
