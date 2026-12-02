@@ -1603,7 +1603,7 @@
     "documentation.actualImageSize": "Ver a tamaño real",
     "documentation.fitImage": "Ajustar imagen a la ventana",
     "bitmapTrace.title": "Trazar dibujo",
-    "bitmapTrace.threshold": "Umbral (0–255)",
+    "bitmapTrace.threshold": "Umbral (0–1)",
     "bitmapTrace.resolution": "Resolución de trazado",
     "bitmapTrace.details": "Detalles de trazado",
     "bitmapTrace.speckles": "Eliminar motas",
@@ -2006,7 +2006,7 @@
             {
               "id": "trace-drawing",
               "title": "Trazar un dibujo",
-              "content": "1. Selecciona una [imagen de referencia importada](#reference-images). En la barra 3D, pulsa **Trazar dibujo**, justo a la derecha de **Extruir cara**.\n2. Ajusta el **Umbral** en la barra contextual para elegir qué tonos se trazan. Por defecto se trazan las zonas oscuras. Pulsa **Invertir** para trazar las claras. El contorno editable aparece en el plano de la imagen y respeta su posición, orientación y escala.\n3. Deja la **Altura** en **0** y pulsa **Aceptar** para guardar solo el boceto. Introduce una altura positiva o negativa para previsualizar la extrusión hacia el lado correspondiente del plano. **Aceptar** guarda el boceto y la extrusión como operaciones editables por separado. Usa **Cancelar** o **Esc** para descartar la vista previa.\n\nAbre el engranaje para ver los **Detalles de trazado**. La **Resolución de trazado** limita los píxeles que se muestrean en el lado mayor. Empieza en **4096 px** y admite hasta **16 384 px**. **Eliminar motas** descarta los contornos pequeños, **Suavizar esquinas** redondea las uniones después de ajustar el contorno y **Optimizar contornos** regula cuánto se simplifica."
+              "content": "1. Selecciona una [imagen de referencia importada](#reference-images). En la barra 3D, pulsa **Trazar dibujo**, justo a la derecha de **Extruir cara**.\n2. Ajusta el **Umbral (0–1)** en la barra contextual para elegir qué tonos se trazan. Por defecto se trazan las zonas oscuras. Pulsa **Invertir** para trazar las claras. El contorno editable aparece en el plano de la imagen y respeta su posición, orientación y escala.\n3. Deja la **Altura** en **0** y pulsa **Aceptar** para guardar solo el boceto. Introduce una altura positiva o negativa para previsualizar la extrusión hacia el lado correspondiente del plano. **Aceptar** guarda el boceto y la extrusión como operaciones editables por separado. Usa **Cancelar** o **Esc** para descartar la vista previa.\n\nAbre el engranaje para ver los **Detalles de trazado**. La **Resolución de trazado** limita los píxeles que se muestrean en el lado mayor. Empieza en **4096 px** y admite hasta **16 384 px**. **Eliminar motas** descarta los contornos pequeños, **Suavizar esquinas** redondea las uniones después de ajustar el contorno y **Optimizar contornos** regula cuánto se simplifica."
             }
           ]
         },

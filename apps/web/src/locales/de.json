@@ -1603,7 +1603,7 @@
     "documentation.actualImageSize": "In Originalgröße anzeigen",
     "documentation.fitImage": "Bild an Fenster anpassen",
     "bitmapTrace.title": "Zeichnung nachzeichnen",
-    "bitmapTrace.threshold": "Schwellenwert (0–255)",
+    "bitmapTrace.threshold": "Schwellenwert (0–1)",
     "bitmapTrace.resolution": "Auflösung",
     "bitmapTrace.details": "Nachzeichendetails",
     "bitmapTrace.speckles": "Flecken entfernen",
@@ -2006,7 +2006,7 @@
             {
               "id": "trace-drawing",
               "title": "Eine Zeichnung nachzeichnen",
-              "content": "1. Wähle ein [importiertes Referenzbild](#reference-images) aus. Klicke in der 3D-Symbolleiste auf **Zeichnung nachzeichnen**, direkt rechts neben **Fläche extrudieren**.\n2. Stelle den **Schwellenwert** in der Kontextleiste ein, um die nachzuzeichnenden Tonwerte zu wählen. Standardmäßig werden dunkle Bereiche nachgezeichnet. Mit **Invertieren** wählst du die hellen Bereiche. Die bearbeitbare Kontur liegt in der Bildebene und übernimmt Position, Ausrichtung und Maßstab des Bildes.\n3. Lass die **Höhe** auf **0** und bestätige mit **OK**, um nur die Skizze zu speichern. Gib eine positive oder negative Höhe ein, um die Extrusion auf der entsprechenden Seite der Bildebene in der Vorschau zu sehen. **OK** speichert Skizze und Extrusion als getrennt bearbeitbare Operationen. Mit **Abbrechen** oder **Esc** verwirfst du die Vorschau.\n\nÜber das Zahnrad öffnest du die **Nachzeichendetails**. Die **Auflösung** begrenzt die Abtastung an der längsten Seite auf standardmäßig **4096 px** und höchstens **16 384 px**. **Flecken entfernen** verwirft kleine Konturen, **Ecken glätten** rundet Übergänge nach der Konturanpassung ab und **Pfade optimieren** steuert die Vereinfachung der Kontur."
+              "content": "1. Wähle ein [importiertes Referenzbild](#reference-images) aus. Klicke in der 3D-Symbolleiste auf **Zeichnung nachzeichnen**, direkt rechts neben **Fläche extrudieren**.\n2. Stelle den **Schwellenwert (0–1)** in der Kontextleiste ein, um die nachzuzeichnenden Tonwerte zu wählen. Standardmäßig werden dunkle Bereiche nachgezeichnet. Mit **Invertieren** wählst du die hellen Bereiche. Die bearbeitbare Kontur liegt in der Bildebene und übernimmt Position, Ausrichtung und Maßstab des Bildes.\n3. Lass die **Höhe** auf **0** und bestätige mit **OK**, um nur die Skizze zu speichern. Gib eine positive oder negative Höhe ein, um die Extrusion auf der entsprechenden Seite der Bildebene in der Vorschau zu sehen. **OK** speichert Skizze und Extrusion als getrennt bearbeitbare Operationen. Mit **Abbrechen** oder **Esc** verwirfst du die Vorschau.\n\nÜber das Zahnrad öffnest du die **Nachzeichendetails**. Die **Auflösung** begrenzt die Abtastung an der längsten Seite auf standardmäßig **4096 px** und höchstens **16 384 px**. **Flecken entfernen** verwirft kleine Konturen, **Ecken glätten** rundet Übergänge nach der Konturanpassung ab und **Pfade optimieren** steuert die Vereinfachung der Kontur."
             }
           ]
         },

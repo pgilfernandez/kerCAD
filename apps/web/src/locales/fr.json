@@ -1603,7 +1603,7 @@
     "documentation.actualImageSize": "Afficher en taille réelle",
     "documentation.fitImage": "Ajuster l’image à la fenêtre",
     "bitmapTrace.title": "Vectoriser un dessin",
-    "bitmapTrace.threshold": "Seuil (0–255)",
+    "bitmapTrace.threshold": "Seuil (0–1)",
     "bitmapTrace.resolution": "Résolution du tracé",
     "bitmapTrace.details": "Détails du tracé",
     "bitmapTrace.speckles": "Supprimer les taches",
@@ -2006,7 +2006,7 @@
             {
               "id": "trace-drawing",
               "title": "Vectoriser un dessin",
-              "content": "1. Sélectionnez une [image de référence importée](#reference-images). Dans la barre 3D, cliquez sur **Vectoriser un dessin**, juste à droite d’**Extruder une face**.\n2. Réglez le **Seuil** dans la barre contextuelle pour choisir les tons à vectoriser. L’outil trace les zones sombres par défaut. Cliquez sur **Inverser** pour tracer les zones claires. Le contour modifiable apparaît dans le plan de l’image, à la même position, orientation et échelle.\n3. Laissez la **Hauteur** à **0** et cliquez sur **D’ACCORD** pour enregistrer seulement l’esquisse. Saisissez une hauteur positive ou négative pour prévisualiser l’extrusion du côté correspondant du plan. **D’ACCORD** enregistre l’esquisse et l’extrusion comme opérations modifiables séparément. Utilisez **Annuler** ou **Échap** pour fermer l’aperçu.\n\nCliquez sur l’engrenage pour ouvrir les **Détails du tracé**. La **Résolution du tracé** limite le nombre de pixels échantillonnés sur le côté le plus long. Elle vaut **4096 px** par défaut et peut atteindre **16 384 px**. **Supprimer les taches** écarte les petits contours, **Lisser les angles** arrondit les raccords après l’ajustement du contour et **Optimiser les contours** règle la simplification du tracé."
+              "content": "1. Sélectionnez une [image de référence importée](#reference-images). Dans la barre 3D, cliquez sur **Vectoriser un dessin**, juste à droite d’**Extruder une face**.\n2. Réglez le **Seuil (0–1)** dans la barre contextuelle pour choisir les tons à vectoriser. L’outil trace les zones sombres par défaut. Cliquez sur **Inverser** pour tracer les zones claires. Le contour modifiable apparaît dans le plan de l’image, à la même position, orientation et échelle.\n3. Laissez la **Hauteur** à **0** et cliquez sur **D’ACCORD** pour enregistrer seulement l’esquisse. Saisissez une hauteur positive ou négative pour prévisualiser l’extrusion du côté correspondant du plan. **D’ACCORD** enregistre l’esquisse et l’extrusion comme opérations modifiables séparément. Utilisez **Annuler** ou **Échap** pour fermer l’aperçu.\n\nCliquez sur l’engrenage pour ouvrir les **Détails du tracé**. La **Résolution du tracé** limite le nombre de pixels échantillonnés sur le côté le plus long. Elle vaut **4096 px** par défaut et peut atteindre **16 384 px**. **Supprimer les taches** écarte les petits contours, **Lisser les angles** arrondit les raccords après l’ajustement du contour et **Optimiser les contours** règle la simplification du tracé."
             }
           ]
         },

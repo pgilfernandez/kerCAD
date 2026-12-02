@@ -1186,7 +1186,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const bitmapOutlineRequest = useMemo(() => {
     if (!bitmapPixels || !bitmapImage || !bitmapScale || bitmapThreshold === undefined || !bitmapDetails) return null;
     return {
-      options: [bitmapThreshold, bitmapInverted, {
+      options: [Math.round(bitmapThreshold * 255), bitmapInverted, {
         width: bitmapImage.width * bitmapScale.x,
         height: bitmapImage.height * bitmapScale.y,
       }, bitmapDetails],
@@ -3964,7 +3964,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
               <Tool label={modelSelection.length === 2 && selectedSketches.length === 2 ? t("operation.loft") : selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? t("toolbar.extrudeSketch") : t("toolbar.extrudeFace")} active={Boolean(pendingFaceExtrude)} onClick={() => modelSelection.length === 2 && selectedSketches.length === 2 ? addExtrudeFromSketch(selectedSketches[0], selectedSketches[1]) : selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? addExtrudeFromSketch(selectedFeature) : beginFaceExtrude("add")}><ToolbarExtrudeIcon /></Tool>
               <Tool label={t("bitmapTrace.title")} enabled={Boolean(bitmapTraceSource)} active={Boolean(bitmapTraceActive)} onClick={() => {
                 if (!bitmapTraceSource) return;
-                setBitmapTrace(bitmapTraceActive ? null : { sourceId: bitmapTraceSource.id, threshold: 128, resolution: 4096, invert: false, height: 0, details: defaultBitmapTraceDetails });
+                setBitmapTrace(bitmapTraceActive ? null : { sourceId: bitmapTraceSource.id, threshold: 0.5, resolution: 4096, invert: false, height: 0, details: defaultBitmapTraceDetails });
               }}><ThemedToolbarImage className="toolbar-command-icon toolbar-user-art-icon" src="/assets/kercad/toolbar-3d/extrude-from-bitmap.svg" alt="" draggable={false} /></Tool>
               <Tool label={selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? t("toolbar.revolveSketch") : t("toolbar.revolve")} active={Boolean(pendingRevolve)} onClick={() => selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? addRevolveFromSketch(selectedFeature) : beginRevolve()}><ToolbarRevolveIcon /></Tool>
               <Tool label={t("operation.sweep")} active={Boolean(pendingSweepPathId)} onClick={beginSweep}><ToolbarSweepIcon /></Tool>
@@ -4378,10 +4378,10 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
             : modelSelection.length > 0 || Boolean(selectedAnnotation))}
           manipulatorControls={bitmapTraceActive ? <div className="kercad-bitmap-trace-panel" role="group" aria-label={t("bitmapTrace.title")}>
             <div className="kercad-bitmap-trace-controls">
-              <AdvancedNumberInput label={t("bitmapTrace.threshold")} locale={locale} displayUnit={displayUnit} unit="" step={1} round min={0} max={255} value={bitmapTraceActive.threshold}
+              <AdvancedNumberInput label={t("bitmapTrace.threshold")} locale={locale} displayUnit={displayUnit} unit="" step={0.01} min={0} max={1} value={bitmapTraceActive.threshold}
                 onPreview={(threshold) => setBitmapTrace((current) => current && { ...current, threshold })}
                 onCommit={(threshold) => setBitmapTrace((current) => current && { ...current, threshold })} />
-              <Tool label={t("bitmapTrace.invert")} active={bitmapTraceActive.invert} onClick={() => setBitmapTrace({ ...bitmapTraceActive, invert: !bitmapTraceActive.invert })}><ViewToolbarIcon file="inverse" /></Tool>
+              <Tool className="kercad-bitmap-invert" label={t("bitmapTrace.invert")} active={bitmapTraceActive.invert} onClick={() => setBitmapTrace({ ...bitmapTraceActive, invert: !bitmapTraceActive.invert })}><ViewToolbarIcon file="inverse" /></Tool>
               <AdvancedNumberInput label={t("property.height")} locale={locale} displayUnit={displayUnit} unit="mm" step={Math.max(0.01, snapAmount / 2)} value={bitmapTraceActive.height}
                 onPreview={(height) => setBitmapTrace((current) => current && { ...current, height })}
                 onCommit={(height) => setBitmapTrace((current) => current && { ...current, height })} />

@@ -1416,7 +1416,11 @@ html[data-theme="dark"] .kercad-viewport-context-toolbar .kercad-alignment-mode 
 .kercad-reference-display-controls button:hover { background: var(--theme-bg-edf5f8); }
 .kercad-reference-display-controls button.active { background: var(--theme-bg-ddf1fa); border-color: var(--theme-line-58abc9); }
 .kercad-reference-display-controls button:focus-visible { outline: 2px solid var(--kercad-primary-blue); outline-offset: 1px; }
-html[data-theme="dark"] .kercad-reference-display-icon { filter: brightness(0) invert(1); }
+html[data-theme="dark"] .toolbar-icon > img.toolbar-command-icon.kercad-reference-display-icon,
+html[data-theme="dark"] .kercad-bitmap-trace-controls .toolbar-icon.kercad-bitmap-invert > img.toolbar-command-icon {
+  filter: brightness(0) invert(1);
+  opacity: 1;
+}
 
 .kercad-object-appearance { padding: 6px; }
 .kercad-color-trigger { display: grid; width: 100%; min-height: 38px; grid-template-columns: minmax(0, 1fr) 22px auto 18px; align-items: center; gap: 7px; padding: 0 7px; color: var(--theme-dark-link, #526a7b); text-align: left; background: transparent; border-radius: 5px; font-size: 9px; font-weight: 800; }
