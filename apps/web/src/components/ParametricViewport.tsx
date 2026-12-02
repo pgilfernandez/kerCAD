@@ -356,8 +356,8 @@ function setMaterialColor(material: THREE.Material, color: THREE.ColorRepresenta
 
 function workplaneMaterial(quality: ViewportRenderQuality, shading: ViewportShadingMode, color = "#ddf8ff", opacity = 0.68) {
   return quality === "normal"
-    ? new THREE.MeshStandardMaterial({ color, transparent: true, opacity, roughness: 1, metalness: 0, side: THREE.DoubleSide })
-    : new THREE.MeshLambertMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide });
+    ? new THREE.MeshStandardMaterial({ color, transparent: true, opacity, roughness: 1, metalness: 0, side: THREE.DoubleSide, depthWrite: false })
+    : new THREE.MeshLambertMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false });
 }
 
 function objectMaterial(quality: ViewportRenderQuality, shading: ViewportShadingMode, color: THREE.ColorRepresentation) {
@@ -3602,6 +3602,9 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
         new THREE.PlaneGeometry(gridWidth, gridDepth),
         workplaneMaterial(renderQuality, shadingMode, yellow ? "#ffe99a" : gridColor("surface"), yellow ? 0.3 : 0.68),
       );
+      // The ground fill receives shadows from above. Its underside must not
+      // cover reference images, sketch lines or previews seen from below.
+      if (!yellow) surface.material.side = THREE.FrontSide;
       surface.rotation.x = -Math.PI / 2;
       surface.position.y = yellow ? 0.015 : -0.08;
       surface.renderOrder = yellow ? -1 : -2;
@@ -3700,7 +3703,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
           const texture = new THREE.CanvasTexture(labelCanvas);
           texture.colorSpace = THREE.SRGBColorSpace;
           texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-          const label = new THREE.Mesh(new THREE.PlaneGeometry(gridWidth, bandDepth), new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide }));
+          const label = new THREE.Mesh(new THREE.PlaneGeometry(gridWidth, bandDepth), new THREE.MeshBasicMaterial({ map: texture, side: THREE.FrontSide, depthWrite: false }));
           label.rotation.x = -Math.PI / 2;
           // Scene Z is the inverse of CAD Y: place the band beyond Y minimum,
           // so it does not consume any of the editable ground plane.
