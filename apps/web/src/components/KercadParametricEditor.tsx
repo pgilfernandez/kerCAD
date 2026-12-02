@@ -1153,13 +1153,13 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const tracingBitmap = Boolean(bitmapTraceActive);
   const bitmapImage = bitmapTraceActive ? bitmapTraceSource?.referenceMesh?.image : undefined;
   const bitmapUrl = bitmapImage?.dataUrl;
-  const bitmapResolution = bitmapTraceActive?.resolution ?? 512;
+  const bitmapResolution = bitmapTraceActive?.resolution;
   const bitmapScale = bitmapTraceSource?.transform.scale;
   useEffect(() => {
     if (bitmapTrace && !bitmapTraceActive) setBitmapTrace(null);
   }, [bitmapTrace, bitmapTraceActive]);
   useEffect(() => {
-    if (!bitmapUrl) {
+    if (!bitmapUrl || bitmapResolution === undefined) {
       setBitmapSample(null);
       return;
     }
@@ -3964,7 +3964,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
               <Tool label={modelSelection.length === 2 && selectedSketches.length === 2 ? t("operation.loft") : selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? t("toolbar.extrudeSketch") : t("toolbar.extrudeFace")} active={Boolean(pendingFaceExtrude)} onClick={() => modelSelection.length === 2 && selectedSketches.length === 2 ? addExtrudeFromSketch(selectedSketches[0], selectedSketches[1]) : selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? addExtrudeFromSketch(selectedFeature) : beginFaceExtrude("add")}><ToolbarExtrudeIcon /></Tool>
               <Tool label={t("bitmapTrace.title")} enabled={Boolean(bitmapTraceSource)} active={Boolean(bitmapTraceActive)} onClick={() => {
                 if (!bitmapTraceSource) return;
-                setBitmapTrace(bitmapTraceActive ? null : { sourceId: bitmapTraceSource.id, threshold: 128, resolution: 512, invert: false, height: 0, details: { speckles: 0, smooth: 0, optimize: 0.6 } });
+                setBitmapTrace(bitmapTraceActive ? null : { sourceId: bitmapTraceSource.id, threshold: 128, resolution: 4096, invert: false, height: 0, details: { speckles: 0, smooth: 0, optimize: 0.6 } });
               }}><ThemedToolbarImage className="toolbar-command-icon toolbar-user-art-icon" src="/assets/kercad/toolbar-3d/extrude-from-bitmap.svg" alt="" draggable={false} /></Tool>
               <Tool label={selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? t("toolbar.revolveSketch") : t("toolbar.revolve")} active={Boolean(pendingRevolve)} onClick={() => selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? addRevolveFromSketch(selectedFeature) : beginRevolve()}><ToolbarRevolveIcon /></Tool>
               <Tool label={t("operation.sweep")} active={Boolean(pendingSweepPathId)} onClick={beginSweep}><ToolbarSweepIcon /></Tool>
@@ -4385,11 +4385,11 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
               <AdvancedNumberInput label={t("property.height")} locale={locale} displayUnit={displayUnit} unit="mm" step={Math.max(0.01, snapAmount / 2)} value={bitmapTraceActive.height}
                 onPreview={(height) => setBitmapTrace((current) => current && { ...current, height })}
                 onCommit={(height) => setBitmapTrace((current) => current && { ...current, height })} />
-              <AdvancedNumberInput label={t("bitmapTrace.resolution")} locale={locale} displayUnit={displayUnit} unit="px" step={32} round min={64} max={4096} value={bitmapTraceActive.resolution}
-                onPreview={(resolution) => setBitmapTrace((current) => current && { ...current, resolution })}
-                onCommit={(resolution) => setBitmapTrace((current) => current && { ...current, resolution })} />
               <button type="button" className="toolbar-icon kercad-bitmap-details-trigger" popoverTarget="kercad-bitmap-details" aria-label={t("bitmapTrace.details")} title={t("bitmapTrace.details")}><Settings /></button>
               <div id="kercad-bitmap-details" className="kercad-bitmap-details" popover="auto" role="group" aria-label={t("bitmapTrace.details")}>
+                <AdvancedNumberInput label={t("bitmapTrace.resolution")} locale={locale} displayUnit={displayUnit} unit="px" step={32} round min={64} max={16384} value={bitmapTraceActive.resolution}
+                  onPreview={(resolution) => setBitmapTrace((current) => current && { ...current, resolution })}
+                  onCommit={(resolution) => setBitmapTrace((current) => current && { ...current, resolution })} />
                 {(["speckles", "smooth", "optimize"] as const).map((key) => {
                   const update = (value: number) => setBitmapTrace((current) => current && { ...current, details: { ...current.details, [key]: value } });
                   return <AdvancedNumberInput key={key} label={t(`bitmapTrace.${key}`)} locale={locale} displayUnit={displayUnit} unit={key === "speckles" ? "px?" : "px"} expressionUnit={key === "speckles" ? "" : "px"} step={key === "speckles" ? 1 : 0.1} round={key === "speckles"} min={0} max={key === "speckles" ? 10000 : 10} value={bitmapTraceActive.details[key]} onPreview={update} onCommit={update} />;
