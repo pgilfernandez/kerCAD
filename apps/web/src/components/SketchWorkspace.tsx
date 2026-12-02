@@ -1296,8 +1296,14 @@ export function SketchWorkspace({
       || Math.abs(event.deltaX) < 0.5
       || (Number.isInteger(event.deltaY) && Math.abs(event.deltaY) >= 40);
     if (event.ctrlKey || event.metaKey || physicalWheel) {
-      const normalizedDelta = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? event.deltaY * 16 : event.deltaY;
-      const nextZoom = clamp(zoom * Math.exp(-normalizedDelta * 0.012), 0.75, maxZoom);
+      const normalizedDelta = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? event.deltaY * 32
+        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? Math.sign(event.deltaY) * 100
+          : event.deltaY;
+      // A 100 px wheel step changes the scale by 15%. Cap accelerated
+      // wheel events so a single one cannot jump across the zoom range.
+      const zoomFactor = 1.15 ** (-clamp(normalizedDelta, -160, 160) / 100);
+      const nextZoom = clamp(zoom * zoomFactor, 0.75, maxZoom);
+      if (nextZoom === zoom) return;
       const anchor = pointFromEvent(event, false, false);
       if (anchor) {
         const ratio = zoom / nextZoom;
