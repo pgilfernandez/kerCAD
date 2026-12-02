@@ -1604,6 +1604,7 @@
     "documentation.fitImage": "Ajuster l’image à la fenêtre",
     "bitmapTrace.title": "Vectoriser un dessin",
     "bitmapTrace.threshold": "Seuil (0–255)",
+    "bitmapTrace.resolution": "Résolution du tracé",
     "bitmapTrace.invert": "Inverser",
     "bitmapTrace.loading": "Chargement de l’image…",
     "bitmapTrace.invalidImage": "Impossible de lire l’image sélectionnée.",

@@ -1604,6 +1604,7 @@
     "documentation.fitImage": "Bild an Fenster anpassen",
     "bitmapTrace.title": "Zeichnung nachzeichnen",
     "bitmapTrace.threshold": "Schwellenwert (0–255)",
+    "bitmapTrace.resolution": "Auflösung",
     "bitmapTrace.invert": "Invertieren",
     "bitmapTrace.loading": "Bild wird geladen…",
     "bitmapTrace.invalidImage": "Das ausgewählte Bild konnte nicht gelesen werden.",

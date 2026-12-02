@@ -1604,6 +1604,7 @@
     "documentation.fitImage": "Fit image to window",
     "bitmapTrace.title": "Trace drawing",
     "bitmapTrace.threshold": "Threshold (0–255)",
+    "bitmapTrace.resolution": "Trace resolution",
     "bitmapTrace.invert": "Invert",
     "bitmapTrace.loading": "Loading image…",
     "bitmapTrace.invalidImage": "Could not read the selected image.",

@@ -12,11 +12,11 @@ const cellEdges = [
   [[2, 3]], [[0, 2]], [[0, 1], [2, 3]], [[1, 2]], [[1, 3]], [[0, 1]], [[3, 0]], [],
 ];
 
-export async function sampleTraceImage(dataUrl: string) {
+export async function sampleTraceImage(dataUrl: string, resolution: number) {
   const image = new Image();
   image.src = dataUrl;
   await image.decode();
-  const scale = Math.min(1, 256 / Math.max(image.naturalWidth, image.naturalHeight));
+  const scale = Math.min(1, resolution / Math.max(image.naturalWidth, image.naturalHeight));
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
   canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));

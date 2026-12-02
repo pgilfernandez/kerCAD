@@ -7,9 +7,9 @@ import { uiText, type KercadLocale } from "@/lib/kercadI18n";
 import "./advancedNumberFields.css";
 
 export type AdvancedNumberField = { key: string; value: number; caption?: string; tooltip?: string; label: string; min?: number; max?: number };
-type Props = { fields: AdvancedNumberField[]; label?: string; unit: string; displayUnit: ParametricDisplayUnit; step: number; locale?: KercadLocale; expressionUnit?: string | number; format?: (value: number) => string; round?: boolean; inputRef?: (element: HTMLInputElement | null) => void; autoFocus?: boolean; onEditing?: (active: boolean) => void; onCommit: (values: Record<string, number>) => void };
-export function AdvancedNumberInput({ value, min, max, caption, ariaLabel, onCommit, ...props }: Omit<Props, "fields" | "onCommit"> & { value: number; min?: number; max?: number; caption?: string; ariaLabel?: string; onCommit: (value: number) => void }) {
-  return <AdvancedNumberFields {...props} fields={[{ key: "value", value, min, max, caption, label: ariaLabel ?? props.label ?? props.unit }]} onCommit={({ value: next }) => { if (next !== undefined && Math.abs(next - value) > 1e-10) onCommit(next); }} />;
+type Props = { fields: AdvancedNumberField[]; label?: string; unit: string; displayUnit: ParametricDisplayUnit; step: number; locale?: KercadLocale; expressionUnit?: string | number; format?: (value: number) => string; round?: boolean; inputRef?: (element: HTMLInputElement | null) => void; autoFocus?: boolean; onEditing?: (active: boolean) => void; onPreview?: (values: Record<string, number>) => void; onCommit: (values: Record<string, number>) => void };
+export function AdvancedNumberInput({ value, min, max, caption, ariaLabel, onCommit, onPreview, ...props }: Omit<Props, "fields" | "onCommit" | "onPreview"> & { value: number; min?: number; max?: number; caption?: string; ariaLabel?: string; onPreview?: (value: number) => void; onCommit: (value: number) => void }) {
+  return <AdvancedNumberFields {...props} fields={[{ key: "value", value, min, max, caption, label: ariaLabel ?? props.label ?? props.unit }]} onPreview={onPreview ? ({ value }) => onPreview(value) : undefined} onCommit={({ value: next }) => { if (next !== undefined && Math.abs(next - value) > 1e-10) onCommit(next); }} />;
 }
 const clean = (value: number) => Number(value.toFixed(10));
 
@@ -31,7 +31,7 @@ function MirroredSelection({ input, text, start, end, visible }: { input: () => 
 }
 
 /** A single field or a contiguous, keyboard-editable group of numeric fields. */
-export function AdvancedNumberFields({ fields, label, unit, displayUnit, step, locale, expressionUnit: parseUnit, format, round, inputRef, autoFocus, onEditing, onCommit }: Props) {
+export function AdvancedNumberFields({ fields, label, unit, displayUnit, step, locale, expressionUnit: parseUnit, format, round, inputRef, autoFocus, onEditing, onPreview, onCommit }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<string[]>([]);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
@@ -146,7 +146,18 @@ export function AdvancedNumberFields({ fields, label, unit, displayUnit, step, l
         <input ref={inputRef} autoFocus={autoFocus} className="kercad-advanced-number-input" data-number-key={field.key} type="text" inputMode="text" aria-label={field.label} title={field.tooltip} value={drafts[field.key] ?? shown(field.value)}
           onFocus={(event) => { if (!selected.includes(field.key)) setSelected([field.key]); syncCaret(event.currentTarget); onEditing?.(true); }}
           onSelect={(event) => syncCaret(event.currentTarget)}
-          onChange={(event) => { const next = { ...draftRef.current }; for (const key of keysFor(field.key)) next[key] = event.target.value; draftRef.current = next; setDrafts(next); event.target.setCustomValidity(""); }}
+          onChange={(event) => {
+            const next = { ...draftRef.current };
+            const keys = keysFor(field.key);
+            for (const key of keys) next[key] = event.target.value;
+            draftRef.current = next;
+            setDrafts(next);
+            event.target.setCustomValidity("");
+            if (onPreview && event.target.value.trim()) {
+              const parsed = toInternal(parseNumericExpression(event.target.value, expressionUnit));
+              if (Number.isFinite(parsed)) onPreview(Object.fromEntries(fields.filter((entry) => keys.includes(entry.key)).map((entry) => [entry.key, clamp(entry, parsed)])));
+            }
+          }}
           onBlur={() => { if (cancelBlur.current) { cancelBlur.current = false; return; } commit(keysFor(field.key)); }}
           onKeyDown={(event) => {
             if (event.key === "Enter") { event.preventDefault(); if (commit(keysFor(field.key))) event.currentTarget.blur(); }

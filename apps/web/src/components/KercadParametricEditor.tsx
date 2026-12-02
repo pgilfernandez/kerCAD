@@ -381,8 +381,8 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const [compactSketchToolbar, setCompactSketchToolbar] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
-  const [bitmapTrace, setBitmapTrace] = useState<{ sourceId: string; threshold: string; invert: boolean; height: string } | null>(null);
-  const [bitmapSample, setBitmapSample] = useState<{ url: string; pixels: ImageData | null } | null>(null);
+  const [bitmapTrace, setBitmapTrace] = useState<{ sourceId: string; threshold: number; resolution: number; invert: boolean; height: number } | null>(null);
+  const [bitmapSample, setBitmapSample] = useState<{ url: string; resolution: number; pixels: ImageData | null } | null>(null);
   const [bitmapPreview, setBitmapPreview] = useState<{ request: ParametricDocument; context: (NonNullable<BuildResult["operationContext"]> & { opacity: number }) | null } | null>(null);
   const [exportFileName, setExportFileName] = useState(document.name);
   const [exportScope, setExportScope] = useState<"project" | "selection">("project");
@@ -1150,6 +1150,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const tracingBitmap = Boolean(bitmapTraceActive);
   const bitmapImage = bitmapTraceActive ? bitmapTraceSource?.referenceMesh?.image : undefined;
   const bitmapUrl = bitmapImage?.dataUrl;
+  const bitmapResolution = bitmapTraceActive?.resolution ?? 512;
   const bitmapScale = bitmapTraceSource?.transform.scale;
   useEffect(() => {
     if (bitmapTrace && !bitmapTraceActive) setBitmapTrace(null);
@@ -1160,26 +1161,35 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
       return;
     }
     let active = true;
-    void sampleTraceImage(bitmapUrl).then(
-      (pixels) => { if (active) setBitmapSample({ url: bitmapUrl, pixels }); },
-      () => { if (active) setBitmapSample({ url: bitmapUrl, pixels: null }); },
-    );
-    return () => { active = false; };
-  }, [bitmapUrl]);
-  const bitmapPixels = bitmapSample && bitmapSample.url === bitmapUrl ? bitmapSample.pixels : undefined;
+    const timer = window.setTimeout(() => {
+      void sampleTraceImage(bitmapUrl, bitmapResolution).then(
+        (pixels) => { if (active) setBitmapSample({ url: bitmapUrl, resolution: bitmapResolution, pixels }); },
+        () => { if (active) setBitmapSample({ url: bitmapUrl, resolution: bitmapResolution, pixels: null }); },
+      );
+    }, 100);
+    return () => { active = false; window.clearTimeout(timer); };
+  }, [bitmapUrl, bitmapResolution]);
+  const bitmapPixels = bitmapSample && bitmapSample.url === bitmapUrl && bitmapSample.resolution === bitmapResolution ? bitmapSample.pixels : undefined;
   const bitmapThreshold = bitmapTraceActive?.threshold;
   const bitmapInverted = bitmapTraceActive?.invert ?? false;
   const bitmapOutline = useMemo(() => {
-    const threshold = Number(bitmapThreshold);
-    if (!bitmapPixels || !bitmapImage || !bitmapScale || !bitmapThreshold || !Number.isInteger(threshold) || threshold < 0 || threshold > 255) return null;
-    const traced = traceBitmap(bitmapPixels, threshold, bitmapInverted, {
+    if (!bitmapPixels || !bitmapImage || !bitmapScale || bitmapThreshold === undefined) return null;
+    const traced = traceBitmap(bitmapPixels, bitmapThreshold, bitmapInverted, {
       width: bitmapImage.width * bitmapScale.x,
       height: bitmapImage.height * bitmapScale.y,
     });
     if (traced.status === "ready" && !validateDrawnSketchProfile(traced.profile).valid) return { status: "invalid" as const };
     return traced;
   }, [bitmapPixels, bitmapImage, bitmapScale, bitmapThreshold, bitmapInverted]);
-  const bitmapHeight = displayLengthToMillimeters(Number(bitmapTraceActive?.height), displayUnit);
+  const bitmapHeight = bitmapTraceActive?.height ?? 0;
+  const bitmapSketchOverlay = useMemo(() => {
+    if (bitmapOutline?.status !== "ready" || !bitmapTraceSource) return null;
+    return {
+      feature: createDrawnSketchFeature(1, bitmapOutline.profile),
+      object: { ...bitmapTraceSource, locked: true, transform: { ...bitmapTraceSource.transform, scale: { x: 1, y: 1, z: 1 } } },
+      selected: true,
+    };
+  }, [bitmapOutline, bitmapTraceSource]);
   const bitmapBuild = useMemo(() => {
     if (bitmapOutline?.status !== "ready" || !bitmapTraceSource || !Number.isFinite(bitmapHeight) || Math.abs(bitmapHeight) <= 1e-8) return null;
     const preview = createEmptyDocument();
@@ -1274,12 +1284,12 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   [editingSection, sectionPose, sectionPositionVisible, sectionRotationVisible, alignOpen, tracingBitmap, viewportObjectOrigins]);
   const activeViewportOperationOrigins = useMemo(() => editingSection || alignOpen ? [] : viewportOperationOrigins,
     [editingSection, alignOpen, viewportOperationOrigins]);
-  const viewportSketchOverlays = useMemo(() => document.features.flatMap((feature) => {
+  const viewportSketchOverlays = useMemo(() => [...document.features.flatMap((feature) => {
     if (feature.kind !== "sketch" || feature.purpose !== "user" || feature.suppressed || !feature.visible) return [];
     const object = feature.objectId ? document.objects.find((candidate) => candidate.id === feature.objectId) ?? null : null;
     if (object?.visible === false) return [];
     return [{ feature, object, selected: modelSelection.some((item) => item.kind === "feature" && item.id === feature.id) }];
-  }), [document.features, document.objects, modelSelection]);
+  }), ...(bitmapSketchOverlay ? [bitmapSketchOverlay] : [])], [document.features, document.objects, modelSelection, bitmapSketchOverlay]);
   const edgeTreatmentHandle = useMemo(() => {
     const editingReferences = [...selectedTopologyFaces, ...selectedTopologyEdges];
     const feature = selectedEdgeTreatmentFeature;
@@ -3925,7 +3935,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
               <Tool label={modelSelection.length === 2 && selectedSketches.length === 2 ? t("operation.loft") : selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? t("toolbar.extrudeSketch") : t("toolbar.extrudeFace")} active={Boolean(pendingFaceExtrude)} onClick={() => modelSelection.length === 2 && selectedSketches.length === 2 ? addExtrudeFromSketch(selectedSketches[0], selectedSketches[1]) : selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? addExtrudeFromSketch(selectedFeature) : beginFaceExtrude("add")}><ToolbarExtrudeIcon /></Tool>
               <Tool label={t("bitmapTrace.title")} enabled={Boolean(bitmapTraceSource)} active={Boolean(bitmapTraceActive)} onClick={() => {
                 if (!bitmapTraceSource) return;
-                setBitmapTrace(bitmapTraceActive ? null : { sourceId: bitmapTraceSource.id, threshold: "128", invert: false, height: String(millimetersToDisplayLength(10, displayUnit)) });
+                setBitmapTrace(bitmapTraceActive ? null : { sourceId: bitmapTraceSource.id, threshold: 128, resolution: 512, invert: false, height: 10 });
               }}><ThemedToolbarImage className="toolbar-command-icon toolbar-user-art-icon" src="/assets/kercad/toolbar-3d/extrude-from-bitmap.svg" alt="" draggable={false} /></Tool>
               <Tool label={selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? t("toolbar.revolveSketch") : t("toolbar.revolve")} active={Boolean(pendingRevolve)} onClick={() => selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? addRevolveFromSketch(selectedFeature) : beginRevolve()}><ToolbarRevolveIcon /></Tool>
               <Tool label={t("operation.sweep")} active={Boolean(pendingSweepPathId)} onClick={beginSweep}><ToolbarSweepIcon /></Tool>
@@ -4338,14 +4348,16 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
             ? selectedTopologyFaces.length + selectedTopologyEdges.length > 0
             : modelSelection.length > 0 || Boolean(selectedAnnotation))}
           manipulatorControls={bitmapTraceActive ? <div className="kercad-bitmap-trace-controls" role="group" aria-label={t("bitmapTrace.title")}>
-            <label>{t("bitmapTrace.threshold")}
-              <input type="number" min={0} max={255} step={1} required value={bitmapTraceActive.threshold} onChange={(event) => setBitmapTrace({ ...bitmapTraceActive, threshold: event.target.value })} />
-            </label>
+            <AdvancedNumberInput label={t("bitmapTrace.threshold")} locale={locale} displayUnit={displayUnit} unit="" step={1} round min={0} max={255} value={bitmapTraceActive.threshold}
+              onPreview={(threshold) => setBitmapTrace((current) => current && { ...current, threshold })}
+              onCommit={(threshold) => setBitmapTrace((current) => current && { ...current, threshold })} />
             <Tool label={t("bitmapTrace.invert")} active={bitmapTraceActive.invert} onClick={() => setBitmapTrace({ ...bitmapTraceActive, invert: !bitmapTraceActive.invert })}><ViewToolbarIcon file="inverse" /></Tool>
-            <label>{t("property.height")}
-              <input type="number" step="any" required value={bitmapTraceActive.height} onChange={(event) => setBitmapTrace({ ...bitmapTraceActive, height: event.target.value })} />
-              <span>{displayUnitLabel(displayUnit)}</span>
-            </label>
+            <AdvancedNumberInput label={t("property.height")} locale={locale} displayUnit={displayUnit} unit="mm" step={Math.max(0.01, snapAmount / 2)} value={bitmapTraceActive.height}
+              onPreview={(height) => setBitmapTrace((current) => current && { ...current, height })}
+              onCommit={(height) => setBitmapTrace((current) => current && { ...current, height })} />
+            <AdvancedNumberInput label={t("bitmapTrace.resolution")} locale={locale} displayUnit={displayUnit} unit="px" step={32} round min={64} max={1024} value={bitmapTraceActive.resolution}
+              onPreview={(resolution) => setBitmapTrace((current) => current && { ...current, resolution })}
+              onCommit={(resolution) => setBitmapTrace((current) => current && { ...current, resolution })} />
             <Tool className="accept" label={t("dashboard.ok.9ce3bd")} enabled={Boolean(bitmapContext)} onClick={acceptBitmapTrace}><Check /></Tool>
             <Tool className="cancel" label={t("common.cancel")} onClick={() => setBitmapTrace(null)}><X /></Tool>
             {bitmapStatus && <span className="kercad-bitmap-trace-status" role="status">{t(bitmapStatus)}</span>}

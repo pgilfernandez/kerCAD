@@ -1604,6 +1604,7 @@
     "documentation.fitImage": "Ajustar imagen a la ventana",
     "bitmapTrace.title": "Trazar dibujo",
     "bitmapTrace.threshold": "Umbral (0–255)",
+    "bitmapTrace.resolution": "Resolución de trazado",
     "bitmapTrace.invert": "Invertir",
     "bitmapTrace.loading": "Cargando imagen…",
     "bitmapTrace.invalidImage": "No se pudo leer la imagen seleccionada.",
