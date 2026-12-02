@@ -1957,6 +1957,11 @@
               "content": "| Datei | Ergebnis |\n| --- | --- |\n| .kercad, kompatible .json | Bearbeitbares Projekt mit seiner parametrischen Struktur. |\n| .step, .stp | CAD-Volumenkörper, den du mit weiteren Operationen bearbeiten kannst. |\n| .stl, .obj | Referenznetz zum Nachzeichnen oder Vergleichen. |\n| .svg | Vektorzeichnung, die aus der 3D-Ansicht als Skizze mit Extrusion importiert wird. |\n| .jpg, .jpeg, .png | Ebenes Referenzbild, das du verschieben, drehen und skalieren kannst. |"
             },
             {
+              "id": "reference-images",
+              "title": "Ein Referenzbild importieren",
+              "content": "1. Öffne ein Projekt und wähle **Importieren** in der 3D-Symbolleiste. Ziehe eine **PNG-, JPG- oder JPEG-Datei** in den Dialog oder wähle sie auf deinem Gerät aus.\n2. Wähle das Bild in der 3D-Ansicht oder im Objektbaum aus. Verwende die Manipulatoren zum Verschieben und Drehen und ziehe an einem Skaliergriff, um die Größe zu ändern.\n3. Passe die **Deckkraft** an, damit das Modell oder das Raster durch das Bild sichtbar wird. Wähle **Farbe**, **Farbe und Kanten** oder **Nur Kanten** für die gewünschte Darstellung.\n\nDas Bild ist eine flache Referenz. Nutze es beim Modellieren als Vorlage oder [zeichne es als bearbeitbare Geometrie nach](#trace-drawing)."
+            },
+            {
               "id": "project-export",
               "title": "Exportieren",
               "content": "- **kerCAD-Projekt (.kercad).** Behält Verlauf, Parameter und Ressourcen. Das aktuelle Format enthält zusätzlich die endgültige STEP-Geometrie.\n- **STEP.** Exportiert Volumengeometrie für andere CAD-Programme. Wähle das Gesamtprojekt oder die ausgewählten Objekte.\n- **STL.** Exportiert ein binäres Netz in Millimetern für die Fertigung. Wähle Umfang und Auflösung.\n\n[Projektdateiformat](https://github.com/pgilfernandez/kerCAD/blob/main/docs/KERCAD_PROJECT_FORMAT.md)"
@@ -1997,6 +2002,11 @@
               "id": "modeling-tools",
               "title": "3D-Werkzeuge",
               "content": ""
+            },
+            {
+              "id": "trace-drawing",
+              "title": "Eine Zeichnung nachzeichnen",
+              "content": "1. Wähle ein [importiertes Referenzbild](#reference-images) aus. Klicke in der 3D-Symbolleiste auf **Zeichnung nachzeichnen**, direkt rechts neben **Fläche extrudieren**.\n2. Stelle den **Schwellenwert** in der Kontextleiste ein, um die nachzuzeichnenden Tonwerte zu wählen. Standardmäßig werden dunkle Bereiche nachgezeichnet. Mit **Invertieren** wählst du die hellen Bereiche. Die bearbeitbare Kontur liegt in der Bildebene und übernimmt Position, Ausrichtung und Maßstab des Bildes.\n3. Lass die **Höhe** auf **0** und bestätige mit **OK**, um nur die Skizze zu speichern. Gib eine positive oder negative Höhe ein, um die Extrusion auf der entsprechenden Seite der Bildebene in der Vorschau zu sehen. **OK** speichert Skizze und Extrusion als getrennt bearbeitbare Operationen. Mit **Abbrechen** oder **Esc** verwirfst du die Vorschau.\n\nÜber das Zahnrad öffnest du die **Nachzeichendetails**. Die **Auflösung** begrenzt die Abtastung an der längsten Seite auf standardmäßig **4096 px** und höchstens **16 384 px**. **Flecken entfernen** verwirft kleine Konturen, **Ecken glätten** rundet Übergänge nach der Konturanpassung ab und **Pfade optimieren** steuert die Vereinfachung der Kontur."
             }
           ]
         },
@@ -2143,6 +2153,18 @@
           "height": 410,
           "alt": "Skizzenleiste mit Werkzeugen zum Auswählen, Zeichnen, Bearbeiten und Beschriften.",
           "caption": "Die Skizzenleiste enthält die Werkzeuge zum Zeichnen und Bearbeiten von Pfaden."
+        },
+        "reference-images": {
+          "image": "/assets/kercad/documentation/reference-image.webp",
+          "width": 1180,
+          "height": 740,
+          "alt": "Ausgewähltes Referenzbild in der 3D-Ansicht mit Skaliergriffen und Darstellungsoptionen."
+        },
+        "trace-drawing": {
+          "image": "/assets/kercad/documentation/trace-drawing.webp",
+          "width": 1180,
+          "height": 740,
+          "alt": "Kontextleiste zum Nachzeichnen mit Schwellenwert, Umkehrung und Höhe über der Extrusionsvorschau."
         }
       },
       "manipulatorIllustrations": {
@@ -2223,7 +2245,7 @@
             "width": 874,
             "height": 152,
             "title": "Ändern",
-            "content": "- **Fase oder Verrundung.** Wähle Kanten und gib Fasengröße oder Radius an.\n- **Extrusion, Rotation und Pfadextrusion.** Extrudiere ein geschlossenes Profil oder eine Fläche, drehe ein Profil um eine Achse oder folge einem getrennten Pfad. Je nach Operation entsteht ein Körper oder Material wird hinzugefügt beziehungsweise entfernt.\n- **Aushöhlen.** Stelle die Wandstärke ein und wähle die Flächen, die offen bleiben sollen.\n- **Spiegelung und Muster.** Spiegle an einer Ebene oder Fläche und behalte bei Bedarf das Original. Wiederhole entlang einer Richtung oder um eine Achse und definiere Anzahl, Abstand oder Winkel.\n- **Boolesche Operationen.** Vereinigung verbindet das Material, Differenz zieht den zweiten Körper ab und Schnittmenge behält das gemeinsame Volumen."
+            "content": "- **Fase oder Verrundung.** Wähle Kanten und gib Fasengröße oder Radius an.\n- **Extrusion, Rotation und Pfadextrusion.** Extrudiere ein geschlossenes Profil oder eine Fläche, drehe ein Profil um eine Achse oder folge einem getrennten Pfad. Je nach Operation entsteht ein Körper oder Material wird hinzugefügt beziehungsweise entfernt.\n- **[Zeichnung nachzeichnen](#trace-drawing).** Zeichne eine Zeichnung aus einem importierten Referenzbild nach.\n- **Aushöhlen.** Stelle die Wandstärke ein und wähle die Flächen, die offen bleiben sollen.\n- **Spiegelung und Muster.** Spiegle an einer Ebene oder Fläche und behalte bei Bedarf das Original. Wiederhole entlang einer Richtung oder um eine Achse und definiere Anzahl, Abstand oder Winkel.\n- **Boolesche Operationen.** Vereinigung verbindet das Material, Differenz zieht den zweiten Körper ab und Schnittmenge behält das gemeinsame Volumen."
           },
           {
             "id": "toolbar-3d-helpers",

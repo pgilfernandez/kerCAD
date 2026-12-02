@@ -1957,6 +1957,11 @@
               "content": "| Fichier | Résultat |\n| --- | --- |\n| .kercad, .json compatible | Projet modifiable avec sa structure paramétrique. |\n| .step, .stp | Solide CAO auquel vous pouvez ajouter des opérations. |\n| .stl, .obj | Maillage de référence pour tracer ou comparer. |\n| .svg | Dessin vectoriel importé comme esquisse avec extrusion depuis la vue 3D. |\n| .jpg, .jpeg, .png | Image de référence déplaçable, orientable et redimensionnable. |"
             },
             {
+              "id": "reference-images",
+              "title": "Importer une image de référence",
+              "content": "1. Ouvrez un projet et sélectionnez **Importer** dans la barre 3D. Déposez un fichier **PNG, JPG ou JPEG** dans la boîte de dialogue ou choisissez-le sur votre appareil.\n2. Sélectionnez l’image dans la vue 3D ou dans l’arborescence. Utilisez les manipulateurs pour la déplacer ou la faire pivoter et faites glisser une poignée d’échelle pour la redimensionner.\n3. Réglez l’**Opacité** pour voir le modèle ou la grille à travers l’image. Choisissez **Couleur**, **Couleur et arêtes** ou **Arêtes uniquement** pour changer l’affichage.\n\nL’image est une référence plane. Utilisez-la comme guide de modélisation ou [vectorisez-la pour obtenir une géométrie modifiable](#trace-drawing)."
+            },
+            {
               "id": "project-export",
               "title": "Exporter",
               "content": "- **Projet kerCAD (.kercad).** Conserve l’historique, les paramètres et les ressources. Le format actuel inclut la géométrie STEP finale.\n- **STEP.** Exporte la géométrie solide vers un autre logiciel de CAO. Choisissez le projet entier ou les objets sélectionnés.\n- **STL.** Exporte un maillage binaire en millimètres pour la fabrication. Choisissez la portée et la résolution du maillage.\n\n[Format des fichiers de projet](https://github.com/pgilfernandez/kerCAD/blob/main/docs/KERCAD_PROJECT_FORMAT.md)"
@@ -1997,6 +2002,11 @@
               "id": "modeling-tools",
               "title": "Outils 3D",
               "content": ""
+            },
+            {
+              "id": "trace-drawing",
+              "title": "Vectoriser un dessin",
+              "content": "1. Sélectionnez une [image de référence importée](#reference-images). Dans la barre 3D, cliquez sur **Vectoriser un dessin**, juste à droite d’**Extruder une face**.\n2. Réglez le **Seuil** dans la barre contextuelle pour choisir les tons à vectoriser. L’outil trace les zones sombres par défaut. Cliquez sur **Inverser** pour tracer les zones claires. Le contour modifiable apparaît dans le plan de l’image, à la même position, orientation et échelle.\n3. Laissez la **Hauteur** à **0** et cliquez sur **D’ACCORD** pour enregistrer seulement l’esquisse. Saisissez une hauteur positive ou négative pour prévisualiser l’extrusion du côté correspondant du plan. **D’ACCORD** enregistre l’esquisse et l’extrusion comme opérations modifiables séparément. Utilisez **Annuler** ou **Échap** pour fermer l’aperçu.\n\nCliquez sur l’engrenage pour ouvrir les **Détails du tracé**. La **Résolution du tracé** limite le nombre de pixels échantillonnés sur le côté le plus long. Elle vaut **4096 px** par défaut et peut atteindre **16 384 px**. **Supprimer les taches** écarte les petits contours, **Lisser les angles** arrondit les raccords après l’ajustement du contour et **Optimiser les contours** règle la simplification du tracé."
             }
           ]
         },
@@ -2143,6 +2153,18 @@
           "height": 410,
           "alt": "Barre d’esquisse avec les outils de sélection, de dessin, de modification et d’annotation.",
           "caption": "La barre d’esquisse regroupe les outils de dessin et de modification des tracés."
+        },
+        "reference-images": {
+          "image": "/assets/kercad/documentation/reference-image.webp",
+          "width": 1180,
+          "height": 740,
+          "alt": "Image de référence sélectionnée dans la vue 3D avec les poignées d’échelle et les commandes d’affichage."
+        },
+        "trace-drawing": {
+          "image": "/assets/kercad/documentation/trace-drawing.webp",
+          "width": 1180,
+          "height": 740,
+          "alt": "Barre de vectorisation avec les réglages de seuil, d’inversion et de hauteur au-dessus de l’aperçu de l’extrusion."
         }
       },
       "manipulatorIllustrations": {
@@ -2223,7 +2245,7 @@
             "width": 874,
             "height": 152,
             "title": "Modifier",
-            "content": "- **Chanfrein ou congé.** Sélectionnez les arêtes et réglez la taille du chanfrein ou le rayon.\n- **Extrusion, révolution et balayage.** Extrudez un profil fermé ou une face, faites tourner un profil autour d’un axe ou suivez un trajet séparé. Selon l’opération, créez un corps, ajoutez ou retirez de la matière.\n- **Coque.** Réglez l’épaisseur et choisissez les faces à ouvrir.\n- **Miroir et répétitions.** Réfléchissez par rapport à un plan ou une face. Répétez suivant une direction ou autour d’un axe en réglant le nombre, le pas ou l’angle.\n- **Booléens entre objets.** L’union combine la matière, la soustraction retire le deuxième volume et l’intersection garde le volume commun."
+            "content": "- **Chanfrein ou congé.** Sélectionnez les arêtes et réglez la taille du chanfrein ou le rayon.\n- **Extrusion, révolution et balayage.** Extrudez un profil fermé ou une face, faites tourner un profil autour d’un axe ou suivez un trajet séparé. Selon l’opération, créez un corps, ajoutez ou retirez de la matière.\n- **[Vectoriser un dessin](#trace-drawing).** Vectorisez un dessin à partir d’une image de référence importée.\n- **Coque.** Réglez l’épaisseur et choisissez les faces à ouvrir.\n- **Miroir et répétitions.** Réfléchissez par rapport à un plan ou une face. Répétez suivant une direction ou autour d’un axe en réglant le nombre, le pas ou l’angle.\n- **Booléens entre objets.** L’union combine la matière, la soustraction retire le deuxième volume et l’intersection garde le volume commun."
           },
           {
             "id": "toolbar-3d-helpers",

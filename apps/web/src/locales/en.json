@@ -1957,6 +1957,11 @@
               "content": "| File | Result |\n| --- | --- |\n| .kercad, compatible .json | Editable project with its parametric structure. |\n| .step, .stp | CAD solid you can build on with later operations. |\n| .stl, .obj | Reference mesh for tracing or comparison. |\n| .svg | Vector drawing imported as a sketch with an extrusion from the 3D view. |\n| .jpg, .jpeg, .png | Flat reference image you can move, rotate and scale. |"
             },
             {
+              "id": "reference-images",
+              "title": "Import a reference image",
+              "content": "1. Open a project and select **Import** in the 3D toolbar. Drop a **PNG, JPG or JPEG** into the dialog or choose it from your device.\n2. Select the image on the canvas or in the object tree. Use the manipulators to move or rotate it and drag a scale handle to resize it.\n3. Adjust **Opacity** to see the model or grid through the image. Choose **Color**, **Color and edges** or **Only edges** to control its display.\n\nThe image is a flat reference. Use it as a guide while modeling, or [trace it into editable geometry](#trace-drawing)."
+            },
+            {
               "id": "project-export",
               "title": "Export",
               "content": "- **kerCAD project (.kercad).** Keeps the operations, parameters and assets. The current format includes final STEP geometry.\n- **STEP.** Exports solid geometry for another CAD program. Choose the project or the selected objects.\n- **STL.** Exports a binary mesh in millimeters for fabrication. Choose the scope and resolution. A finer mesh can produce a larger file.\n\n[Project file format](https://github.com/pgilfernandez/kerCAD/blob/main/docs/KERCAD_PROJECT_FORMAT.md)"
@@ -1997,6 +2002,11 @@
               "id": "modeling-tools",
               "title": "3D tools",
               "content": ""
+            },
+            {
+              "id": "trace-drawing",
+              "title": "Trace a drawing",
+              "content": "1. Select an [imported reference image](#reference-images). In the 3D toolbar, select **Trace drawing**, immediately to the right of **Extrude face**.\n2. Adjust **Threshold** in the context toolbar to choose which shades are traced. By default, the tool traces darker areas. Use **Invert** to trace lighter areas. The editable outline appears on the image plane and uses the image’s position, orientation and scale.\n3. Leave **Height** at **0** and select **OK** to save only the sketch. Enter a positive or negative height to preview an extrusion on the corresponding side of the image plane. **OK** then saves the sketch and the extrusion as separate editable operations. Use **Cancel** or **Esc** to discard the preview.\n\nOpen the gear menu for **Trace details**. **Trace resolution** controls the maximum number of pixels sampled along the longest side and defaults to **4096 px**, up to **16,384 px**. **Suppress speckles** removes small contours, **Smooth corners** rounds joins after fitting the outline, and **Optimize paths** controls how much the outline is simplified."
             }
           ]
         },
@@ -2143,6 +2153,18 @@
           "height": 410,
           "alt": "Sketch toolbar with selection, drawing, editing and annotation tools.",
           "caption": "Use the sketch toolbar to draw and edit paths."
+        },
+        "reference-images": {
+          "image": "/assets/kercad/documentation/reference-image.webp",
+          "width": 1180,
+          "height": 740,
+          "alt": "A selected reference image in the 3D view, with scale handles and display controls."
+        },
+        "trace-drawing": {
+          "image": "/assets/kercad/documentation/trace-drawing.webp",
+          "width": 1180,
+          "height": 740,
+          "alt": "Trace drawing toolbar with threshold, invert and height controls above an extrusion preview."
         }
       },
       "manipulatorIllustrations": {
@@ -2223,7 +2245,7 @@
             "width": 874,
             "height": 152,
             "title": "Modify",
-            "content": "- **Chamfer or fillet.** Select edges, then set the bevel size or rounding radius.\n- **Extrude.** Select a closed sketch or compatible face, then set the distance. Depending on the operation, create a solid, add or cut material.\n- **Revolve.** Rotate a profile around an axis through a specified angle.\n- **Sweep.** Move a section along a separate path. Check how the profile meets the start of that path.\n- **Shell.** Set wall thickness and select faces to leave open.\n- **Mirror.** Reflect geometry across a plane or face. The duplicate option keeps the original too.\n- **Linear or polar pattern.** Repeat along a direction or around an axis. Set the count and spacing or angle.\n- **Boolean between objects.** Add combines material, Hole subtracts the second body, and Common keeps shared volume."
+            "content": "- **Chamfer or fillet.** Select edges, then set the bevel size or rounding radius.\n- **Extrude.** Select a closed sketch or compatible face, then set the distance. Depending on the operation, create a solid, add or cut material.\n- **[Trace drawing](#trace-drawing).** Trace a drawing from an imported reference image.\n- **Revolve.** Rotate a profile around an axis through a specified angle.\n- **Sweep.** Move a section along a separate path. Check how the profile meets the start of that path.\n- **Shell.** Set wall thickness and select faces to leave open.\n- **Mirror.** Reflect geometry across a plane or face. The duplicate option keeps the original too.\n- **Linear or polar pattern.** Repeat along a direction or around an axis. Set the count and spacing or angle.\n- **Boolean between objects.** Add combines material, Hole subtracts the second body, and Common keeps shared volume."
           },
           {
             "id": "toolbar-3d-helpers",

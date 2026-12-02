@@ -1957,6 +1957,11 @@
               "content": "| File | Risultato |\n| --- | --- |\n| .kercad, .json compatibile | Progetto modificabile con struttura parametrica. |\n| .step, .stp | Solido CAD a cui puoi aggiungere operazioni. |\n| .stl, .obj | Mesh di riferimento per ricalcare o confrontare. |\n| .svg | Disegno vettoriale importato dalla vista 3D come schizzo con estrusione. |\n| .jpg, .jpeg, .png | Immagine piana di riferimento che puoi spostare, ruotare e ridimensionare. |"
             },
             {
+              "id": "reference-images",
+              "title": "Importare un’immagine di riferimento",
+              "content": "1. Apri un progetto e seleziona **Importa** nella barra 3D. Trascina un file **PNG, JPG o JPEG** nella finestra di importazione oppure sceglilo dal dispositivo.\n2. Seleziona l’immagine nella vista 3D o nell’albero degli oggetti. Usa i manipolatori per spostarla o ruotarla e trascina una maniglia di scala per ridimensionarla.\n3. Regola l’**Opacità** per vedere il modello o la griglia attraverso l’immagine. Scegli **Colore**, **Colore e spigoli** o **Solo spigoli** per cambiare la visualizzazione.\n\nL’immagine è un riferimento piano. Usala come guida per modellare oppure [vettorializzala per ottenere geometria modificabile](#trace-drawing)."
+            },
+            {
               "id": "project-export",
               "title": "Esportare",
               "content": "- **Progetto kerCAD (.kercad).** Conserva cronologia, parametri e risorse. Il formato attuale include la geometria STEP finale.\n- **STEP.** Esporta il solido verso un altro programma CAD. Seleziona tutto il progetto o gli oggetti selezionati.\n- **STL.** Esporta una mesh binaria in millimetri per la fabbricazione. Scegli l’ambito e la risoluzione.\n\n[Formato dei file di progetto](https://github.com/pgilfernandez/kerCAD/blob/main/docs/KERCAD_PROJECT_FORMAT.md)"
@@ -1997,6 +2002,11 @@
               "id": "modeling-tools",
               "title": "Strumenti 3D",
               "content": ""
+            },
+            {
+              "id": "trace-drawing",
+              "title": "Vettorializzare un disegno",
+              "content": "1. Seleziona un’[immagine di riferimento importata](#reference-images). Nella barra 3D, fai clic su **Vettorializza disegno**, subito a destra di **Estrudi faccia**.\n2. Regola la **Soglia** nella barra contestuale per scegliere quali toni tracciare. Per impostazione predefinita si tracciano le zone scure. Premi **Inverti** per tracciare quelle chiare. Il contorno modificabile appare sul piano dell’immagine e ne riprende la posizione, l’orientamento e la scala.\n3. Lascia l’**Altezza** a **0** e premi **OK** per salvare solo lo schizzo. Inserisci un’altezza positiva o negativa per visualizzare l’anteprima dell’estrusione sul lato corrispondente del piano. **OK** salva lo schizzo e l’estrusione come operazioni modificabili separatamente. Premi **Annulla** o **Esc** per chiudere l’anteprima.\n\nApri i **Dettagli del tracciato** con il pulsante a ingranaggio. La **Risoluzione del tracciato** limita il campionamento sul lato più lungo. Il valore predefinito è **4096 px**, con un massimo di **16 384 px**. **Rimuovi le macchie** elimina i contorni piccoli, **Smussa gli angoli** arrotonda le giunzioni dopo l’adattamento del contorno e **Ottimizza i contorni** ne regola la semplificazione."
             }
           ]
         },
@@ -2143,6 +2153,18 @@
           "height": 410,
           "alt": "Barra dello schizzo con strumenti di selezione, disegno, modifica e annotazione.",
           "caption": "Usa la barra dello schizzo per disegnare e modificare i tracciati."
+        },
+        "reference-images": {
+          "image": "/assets/kercad/documentation/reference-image.webp",
+          "width": 1180,
+          "height": 740,
+          "alt": "Immagine di riferimento selezionata nella vista 3D con maniglie di scala e controlli di visualizzazione."
+        },
+        "trace-drawing": {
+          "image": "/assets/kercad/documentation/trace-drawing.webp",
+          "width": 1180,
+          "height": 740,
+          "alt": "Barra di vettorializzazione con soglia, inversione e altezza sopra l’anteprima dell’estrusione."
         }
       },
       "manipulatorIllustrations": {
@@ -2223,7 +2245,7 @@
             "width": 874,
             "height": 152,
             "title": "Modifica",
-            "content": "- **Smusso o raccordo.** Seleziona gli spigoli e imposta la dimensione dello smusso o il raggio.\n- **Estrusione, rivoluzione ed estrusione su percorso.** Estrudi un profilo chiuso o una faccia, ruota un profilo attorno a un asse o segui un percorso separato. A seconda dell’operazione puoi creare, aggiungere o sottrarre materiale.\n- **Svuotamento.** Imposta lo spessore delle pareti e le facce da lasciare aperte.\n- **Specchio e ripetizioni.** Rifletti rispetto a un piano o a una faccia, con la possibilità di conservare l’originale. Ripeti in linea o attorno a un asse con numero, passo o angolo definiti.\n- **Booleane tra oggetti.** Unione combina i volumi, sottrazione rimuove il secondo, intersezione conserva il materiale comune."
+            "content": "- **Smusso o raccordo.** Seleziona gli spigoli e imposta la dimensione dello smusso o il raggio.\n- **Estrusione, rivoluzione ed estrusione su percorso.** Estrudi un profilo chiuso o una faccia, ruota un profilo attorno a un asse o segui un percorso separato. A seconda dell’operazione puoi creare, aggiungere o sottrarre materiale.\n- **[Vettorializza disegno](#trace-drawing).** Vettorializza un disegno a partire da un’immagine di riferimento importata.\n- **Svuotamento.** Imposta lo spessore delle pareti e le facce da lasciare aperte.\n- **Specchio e ripetizioni.** Rifletti rispetto a un piano o a una faccia, con la possibilità di conservare l’originale. Ripeti in linea o attorno a un asse con numero, passo o angolo definiti.\n- **Booleane tra oggetti.** Unione combina i volumi, sottrazione rimuove il secondo, intersezione conserva il materiale comune."
           },
           {
             "id": "toolbar-3d-helpers",
