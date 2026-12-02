@@ -1957,11 +1957,6 @@
               "content": "| Formato | Resultado |\n| --- | --- |\n| `.kercad`, `.json` compatible | Proyecto con su estructura paramétrica. |\n| `.step`, `.stp` | Geometría CAD sólida. El archivo aporta el sólido y kerCAD permite añadir operaciones posteriores. |\n| `.stl`, `.obj` | Malla de referencia, útil para calcar o comparar con otro modelo. |\n| `.svg` | Dibujo vectorial convertido en boceto con una extrusión al importarlo desde la vista 3D. |\n| `.jpg`, `.jpeg`, `.png` | Imagen plana de referencia que puedes mover, girar y escalar. |"
             },
             {
-              "id": "reference-images",
-              "title": "Importar una imagen de referencia",
-              "content": "1. Abre un proyecto y pulsa **Importar** en la barra 3D. Suelta un archivo **PNG, JPG o JPEG** en el cuadro de importación o elígelo desde tu dispositivo.\n2. Selecciona la imagen en el canvas o en el árbol de objetos. Usa los manipuladores para moverla o girarla y arrastra un tirador de escala para cambiar su tamaño.\n3. Ajusta la **Opacidad** para ver el modelo o la rejilla a través de la imagen. Elige **Color**, **Color y aristas** o **Sólo aristas** para cambiar su visualización.\n\nLa imagen es una referencia plana. Puedes usarla como guía al modelar o [trazarla para obtener geometría editable](#trace-drawing)."
-            },
-            {
               "id": "project-export",
               "title": "Exportar",
               "content": "- **Proyecto kerCAD (`.kercad`).** Conserva el historial, los parámetros y los recursos. El formato actual incorpora además la geometría final en STEP. [Formato de proyecto](https://github.com/pgilfernandez/kerCAD/blob/main/docs/KERCAD_PROJECT_FORMAT.md)\n- **STEP.** Exporta la geometría sólida para usarla en otros programas de CAD. Puedes elegir el proyecto completo o los objetos seleccionados.\n- **STL.** Exporta una malla binaria en milímetros. Elige el alcance y la resolución. Una resolución mayor representa mejor las curvas y puede generar un archivo más grande."
@@ -2004,9 +1999,19 @@
               "content": ""
             },
             {
-              "id": "trace-drawing",
-              "title": "Trazar un dibujo",
-              "content": "1. Selecciona una [imagen de referencia importada](#reference-images). En la barra 3D, pulsa **Trazar dibujo**, justo a la derecha de **Extruir cara**.\n2. Ajusta el **Umbral** en la barra contextual para elegir qué tonos se trazan. Por defecto se trazan las zonas oscuras. Pulsa **Invertir** para trazar las claras. El contorno editable aparece en el plano de la imagen y respeta su posición, orientación y escala.\n3. Deja la **Altura** en **0** y pulsa **Aceptar** para guardar solo el boceto. Introduce una altura positiva o negativa para previsualizar la extrusión hacia el lado correspondiente del plano. **Aceptar** guarda el boceto y la extrusión como operaciones editables por separado. Usa **Cancelar** o **Esc** para descartar la vista previa.\n\nAbre el engranaje para ver los **Detalles de trazado**. La **Resolución de trazado** limita los píxeles que se muestrean en el lado mayor. Empieza en **4096 px** y admite hasta **16 384 px**. **Eliminar motas** descarta los contornos pequeños, **Suavizar esquinas** redondea las uniones después de ajustar el contorno y **Optimizar contornos** regula cuánto se simplifica."
+              "id": "view-3d-import",
+              "title": "Importar",
+              "content": "En la barra 3D, pulsa **Importar** y elige o suelta un archivo. El resultado depende del formato.\n\n| Formato | Resultado |\n| --- | --- |\n| `.kercad`, `.json` compatible | Proyecto con su estructura paramétrica. |\n| `.step`, `.stp` | Geometría CAD sólida. El archivo aporta el sólido y kerCAD permite añadir operaciones posteriores. |\n| `.stl`, `.obj` | Malla de referencia, útil para calcar o comparar con otro modelo. |\n| `.svg` | Dibujo vectorial convertido en boceto con una extrusión al importarlo desde la vista 3D. |\n| `.jpg`, `.jpeg`, `.png` | Imagen plana de referencia que puedes mover, girar y escalar. |\n\nPuedes abrir un proyecto kerCAD o añadir sus objetos al diseño actual."
+            },
+            {
+              "id": "reference-images",
+              "title": "Importar una imagen de referencia",
+              "content": "1. Abre un proyecto y pulsa **Importar** en la barra 3D. Suelta un archivo **PNG, JPG o JPEG** en el cuadro de importación o elígelo desde tu dispositivo.\n2. Selecciona la imagen en el canvas o en el árbol de objetos. Usa los manipuladores para moverla o girarla y arrastra un tirador de escala para cambiar su tamaño.\n3. Ajusta la **Opacidad** para ver el modelo o la rejilla a través de la imagen. Elige **Color**, **Color y aristas** o **Sólo aristas** para cambiar su visualización.\n\nLa imagen es una referencia plana. Puedes usarla como guía al modelar o [trazarla para obtener geometría editable](#toolbar-3d-modify)."
+            },
+            {
+              "id": "view-3d-export",
+              "title": "Exportar",
+              "content": "Abre **Exportar** en la barra 3D, escribe el nombre del archivo y elige un formato.\n\n- **kerCAD (.kercad).** Proyecto editable con el árbol de objetos, el historial de operaciones y los recursos importados.\n- **STEP (.step).** Sólidos CAD para trabajar en otros programas de modelado.\n- **STL (.stl).** Malla binaria de triángulos con dimensiones en milímetros, apta para un laminador.\n\nEn la sección STL, elige **Proyecto completo** o **Sólo selección**. Para exportar objetos concretos, selecciónalos en el modelo antes de elegir esa opción. Usa **Resolución STL** para elegir **Baja, Media, Alta o Muy alta**. Una resolución más alta aproxima las superficies curvas con más triángulos y suele aumentar el tamaño del archivo."
             }
           ]
         },
@@ -2091,20 +2096,6 @@
           "alt": "Editor de retos con un paso editable y el modelo de partida en la vista 3D.",
           "caption": "Redacta el paso en el panel mientras preparas el modelo de partida en la vista 3D."
         },
-        "project-import": {
-          "image": "/assets/kercad/documentation/import.webp",
-          "width": 576,
-          "height": 706,
-          "alt": "Cuadro de importación con una zona para arrastrar archivos y una lista de formatos compatibles.",
-          "caption": "Arrastra el archivo al cuadro o púlsalo para buscarlo en tu equipo."
-        },
-        "project-export": {
-          "image": "/assets/kercad/documentation/export.webp",
-          "width": 456,
-          "height": 573,
-          "alt": "Panel de exportación con las opciones de proyecto kerCAD, STEP y STL.",
-          "caption": "Usa kerCAD para conservar el historial, STEP para intercambiar sólidos y STL para obtener una malla."
-        },
         "challenge-play": {
           "image": "/assets/kercad/documentation/challenge-player.webp",
           "width": 1150,
@@ -2160,11 +2151,19 @@
           "height": 740,
           "alt": "Imagen de referencia seleccionada en la vista 3D, con tiradores de escala y controles de visualización."
         },
-        "trace-drawing": {
-          "image": "/assets/kercad/documentation/trace-drawing.webp",
-          "width": 1180,
-          "height": 740,
-          "alt": "Barra de Trazar dibujo con los controles de umbral, inversión y altura sobre una vista previa de la extrusión."
+        "view-3d-import": {
+          "image": "/assets/kercad/documentation/import.webp",
+          "width": 576,
+          "height": 706,
+          "alt": "Cuadro de importación con una zona para arrastrar archivos y una lista de formatos compatibles.",
+          "caption": "Arrastra el archivo al cuadro o púlsalo para buscarlo en tu equipo."
+        },
+        "view-3d-export": {
+          "image": "/assets/kercad/documentation/export.webp",
+          "width": 456,
+          "height": 573,
+          "alt": "Panel de exportación con las opciones de proyecto kerCAD, STEP y STL.",
+          "caption": "Usa kerCAD para conservar el historial, STEP para intercambiar sólidos y STL para obtener una malla."
         }
       },
       "manipulatorIllustrations": {
@@ -2245,7 +2244,7 @@
             "width": 960,
             "height": 152,
             "title": "Modificar",
-            "content": "- **Chaflán y redondeo.** Selecciona las aristas que quieres tratar. El chaflán crea una cara inclinada y el redondeo crea una transición curva. Ajusta la distancia o el radio y revisa la vista previa.\n- **Extrusión.** Selecciona un boceto cerrado o una cara compatible y define la distancia. Según la operación, puedes crear un sólido, aportar material o retirarlo.\n- **[Trazar dibujo](#trace-drawing).** Selecciona una imagen de referencia importada para convertir sus zonas oscuras en un boceto editable en el plano de la imagen. Si indicas una altura distinta de cero, también se crea una extrusión.\n- **Revolución.** Selecciona un perfil, define un eje y ajusta el ángulo. Una vuelta completa genera un sólido de revolución si el perfil y el eje son válidos.\n- **Extrusión en camino.** Selecciona el boceto que define la sección y el que actúa como trayectoria. El resultado sigue ese camino. Revisa la unión entre la sección y el inicio de la trayectoria.\n- **Vaciado.** Indica el espesor de pared y las caras que deban quedar abiertas.\n- **Simetría.** Refleja la geometría respecto a un plano o una cara. La opción de duplicar conserva también el original.\n- **Matriz lineal.** Repite la geometría en una dirección. Ajusta el número de elementos y la separación.\n- **Matriz polar.** Repite la geometría alrededor de un eje. Ajusta el número de elementos y el ángulo de distribución.\n- **Booleanas entre objetos.** Elige el objeto sobre el que trabajas y el segundo objeto. **Unir** combina el material de ambos, **Hueco** resta el segundo y **Común** conserva el volumen compartido."
+            "content": "- **Chaflán y redondeo.** Selecciona las aristas que quieres tratar. El chaflán crea una cara inclinada y el redondeo crea una transición curva. Ajusta la distancia o el radio y revisa la vista previa.\n- **Extrusión.** Selecciona un boceto cerrado o una cara compatible y define la distancia. Según la operación, puedes crear un sólido, aportar material o retirarlo.\n- **Trazar dibujo.** Selecciona una imagen de referencia importada y ajusta **Umbral** o **Invertir** para previsualizar un boceto editable en el plano de la imagen. Deja **Altura** en 0 para guardar solo el boceto o indica una altura positiva o negativa para extruirlo. El engranaje abre las opciones de trazado.\n- **Revolución.** Selecciona un perfil, define un eje y ajusta el ángulo. Una vuelta completa genera un sólido de revolución si el perfil y el eje son válidos.\n- **Extrusión en camino.** Selecciona el boceto que define la sección y el que actúa como trayectoria. El resultado sigue ese camino. Revisa la unión entre la sección y el inicio de la trayectoria.\n- **Vaciado.** Indica el espesor de pared y las caras que deban quedar abiertas.\n- **Simetría.** Refleja la geometría respecto a un plano o una cara. La opción de duplicar conserva también el original.\n- **Matriz lineal.** Repite la geometría en una dirección. Ajusta el número de elementos y la separación.\n- **Matriz polar.** Repite la geometría alrededor de un eje. Ajusta el número de elementos y el ángulo de distribución.\n- **Booleanas entre objetos.** Elige el objeto sobre el que trabajas y el segundo objeto. **Unir** combina el material de ambos, **Hueco** resta el segundo y **Común** conserva el volumen compartido."
           },
           {
             "id": "toolbar-3d-helpers",
