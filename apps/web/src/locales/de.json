@@ -1594,6 +1594,8 @@
     "package.stepExportFailed": "STEP-Geometrie konnte nicht eingebettet werden: {reason}",
     "documentation.toolbarGroupImage": "Werkzeuggruppe {group}",
     "documentation.collapseIndex": "Inhaltsverzeichnis einklappen",
+    "documentation.search": "Dokumentation durchsuchen",
+    "documentation.searchEmpty": "Keine Abschnitte gefunden.",
     "documentation.expandIndex": "Inhaltsverzeichnis ausklappen",
     "documentation.backToTop": "Nach oben",
     "model.body.one": "{count} Körper",

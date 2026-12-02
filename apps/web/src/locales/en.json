@@ -1594,6 +1594,8 @@
     "package.stepExportFailed": "Could not include STEP geometry: {reason}",
     "documentation.toolbarGroupImage": "{group} toolbar group",
     "documentation.collapseIndex": "Collapse index",
+    "documentation.search": "Search documentation",
+    "documentation.searchEmpty": "No matching sections.",
     "documentation.expandIndex": "Expand index",
     "documentation.backToTop": "Back to top",
     "model.body.one": "{count} body",

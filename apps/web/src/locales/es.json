@@ -1594,6 +1594,8 @@
     "package.stepExportFailed": "No se ha podido incluir la geometría STEP: {reason}",
     "documentation.toolbarGroupImage": "Grupo {group} de la barra de herramientas",
     "documentation.collapseIndex": "Plegar índice",
+    "documentation.search": "Buscar en la guía",
+    "documentation.searchEmpty": "No se encontraron secciones.",
     "documentation.expandIndex": "Mostrar índice",
     "documentation.backToTop": "Volver al inicio",
     "model.body.one": "{count} cuerpo",

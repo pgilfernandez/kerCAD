@@ -5,7 +5,7 @@ import { DashboardBrandLogo } from "@/components/DashboardBrandLogo";
 import { useEffect, useMemo, useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import Image from "next/image";
 import Markdown from "markdown-to-jsx";
-import { ArrowUp, Copy, Download, Maximize, Minimize, PanelLeftClose, PanelLeftOpen, Share2, Trash2, Upload, X } from "lucide-react";
+import { ArrowUp, Copy, Download, Maximize, Minimize, PanelLeftClose, PanelLeftOpen, Search, Share2, Trash2, Upload, X } from "lucide-react";
 import { EditorHeaderActions } from "@/components/EditorHeaderActions";
 import { ToolbarEditOperationIcon, ToolbarParameterManipulatorIcon, ToolbarPositionManipulatorIcon, ToolbarRotationManipulatorIcon, ToolbarScaleManipulatorIcon } from "@/components/icons";
 import { uiText, getLocaleContent } from "@/lib/kercadI18n";
@@ -28,6 +28,16 @@ type GuideIconTableContent = {
   tables: { id: string; headers: string[]; rows: { id: string; image: string; name: string; description: string }[] }[];
   after: string;
 };
+
+function searchText(text: string, locale: string) {
+  return text.replace(/\]\([^)]+\)/g, "]").toLocaleLowerCase(locale).normalize("NFD").replace(/\p{M}/gu, "");
+}
+
+function searchableTable(content?: GuideIconTableContent) {
+  return content ? [content.after, ...content.tables.flatMap((table) => [
+    ...table.headers, ...table.rows.flatMap((row) => [row.name, row.description]),
+  ])] : [];
+}
 
 function GuideIconTables({ content }: { content: GuideIconTableContent }) {
   return <>
@@ -109,14 +119,54 @@ export default function DocumentationPage() {
   const dashboardDetailsByTopic: Partial<Record<string, Partial<Record<DashboardAction["icon"], string>>>> = dashboardDetails;
   const [activeSection, setActiveSection] = useState(sections[0].id);
   const [indexCollapsed, setIndexCollapsed] = useState(false);
+  const [query, setQuery] = useState("");
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [expandedImage, setExpandedImage] = useState<GuideIllustration | null>(null);
   const [canShowActualSize, setCanShowActualSize] = useState(false);
   const [showActualSize, setShowActualSize] = useState(false);
   const content = useRef<HTMLDivElement>(null);
   const imageDialog = useRef<HTMLDialogElement>(null);
+  const pendingAnchor = useRef<string | null>(null);
   const indexToggleLabel = uiText(indexCollapsed ? "documentation.expandIndex" : "documentation.collapseIndex", {}, locale);
   const backToTopLabel = uiText("documentation.backToTop", {}, locale);
+  const searchLabel = uiText("documentation.search", {}, locale);
+  const visibleSections = useMemo(() => {
+    const terms = searchText(query, locale).trim().split(/\s+/).filter(Boolean);
+    if (!terms.length) return sections;
+    const matches = (parts: Array<string | undefined>) => {
+      const text = searchText(parts.join(" "), locale);
+      return terms.every((term) => text.includes(term));
+    };
+    return sections.flatMap((section) => {
+      if (matches([section.title, section.content, illustrationsByAnchor[section.id]?.caption])) return [section];
+      const topics = section.topics.filter((topic) => {
+        const groups = toolbarGroupsByTopic[topic.id] ?? [];
+        return matches([
+          topic.title, topic.content, illustrationsByAnchor[topic.id]?.caption,
+          ...searchableTable(iconTablesByAnchor[topic.id]),
+          ...Object.values(dashboardDetailsByTopic[topic.id] ?? {}),
+          ...(dashboardActionsByTopic[topic.id] ?? []).map(({ label }) => uiText(label, {}, locale)),
+          ...(topic.id === "manipulators" ? [
+            ...Object.values(manipulatorDetails),
+            ...manipulatorTools.map(({ label }) => uiText(label, {}, locale)),
+            ...Object.values(manipulatorIllustrations).map(({ caption }) => caption),
+          ] : []),
+          ...(topic.id === "numeric-fields" ? Object.values(numericFieldIllustrations).map(({ caption }) => caption) : []),
+          ...groups.flatMap((group) => [group.title, group.content, illustrationsByAnchor[group.id]?.caption, ...searchableTable(iconTablesByAnchor[group.id])]),
+        ]);
+      });
+      return topics.length ? [{ ...section, topics }] : [];
+    });
+  }, [query, locale, sections, illustrationsByAnchor, toolbarGroupsByTopic, iconTablesByAnchor, dashboardDetailsByTopic, manipulatorDetails, manipulatorIllustrations, numericFieldIllustrations]);
+
+  useEffect(() => {
+    if (pendingAnchor.current) {
+      document.getElementById(pendingAnchor.current)?.scrollIntoView({ block: "start", behavior: "instant" });
+      pendingAnchor.current = null;
+    } else if (content.current) {
+      content.current.scrollTop = 0;
+    }
+  }, [query]);
   useEffect(() => {
     const root = content.current;
     if (!root) return;
@@ -125,7 +175,7 @@ export default function DocumentationPage() {
     const update = () => {
       frame = 0;
       const top = root.getBoundingClientRect().top + 56;
-      let current = sections[0].id;
+      let current = visibleSections[0]?.id ?? "";
       for (const heading of headings) {
         if (heading.getBoundingClientRect().top > top) break;
         current = heading.id;
@@ -141,7 +191,7 @@ export default function DocumentationPage() {
     window.addEventListener("resize", scroll);
     update();
     return () => { root.removeEventListener("scroll", scroll); window.removeEventListener("resize", scroll); cancelAnimationFrame(frame); };
-  }, [sections, indexCollapsed]);
+  }, [visibleSections, indexCollapsed]);
 
   useEffect(() => {
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start", behavior: "instant" });
@@ -169,13 +219,19 @@ export default function DocumentationPage() {
     </header>
     <div className="kercad-documentation-layout" data-index-collapsed={indexCollapsed || undefined}>
       <aside className="kercad-documentation-sidebar">
-        <button type="button" className="kercad-documentation-control kercad-documentation-index-toggle"
-          aria-expanded={!indexCollapsed} aria-controls="documentation-index"
-          aria-label={indexToggleLabel} title={indexToggleLabel} onClick={() => setIndexCollapsed((collapsed) => !collapsed)}>
-          {indexCollapsed ? <PanelLeftOpen size={19} aria-hidden="true" /> : <PanelLeftClose size={19} aria-hidden="true" />}
-        </button>
+        <div className="kercad-documentation-index-controls">
+          {!indexCollapsed && <label className="kercad-documentation-search">
+            <Search size={16} aria-hidden="true" />
+            <input type="search" aria-label={searchLabel} placeholder={searchLabel} value={query} onChange={(event) => setQuery(event.target.value)} />
+          </label>}
+          <button type="button" className="kercad-documentation-control kercad-documentation-index-toggle"
+            aria-expanded={!indexCollapsed} aria-controls="documentation-index"
+            aria-label={indexToggleLabel} title={indexToggleLabel} onClick={() => setIndexCollapsed((collapsed) => !collapsed)}>
+            {indexCollapsed ? <PanelLeftOpen size={19} aria-hidden="true" /> : <PanelLeftClose size={19} aria-hidden="true" />}
+          </button>
+        </div>
         <nav id="documentation-index" hidden={indexCollapsed} aria-label={uiText("ui.page.documentation.sections.05ee4a", {}, locale)}>
-          <ul>{sections.map((section) => <li key={section.id}>
+          <ul>{visibleSections.map((section) => <li key={section.id}>
             <a href={`#${section.id}`} aria-current={activeSection === section.id ? "location" : undefined}
               data-active={activeSection === section.id || section.topics.some((topic) => topic.id === activeSection) ? true : undefined}>{section.title}</a>
             {section.topics.length > 0 && <ul>{section.topics.map((topic) => <li key={topic.id}>
@@ -185,8 +241,15 @@ export default function DocumentationPage() {
         </nav>
       </aside>
       <div ref={content} className="kercad-documentation-content">
-        <article>
-          {sections.map((section) => {
+        <article onClick={(event) => {
+          if (!query.trim() || !(event.target instanceof Element)) return;
+          const href = event.target.closest("a")?.getAttribute("href");
+          if (!href?.startsWith("#") || document.getElementById(href.slice(1))) return;
+          pendingAnchor.current = href.slice(1);
+          setQuery("");
+        }}>
+          {!visibleSections.length && <p role="status">{uiText("documentation.searchEmpty", {}, locale)}</p>}
+          {visibleSections.map((section) => {
             const sectionIllustration = illustrationsByAnchor[section.id];
             return <section className="kercad-documentation-section" key={section.id} aria-labelledby={section.id}>
               <h2 id={section.id} tabIndex={section.id === sections[0].id ? -1 : undefined} data-guide-anchor>{section.title}</h2>
