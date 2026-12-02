@@ -2242,10 +2242,10 @@
           {
             "id": "toolbar-3d-modify",
             "image": "/assets/kercad/documentation/toolbar-3d-modify.webp",
-            "width": 874,
+            "width": 960,
             "height": 152,
             "title": "Modifier",
-            "content": "- **Chanfrein ou congé.** Sélectionnez les arêtes et réglez la taille du chanfrein ou le rayon.\n- **Extrusion, révolution et balayage.** Extrudez un profil fermé ou une face, faites tourner un profil autour d’un axe ou suivez un trajet séparé. Selon l’opération, créez un corps, ajoutez ou retirez de la matière.\n- **[Vectoriser un dessin](#trace-drawing).** Vectorisez un dessin à partir d’une image de référence importée.\n- **Coque.** Réglez l’épaisseur et choisissez les faces à ouvrir.\n- **Miroir et répétitions.** Réfléchissez par rapport à un plan ou une face. Répétez suivant une direction ou autour d’un axe en réglant le nombre, le pas ou l’angle.\n- **Booléens entre objets.** L’union combine la matière, la soustraction retire le deuxième volume et l’intersection garde le volume commun."
+            "content": "- **Chanfrein ou congé.** Sélectionnez les arêtes et réglez la taille du chanfrein ou le rayon.\n- **Extrusion, révolution et balayage.** Extrudez un profil fermé ou une face, faites tourner un profil autour d’un axe ou suivez un trajet séparé. Selon l’opération, créez un corps, ajoutez ou retirez de la matière.\n- **[Vectoriser un dessin](#trace-drawing).** Sélectionnez une image de référence importée pour convertir ses zones sombres en une esquisse modifiable dans le plan de l’image. Une hauteur différente de zéro crée aussi une extrusion.\n- **Coque.** Réglez l’épaisseur et choisissez les faces à ouvrir.\n- **Miroir et répétitions.** Réfléchissez par rapport à un plan ou une face. Répétez suivant une direction ou autour d’un axe en réglant le nombre, le pas ou l’angle.\n- **Booléens entre objets.** L’union combine la matière, la soustraction retire le deuxième volume et l’intersection garde le volume commun."
           },
           {
             "id": "toolbar-3d-helpers",

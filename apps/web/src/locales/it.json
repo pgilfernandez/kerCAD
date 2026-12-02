@@ -2242,10 +2242,10 @@
           {
             "id": "toolbar-3d-modify",
             "image": "/assets/kercad/documentation/toolbar-3d-modify.webp",
-            "width": 874,
+            "width": 960,
             "height": 152,
             "title": "Modifica",
-            "content": "- **Smusso o raccordo.** Seleziona gli spigoli e imposta la dimensione dello smusso o il raggio.\n- **Estrusione, rivoluzione ed estrusione su percorso.** Estrudi un profilo chiuso o una faccia, ruota un profilo attorno a un asse o segui un percorso separato. A seconda dell’operazione puoi creare, aggiungere o sottrarre materiale.\n- **[Vettorializza disegno](#trace-drawing).** Vettorializza un disegno a partire da un’immagine di riferimento importata.\n- **Svuotamento.** Imposta lo spessore delle pareti e le facce da lasciare aperte.\n- **Specchio e ripetizioni.** Rifletti rispetto a un piano o a una faccia, con la possibilità di conservare l’originale. Ripeti in linea o attorno a un asse con numero, passo o angolo definiti.\n- **Booleane tra oggetti.** Unione combina i volumi, sottrazione rimuove il secondo, intersezione conserva il materiale comune."
+            "content": "- **Smusso o raccordo.** Seleziona gli spigoli e imposta la dimensione dello smusso o il raggio.\n- **Estrusione, rivoluzione ed estrusione su percorso.** Estrudi un profilo chiuso o una faccia, ruota un profilo attorno a un asse o segui un percorso separato. A seconda dell’operazione puoi creare, aggiungere o sottrarre materiale.\n- **[Vettorializza disegno](#trace-drawing).** Seleziona un’immagine di riferimento importata per trasformare le zone scure in uno schizzo modificabile sul piano dell’immagine. Imposta un’altezza diversa da zero per estrudere anche lo schizzo.\n- **Svuotamento.** Imposta lo spessore delle pareti e le facce da lasciare aperte.\n- **Specchio e ripetizioni.** Rifletti rispetto a un piano o a una faccia, con la possibilità di conservare l’originale. Ripeti in linea o attorno a un asse con numero, passo o angolo definiti.\n- **Booleane tra oggetti.** Unione combina i volumi, sottrazione rimuove il secondo, intersezione conserva il materiale comune."
           },
           {
             "id": "toolbar-3d-helpers",

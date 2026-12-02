@@ -2242,10 +2242,10 @@
           {
             "id": "toolbar-3d-modify",
             "image": "/assets/kercad/documentation/toolbar-3d-modify.webp",
-            "width": 874,
+            "width": 960,
             "height": 152,
             "title": "Ändern",
-            "content": "- **Fase oder Verrundung.** Wähle Kanten und gib Fasengröße oder Radius an.\n- **Extrusion, Rotation und Pfadextrusion.** Extrudiere ein geschlossenes Profil oder eine Fläche, drehe ein Profil um eine Achse oder folge einem getrennten Pfad. Je nach Operation entsteht ein Körper oder Material wird hinzugefügt beziehungsweise entfernt.\n- **[Zeichnung nachzeichnen](#trace-drawing).** Zeichne eine Zeichnung aus einem importierten Referenzbild nach.\n- **Aushöhlen.** Stelle die Wandstärke ein und wähle die Flächen, die offen bleiben sollen.\n- **Spiegelung und Muster.** Spiegle an einer Ebene oder Fläche und behalte bei Bedarf das Original. Wiederhole entlang einer Richtung oder um eine Achse und definiere Anzahl, Abstand oder Winkel.\n- **Boolesche Operationen.** Vereinigung verbindet das Material, Differenz zieht den zweiten Körper ab und Schnittmenge behält das gemeinsame Volumen."
+            "content": "- **Fase oder Verrundung.** Wähle Kanten und gib Fasengröße oder Radius an.\n- **Extrusion, Rotation und Pfadextrusion.** Extrudiere ein geschlossenes Profil oder eine Fläche, drehe ein Profil um eine Achse oder folge einem getrennten Pfad. Je nach Operation entsteht ein Körper oder Material wird hinzugefügt beziehungsweise entfernt.\n- **[Zeichnung nachzeichnen](#trace-drawing).** Wähle ein importiertes Referenzbild aus und wandle die dunklen Bereiche in eine bearbeitbare Skizze in der Bildebene um. Mit einer Höhe ungleich null kannst du die Skizze direkt extrudieren.\n- **Aushöhlen.** Stelle die Wandstärke ein und wähle die Flächen, die offen bleiben sollen.\n- **Spiegelung und Muster.** Spiegle an einer Ebene oder Fläche und behalte bei Bedarf das Original. Wiederhole entlang einer Richtung oder um eine Achse und definiere Anzahl, Abstand oder Winkel.\n- **Boolesche Operationen.** Vereinigung verbindet das Material, Differenz zieht den zweiten Körper ab und Schnittmenge behält das gemeinsame Volumen."
           },
           {
             "id": "toolbar-3d-helpers",

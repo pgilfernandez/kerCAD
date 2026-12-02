@@ -2242,10 +2242,10 @@
           {
             "id": "toolbar-3d-modify",
             "image": "/assets/kercad/documentation/toolbar-3d-modify.webp",
-            "width": 874,
+            "width": 960,
             "height": 152,
             "title": "Modify",
-            "content": "- **Chamfer or fillet.** Select edges, then set the bevel size or rounding radius.\n- **Extrude.** Select a closed sketch or compatible face, then set the distance. Depending on the operation, create a solid, add or cut material.\n- **[Trace drawing](#trace-drawing).** Trace a drawing from an imported reference image.\n- **Revolve.** Rotate a profile around an axis through a specified angle.\n- **Sweep.** Move a section along a separate path. Check how the profile meets the start of that path.\n- **Shell.** Set wall thickness and select faces to leave open.\n- **Mirror.** Reflect geometry across a plane or face. The duplicate option keeps the original too.\n- **Linear or polar pattern.** Repeat along a direction or around an axis. Set the count and spacing or angle.\n- **Boolean between objects.** Add combines material, Hole subtracts the second body, and Common keeps shared volume."
+            "content": "- **Chamfer or fillet.** Select edges, then set the bevel size or rounding radius.\n- **Extrude.** Select a closed sketch or compatible face, then set the distance. Depending on the operation, create a solid, add or cut material.\n- **[Trace drawing](#trace-drawing).** Select an imported reference image to turn its dark areas into an editable sketch on the image plane. Set a nonzero height to extrude the sketch as well.\n- **Revolve.** Rotate a profile around an axis through a specified angle.\n- **Sweep.** Move a section along a separate path. Check how the profile meets the start of that path.\n- **Shell.** Set wall thickness and select faces to leave open.\n- **Mirror.** Reflect geometry across a plane or face. The duplicate option keeps the original too.\n- **Linear or polar pattern.** Repeat along a direction or around an axis. Set the count and spacing or angle.\n- **Boolean between objects.** Add combines material, Hole subtracts the second body, and Common keeps shared volume."
           },
           {
             "id": "toolbar-3d-helpers",
