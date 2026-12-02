@@ -1599,7 +1599,9 @@
     "model.body.one": "{count} body",
     "model.body.other": "{count} bodies",
     "model.skippedNonPrimitive.one": " · skipped {count} non-primitive shape",
-    "model.skippedNonPrimitive.other": " · skipped {count} non-primitive shapes"
+    "model.skippedNonPrimitive.other": " · skipped {count} non-primitive shapes",
+    "documentation.actualImageSize": "View at actual size",
+    "documentation.fitImage": "Fit image to window"
   },
   "content": {
     "tutorial": {

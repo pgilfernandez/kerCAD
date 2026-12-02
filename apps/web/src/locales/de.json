@@ -1599,7 +1599,9 @@
     "model.body.one": "{count} Körper",
     "model.body.other": "{count} Körper",
     "model.skippedNonPrimitive.one": " · {count} nicht primitive Form übersprungen",
-    "model.skippedNonPrimitive.other": " · {count} nicht primitive Formen übersprungen"
+    "model.skippedNonPrimitive.other": " · {count} nicht primitive Formen übersprungen",
+    "documentation.actualImageSize": "In Originalgröße anzeigen",
+    "documentation.fitImage": "Bild an Fenster anpassen"
   },
   "content": {
     "tutorial": {

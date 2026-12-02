@@ -1599,7 +1599,9 @@
     "model.body.one": "{count} corpo",
     "model.body.other": "{count} corpos",
     "model.skippedNonPrimitive.one": " · {count} forma não primitiva ignorada",
-    "model.skippedNonPrimitive.other": " · {count} formas não primitivas ignoradas"
+    "model.skippedNonPrimitive.other": " · {count} formas não primitivas ignoradas",
+    "documentation.actualImageSize": "Ver em tamanho real",
+    "documentation.fitImage": "Ajustar imagem à janela"
   },
   "content": {
     "tutorial": {

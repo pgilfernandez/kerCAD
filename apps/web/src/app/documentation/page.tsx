@@ -5,7 +5,7 @@ import { DashboardBrandLogo } from "@/components/DashboardBrandLogo";
 import { useEffect, useMemo, useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import Image from "next/image";
 import Markdown from "markdown-to-jsx";
-import { ArrowUp, Copy, Download, PanelLeftClose, PanelLeftOpen, Share2, Trash2, Upload } from "lucide-react";
+import { ArrowUp, Copy, Download, Maximize, Minimize, PanelLeftClose, PanelLeftOpen, Share2, Trash2, Upload, X } from "lucide-react";
 import { EditorHeaderActions } from "@/components/EditorHeaderActions";
 import { ToolbarEditOperationIcon, ToolbarParameterManipulatorIcon, ToolbarPositionManipulatorIcon, ToolbarRotationManipulatorIcon, ToolbarScaleManipulatorIcon } from "@/components/icons";
 import { uiText, getLocaleContent } from "@/lib/kercadI18n";
@@ -88,11 +88,14 @@ function GuideInlineIcon({ children }: { children: ReactNode }) {
   return <span className="kercad-documentation-inline-icon" aria-hidden="true">{children}</span>;
 }
 
-function GuideFigure({ illustration, title }: { illustration: GuideIllustration; title?: ReactNode }) {
+function GuideFigure({ illustration, title, onEnlarge }: { illustration: GuideIllustration; title?: ReactNode; onEnlarge: (image: GuideIllustration) => void }) {
   return <figure className="kercad-documentation-figure" style={{ maxWidth: illustration.width }}>
-    <a href={illustration.image} target="_blank" rel="noopener noreferrer">
+    <button type="button" className="kercad-documentation-figure-trigger" aria-haspopup="dialog" onClick={(event) => {
+      event.currentTarget.focus({ preventScroll: true });
+      onEnlarge(illustration);
+    }}>
       <Image src={illustration.image} alt={illustration.alt} width={illustration.width} height={illustration.height} unoptimized />
-    </a>
+    </button>
     {(title || illustration.caption) && <figcaption>{title && <strong>{title}</strong>}{illustration.caption}</figcaption>}
   </figure>;
 }
@@ -107,7 +110,11 @@ export default function DocumentationPage() {
   const [activeSection, setActiveSection] = useState(sections[0].id);
   const [indexCollapsed, setIndexCollapsed] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [expandedImage, setExpandedImage] = useState<GuideIllustration | null>(null);
+  const [canShowActualSize, setCanShowActualSize] = useState(false);
+  const [showActualSize, setShowActualSize] = useState(false);
   const content = useRef<HTMLDivElement>(null);
+  const imageDialog = useRef<HTMLDialogElement>(null);
   const indexToggleLabel = uiText(indexCollapsed ? "documentation.expandIndex" : "documentation.collapseIndex", {}, locale);
   const backToTopLabel = uiText("documentation.backToTop", {}, locale);
   useEffect(() => {
@@ -140,6 +147,20 @@ export default function DocumentationPage() {
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start", behavior: "instant" });
   }, []);
 
+  useEffect(() => {
+    const dialog = imageDialog.current;
+    if (!expandedImage || !dialog) return;
+    if (!dialog.open) dialog.showModal();
+    const updateZoom = () => {
+      const exceedsViewport = expandedImage.width > window.innerWidth - 32 || expandedImage.height > window.innerHeight - 64;
+      setCanShowActualSize(exceedsViewport);
+      if (!exceedsViewport) setShowActualSize(false);
+    };
+    updateZoom();
+    window.addEventListener("resize", updateZoom);
+    return () => window.removeEventListener("resize", updateZoom);
+  }, [expandedImage]);
+
   return <main className="kercad-documentation-page">
     <header className="kercad-dashboard-topbar">
       <strong className="kercad-dashboard-brand"><DashboardBrandLogo /><span>{uiText("ui.page.kercad.c0bf6d", {}, locale)}</span></strong>
@@ -170,7 +191,7 @@ export default function DocumentationPage() {
             return <section className="kercad-documentation-section" key={section.id} aria-labelledby={section.id}>
               <h2 id={section.id} tabIndex={section.id === sections[0].id ? -1 : undefined} data-guide-anchor>{section.title}</h2>
               {section.content && <Markdown options={markdownOptions}>{section.content}</Markdown>}
-              {sectionIllustration && <GuideFigure illustration={sectionIllustration} />}
+              {sectionIllustration && <GuideFigure illustration={sectionIllustration} onEnlarge={setExpandedImage} />}
               {section.topics.map((topic) => {
                 const illustration = illustrationsByAnchor[topic.id];
                 const topicTables = iconTablesByAnchor[topic.id];
@@ -191,14 +212,14 @@ export default function DocumentationPage() {
                     {headingIcon && <GuideInlineIcon>{headingIcon}</GuideInlineIcon>}{topic.title}
                   </h3>
                   {isManipulatorTopic && <div className="kercad-documentation-figure-grid">
-                    {manipulatorTools.map(({ id, label, Icon }) => <GuideFigure key={id} illustration={manipulatorIllustrations[id]}
+                    {manipulatorTools.map(({ id, label, Icon }) => <GuideFigure key={id} illustration={manipulatorIllustrations[id]} onEnlarge={setExpandedImage}
                       title={<><Icon />{uiText(label, {}, locale)}</>} />)}
                   </div>}
                   {topic.id === "numeric-fields" && <div className="kercad-documentation-figure-grid numeric">
-                    <GuideFigure illustration={numericFieldIllustrations.simple} />
-                    <GuideFigure illustration={numericFieldIllustrations.grouped} />
+                    <GuideFigure illustration={numericFieldIllustrations.simple} onEnlarge={setExpandedImage} />
+                    <GuideFigure illustration={numericFieldIllustrations.grouped} onEnlarge={setExpandedImage} />
                   </div>}
-                  {illustration && !isManipulatorTopic && <GuideFigure illustration={illustration} />}
+                  {illustration && !isManipulatorTopic && <GuideFigure illustration={illustration} onEnlarge={setExpandedImage} />}
                   {headingIcon && actionParagraphs}
                   {topic.content && <Markdown options={{ ...markdownOptions, slugify: (title, slugify) => `${topic.id}-${slugify(title)}` }}>{topic.content}</Markdown>}
                   {!headingIcon && actionParagraphs}
@@ -207,7 +228,7 @@ export default function DocumentationPage() {
                       <GuideInlineIcon><Icon /></GuideInlineIcon>{uiText(label, {}, locale)}
                     </h4>
                     <Markdown options={markdownOptions}>{manipulatorDetails[id]}</Markdown>
-                    {id === "scale" && illustration && <GuideFigure illustration={illustration} />}
+                    {id === "scale" && illustration && <GuideFigure illustration={illustration} onEnlarge={setExpandedImage} />}
                   </section>)}
                   {isManipulatorTopic && <Markdown options={markdownOptions}>{manipulatorDetails.deformation}</Markdown>}
                   {topicTables && <GuideIconTables content={topicTables} />}
@@ -217,11 +238,11 @@ export default function DocumentationPage() {
                     return <section className="kercad-documentation-toolbar-group" key={group.id} aria-labelledby={group.id}>
                       <h4 id={group.id}>{group.title}</h4>
                       <div className="kercad-documentation-toolbar-capture">
-                        <GuideFigure illustration={{ ...group, alt: uiText("documentation.toolbarGroupImage", { group: group.title }, locale) }} />
+                        <GuideFigure illustration={{ ...group, alt: uiText("documentation.toolbarGroupImage", { group: group.title }, locale) }} onEnlarge={setExpandedImage} />
                       </div>
                       {group.content && <Markdown options={markdownOptions}>{group.content}</Markdown>}
                       {groupTables && <GuideIconTables content={groupTables} />}
-                      {detail && <GuideFigure illustration={detail} />}
+                      {detail && <GuideFigure illustration={detail} onEnlarge={setExpandedImage} />}
                     </section>;
                   })}
                 </section>;
@@ -243,5 +264,29 @@ export default function DocumentationPage() {
       }}>
       <ArrowUp size={21} aria-hidden="true" />
     </button>}
+    <dialog ref={imageDialog} className="kercad-documentation-image-dialog" aria-label={expandedImage?.alt}
+      data-actual-size={showActualSize || undefined} onClose={() => {
+        setExpandedImage(null);
+        setShowActualSize(false);
+        setCanShowActualSize(false);
+      }} onClick={(event) => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}>
+      {expandedImage && <>
+        <div className="kercad-documentation-image-actions">
+          <button type="button" aria-label={uiText("common.close", {}, locale)} onClick={() => imageDialog.current?.close()}>
+            <X size={22} aria-hidden="true" />
+          </button>
+          {canShowActualSize && <button type="button"
+            aria-label={uiText(showActualSize ? "documentation.fitImage" : "documentation.actualImageSize", {}, locale)}
+            onClick={() => setShowActualSize((actual) => !actual)}>
+            {showActualSize ? <Minimize size={20} aria-hidden="true" /> : <Maximize size={20} aria-hidden="true" />}
+          </button>}
+        </div>
+        <div className="kercad-documentation-image-viewport" tabIndex={showActualSize ? 0 : undefined}>
+          <Image src={expandedImage.image} alt={expandedImage.alt} width={expandedImage.width} height={expandedImage.height} unoptimized />
+        </div>
+      </>}
+    </dialog>
   </main>;
 }
