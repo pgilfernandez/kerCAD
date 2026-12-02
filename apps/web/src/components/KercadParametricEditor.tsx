@@ -4427,8 +4427,10 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
             <Tool label={t("camera.positionTriad")} active={showPositionTriad} onClick={() => setShowPositionTriad((visible) => !visible)}><ToolbarPositionManipulatorIcon /></Tool>
             <Tool label={t("camera.parameterHandles")} active={showParameterHandles} onClick={() => setShowParameterHandles((visible) => !visible)}><ToolbarParameterManipulatorIcon /></Tool>
           </> : selectedEdgeTreatmentFeature || pendingEdgeTreatment || pendingShell || editingMirrorPlaneId || selectedFeature?.kind === "shell" || selectedFeature?.kind === "mirror" || selectedFeature?.kind === "linearPattern" ? null : <>
-            <Tool label={t("camera.positionTriad")} active={showPositionTriad} onClick={() => setShowPositionTriad((visible) => !visible)}><ToolbarPositionManipulatorIcon /></Tool>
-            <Tool label={t("camera.rotationTriad")} active={showRotationTriad} onClick={() => setShowRotationTriad((visible) => !visible)}><ToolbarRotationManipulatorIcon /></Tool>
+            {!pendingRevolve && selectedFeature?.kind !== "revolve" && <>
+              <Tool label={t("camera.positionTriad")} active={showPositionTriad} onClick={() => setShowPositionTriad((visible) => !visible)}><ToolbarPositionManipulatorIcon /></Tool>
+              <Tool label={t("camera.rotationTriad")} active={showRotationTriad} onClick={() => setShowRotationTriad((visible) => !visible)}><ToolbarRotationManipulatorIcon /></Tool>
+            </>}
             {selectionKind === "feature" && <Tool className="kercad-parameter-handles-toggle" label={t("camera.parameterHandles")} active={showParameterHandles} onClick={() => setShowParameterHandles((visible) => !visible)}><ToolbarParameterManipulatorIcon /></Tool>}
             {scaleTarget && <Tool label={t("camera.scaleManipulator")} active={showScaleManipulator} onClick={() => setShowScaleManipulator((visible) => !visible)}><ToolbarScaleManipulatorIcon /></Tool>}
             {selectedFeature?.kind === "primitive" && selectedFeature.primitive === "tube" && <CylinderProfileButtons locale={locale} elliptical={Boolean(selectedFeature.ellipsoidal)} onChange={(enabled) => updateFeature(selectedFeature.id, (feature) => { if (feature.kind === "primitive") setTubeElliptical(feature, enabled); })} />}
