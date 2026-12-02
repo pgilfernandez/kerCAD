@@ -3,6 +3,7 @@ import type { ParametricDocument, ParametricObject } from "@/types/parametric";
 import type { SketchProfile } from "@/types/workplane";
 
 type Point = { x: number; y: number };
+export type BitmapTraceDetails = { speckles: number; smooth: number; optimize: number };
 const maxSegments = 1500;
 
 // Each pair joins two edges of a cell, indexed clockwise from its top.
@@ -26,7 +27,8 @@ export async function sampleTraceImage(dataUrl: string, resolution: number) {
   return context.getImageData(0, 0, canvas.width, canvas.height);
 }
 
-export function traceBitmap({ data, width, height }: ImageData, threshold: number, invert: boolean, size: { width: number; height: number }) {
+export function traceBitmap({ data, width, height }: ImageData, threshold: number, invert: boolean, size: { width: number; height: number },
+  { speckles, smooth, optimize }: BitmapTraceDetails = { speckles: 0, smooth: 0, optimize: 0 }) {
   const stride = width + 2;
   const mask = new Uint8Array(stride * (height + 2));
   for (let y = 0; y < height; y++) {
@@ -38,68 +40,117 @@ export function traceBitmap({ data, width, height }: ImageData, threshold: numbe
     }
   }
 
-  const vertexStride = stride * 2;
-  const neighbors = new Map<number, number[]>();
-  const connect = (a: number, b: number) => {
-    const adjacent = neighbors.get(a);
-    if (adjacent) adjacent.push(b);
-    else neighbors.set(a, [b]);
-  };
+  const visited = new Uint8Array(stride * (height + 1));
+  const neighbors = [-stride, 1, stride, -1];
+  const edgeX = [0, 0.5, 0, -0.5];
+  const edgeY = [-0.5, 0, 0.5, 0];
+  const edgesAt = (cell: number) => cellEdges[mask[cell] | (mask[cell + 1] << 1) | (mask[cell + stride + 1] << 2) | (mask[cell + stride] << 3)];
+  const profile: SketchProfile = { points: [], segments: [] };
+  const toSketch = ({ x, y }: Point) => ({ x: (x / width - 0.5) * size.width, z: (0.5 - y / height) * size.height });
+
   for (let y = 0; y <= height; y++) {
     for (let x = 0; x <= width; x++) {
-      const corner = y * stride + x;
-      const edges = cellEdges[mask[corner] | (mask[corner + 1] << 1) | (mask[corner + stride + 1] << 2) | (mask[corner + stride] << 3)];
-      if (!edges.length) continue;
-      const topLeft = (2 * y) * vertexStride + 2 * x;
-      const vertices = [topLeft + 1, topLeft + vertexStride + 2, topLeft + 2 * vertexStride + 1, topLeft + vertexStride];
-      for (const [first, second] of edges) {
-        connect(vertices[first], vertices[second]);
-        connect(vertices[second], vertices[first]);
+      const start = y * stride + x;
+      const edges = edgesAt(start);
+      for (let index = 0; index < edges.length; index++) {
+        if (visited[start] & (1 << index)) continue;
+        const loop: Point[] = [];
+        let cell = start;
+        let enter = edges[index][0];
+        let edgeIndex = index;
+        do {
+          if (loop.length >= 250_000) return { status: "complex" as const };
+          visited[cell] |= 1 << edgeIndex;
+          loop.push({ x: cell % stride + edgeX[enter], y: Math.floor(cell / stride) + edgeY[enter] });
+          const edge = edgesAt(cell)[edgeIndex];
+          const exit = edge[0] === enter ? edge[1] : edge[0];
+          cell += neighbors[exit];
+          enter = (exit + 2) % 4;
+          edgeIndex = edgesAt(cell).findIndex((pair) => pair.includes(enter));
+        } while (cell !== start || edgeIndex !== index);
+        const area = loop.reduce((sum, point, i) => {
+          const next = loop[(i + 1) % loop.length];
+          return sum + point.x * next.y - point.y * next.x;
+        }, 0) / 2;
+        if (Math.abs(area) <= speckles) continue;
+        const corners = loop.filter((point, i) => {
+          const before = loop[(i + loop.length - 1) % loop.length];
+          const after = loop[(i + 1) % loop.length];
+          return (point.x - before.x) * (after.y - point.y) !== (point.y - before.y) * (after.x - point.x);
+        });
+        const outline = optimize ? simplifyOutline(corners, optimize) : corners;
+        if (profile.points.length + outline.length > maxSegments) return { status: "complex" as const };
+        const points: SketchProfile["points"] = [];
+        const addPoint = (point: Point, handles?: Pick<SketchProfile["points"][number], "handleIn" | "handleOut">) => {
+          points.push({ id: `bitmap-point-${profile.points.length + points.length}`, ...toSketch(point), ...handles });
+        };
+        for (let i = 0; i < outline.length; i++) {
+          const point = outline[i];
+          if (!smooth) { addPoint(point); continue; }
+          const before = outline[(i + outline.length - 1) % outline.length];
+          const after = outline[(i + 1) % outline.length];
+          const approach = Math.min(0.25, smooth / Math.hypot(before.x - point.x, before.y - point.y));
+          const departure = Math.min(0.25, smooth / Math.hypot(after.x - point.x, after.y - point.y));
+          const entry = interpolate(point, before, approach);
+          const exit = interpolate(point, after, departure);
+          addPoint(entry, { handleOut: toSketch(interpolate(entry, point, 2 / 3)) });
+          addPoint(exit, { handleIn: toSketch(interpolate(exit, point, 2 / 3)) });
+        }
+        if (profile.points.length + points.length > maxSegments) return { status: "complex" as const };
+        for (let i = 0; i < points.length; i++) {
+          const point = points[i];
+          profile.segments.push({ id: `bitmap-edge-${point.id}`, startId: point.id, endId: points[(i + 1) % points.length].id, kind: point.handleOut ? "bezier" : "line" });
+        }
+        profile.points.push(...points);
       }
     }
   }
-
-  const outlines: Point[][] = [];
-  let segmentCount = 0;
-  for (const start of neighbors.keys()) {
-    const loop: Point[] = [];
-    let vertex = start;
-    let previous = -1;
-    do {
-      loop.push({ x: (vertex % vertexStride - 1) / 2, y: (Math.floor(vertex / vertexStride) - 1) / 2 });
-      const [a, b] = neighbors.get(vertex)!;
-      neighbors.delete(vertex);
-      const next = a === previous ? b : a;
-      previous = vertex;
-      vertex = next;
-    } while (vertex !== start);
-    const outline = loop.filter((point, index) => {
-      const before = loop[(index + loop.length - 1) % loop.length];
-      const after = loop[(index + 1) % loop.length];
-      return (point.x - before.x) * (after.y - point.y) !== (point.y - before.y) * (after.x - point.x);
-    });
-    segmentCount += outline.length;
-    if (segmentCount > maxSegments) return { status: "complex" as const };
-    outlines.push(outline);
-  }
-  if (!outlines.length) return { status: "empty" as const };
-
-  const profile: SketchProfile = { points: [], segments: [] };
-  for (const outline of outlines) {
-    const points = outline.map(({ x, y }, index) => ({
-      id: `bitmap-point-${profile.points.length + index}`,
-      x: (x / width - 0.5) * size.width,
-      z: (0.5 - y / height) * size.height,
-    }));
-    profile.segments.push(...points.map((point, index) => ({
-      id: `bitmap-edge-${point.id}`,
-      startId: point.id,
-      endId: points[(index + 1) % points.length].id,
-      kind: "line" as const,
-    })));
-    profile.points.push(...points);
-  }
+  if (!profile.points.length) return { status: "empty" as const };
   return { status: "ready" as const, profile };
+}
+
+function interpolate(from: Point, to: Point, fraction: number): Point {
+  return { x: from.x + (to.x - from.x) * fraction, y: from.y + (to.y - from.y) * fraction };
+}
+
+// Split a closed contour into two open chains before applying Douglas?Peucker.
+function simplifyOutline(points: Point[], tolerance: number) {
+  const first = points[0];
+  let split = 1;
+  let diameter = 0;
+  for (let i = 1; i < points.length; i++) {
+    const distance = (points[i].x - first.x) ** 2 + (points[i].y - first.y) ** 2;
+    if (distance > diameter) { diameter = distance; split = i; }
+  }
+  const chain = [...points, first];
+  const keep = new Uint8Array(chain.length);
+  keep[0] = keep[split] = keep[points.length] = 1;
+  const ranges = [[0, split], [split, points.length]];
+  let comparisons = 0;
+  while (ranges.length) {
+    const [start, end] = ranges.pop()!;
+    comparisons += end - start - 1;
+    if (comparisons > 4_000_000) return points;
+    const a = chain[start];
+    const b = chain[end];
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const lengthSq = dx * dx + dy * dy;
+    let farthest = -1;
+    let error = tolerance * tolerance;
+    for (let i = start + 1; i < end; i++) {
+      const point = chain[i];
+      const t = lengthSq ? Math.max(0, Math.min(1, ((point.x - a.x) * dx + (point.y - a.y) * dy) / lengthSq)) : 0;
+      const distance = (point.x - a.x - t * dx) ** 2 + (point.y - a.y - t * dy) ** 2;
+      if (distance > error) { error = distance; farthest = i; }
+    }
+    if (farthest >= 0) {
+      keep[farthest] = 1;
+      ranges.push([start, farthest], [farthest, end]);
+    }
+  }
+  const simplified = points.filter((_, i) => keep[i]);
+  return simplified.length >= 3 ? simplified : points;
 }
 
 export function appendBitmapTrace(document: ParametricDocument, profile: SketchProfile, source: ParametricObject, height: number) {

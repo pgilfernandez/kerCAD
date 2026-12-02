@@ -32,6 +32,23 @@ describe("bitmap tracing", () => {
     expect(traceBitmap(bitmap([" #. "]), 128, true, size).status).toBe("ready");
   });
 
+  it("removes isolated speckles and rounds retained corners with editable curves", () => {
+    const image = bitmap(["###..#", "###...", "###..."]);
+    const result = traceBitmap(image, 128, false, size, { speckles: 1, smooth: 0.5, optimize: 0.6 });
+    if (result.status !== "ready") throw new Error("Missing bitmap outlines");
+    expect(validateDrawnSketchProfile(result.profile)).toMatchObject({ valid: true, closedContourCount: 1 });
+    expect(result.profile.segments.some((segment) => segment.kind === "bezier")).toBe(true);
+  });
+
+  it("reduces raster steps at a sampling width of 4096 pixels", () => {
+    const image = bitmap(Array.from({ length: 64 }, (_, y) => "#".repeat(2000 + y) + ".".repeat(2096 - y)));
+    const detail = traceBitmap(image, 128, false, size);
+    const optimized = traceBitmap(image, 128, false, size, { speckles: 0, smooth: 0, optimize: 0.8 });
+    if (detail.status !== "ready" || optimized.status !== "ready") throw new Error("Missing bitmap outlines");
+    expect(optimized.profile.segments.length).toBeLessThan(detail.profile.segments.length);
+    expect(validateDrawnSketchProfile(optimized.profile)).toMatchObject({ valid: true, closedContourCount: 1 });
+  });
+
   it("places the scaled raster sketch on the source plane with a physical extrusion height", () => {
     const image = bitmap(["#.", ".."]);
     const traced = traceBitmap(image, 128, false, { width: 100, height: 30 });

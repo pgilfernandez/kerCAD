@@ -470,6 +470,26 @@ button {
 .kercad-bitmap-trace-controls .kercad-advanced-number-row { width: auto; margin: 0 3px; gap: 5px; }
 .kercad-bitmap-trace-controls .kercad-advanced-external-label { flex: 0 0 auto; white-space: nowrap; }
 .kercad-bitmap-trace-controls .kercad-advanced-number-group { flex: 0 0 92px; }
+.kercad-bitmap-details-trigger { anchor-name: --bitmap-details-trigger; }
+.kercad-bitmap-details {
+  position: fixed;
+  position-anchor: --bitmap-details-trigger;
+  inset: auto;
+  top: 140px;
+  left: max(8px, calc(50% - 150px));
+  top: calc(anchor(bottom) + 8px);
+  left: clamp(8px, anchor(center) - 150px, 100vw - 328px);
+  margin: 0;
+  width: min(320px, calc(100vw - 16px));
+  padding: 8px 12px;
+  color: var(--theme-text);
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: 10px;
+  box-shadow: 0 10px 24px #0003;
+}
+.kercad-bitmap-details .kercad-advanced-number-row { justify-content: space-between; }
+.kercad-bitmap-details .kercad-advanced-external-label { text-align: start; }
 .kercad-bitmap-trace-status { max-width: 22ch; padding-inline: 4px; font-size: 12px; line-height: 1.2; }
 .kercad-context-object-select { width: 160px; max-width: 30vw; height: 36px; margin: 0 3px; padding: 0 8px; border: 1px solid var(--theme-dark-border, #c2d1db); border-radius: 8px; background: var(--theme-surface); color: var(--theme-text); font: inherit; }
 .kercad-context-toolbar-group + .kercad-context-toolbar-group { padding-left: 5px; border-left: 1px solid rgba(151, 174, 188, 0.72); }
