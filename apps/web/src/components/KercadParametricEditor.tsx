@@ -9,7 +9,7 @@ import { PopupPointer } from "@/components/PopupPointer";
 import { updateAutoSmoothNodes } from "@/lib/sketchAutoSmooth";
 import { ToolbarSweepIcon } from "@/components/icons";
 import { ThemedToolbarImage } from "@/components/ThemedToolbarImage";
-import { BitmapTraceDialog } from "@/components/BitmapTraceDialog";
+import { appendBitmapTrace, sampleTraceImage, traceBitmap } from "@/lib/bitmapTrace";
 import { sketchOverlayPositions } from "@/lib/sketchOverlayGeometry";
 import { adjacentSweepSketchPair } from "@/lib/sweepInputSelection";
 import { setSphereEllipsoidal, setTorusElliptical, setTubeElliptical } from "@/lib/parametricObjects";
@@ -90,7 +90,7 @@ import { buildParametricStlMeshes, exportParametricStep, type StlTessellationQua
 import { ParametricBuildWorkerClient } from "@/lib/parametricBuildWorker";
 import { binaryStlFromRenderMeshes } from "@/lib/stlExport";
 import { sketchProfileFromSvg } from "@/lib/svgImport";
-import { appendProfileAsParametricExtrusion, importSvgAsParametricExtrusion } from "@/lib/svgParametricImport";
+import { importSvgAsParametricExtrusion } from "@/lib/svgParametricImport";
 import { addParametricText } from "@/lib/parametricText";
 import { appendScribbleContour } from "@/lib/parametricScribble";
 import { KERCAD_PACKAGE_LIMITS, KERCAD_PACKAGE_MEDIA_TYPE, exportKercadProject, importKercadProject } from "@/lib/kercadProject";
@@ -381,7 +381,9 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const [compactSketchToolbar, setCompactSketchToolbar] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
-  const [bitmapTraceOpen, setBitmapTraceOpen] = useState(false);
+  const [bitmapTrace, setBitmapTrace] = useState<{ sourceId: string; threshold: string; invert: boolean; height: string } | null>(null);
+  const [bitmapSample, setBitmapSample] = useState<{ url: string; pixels: ImageData | null } | null>(null);
+  const [bitmapPreview, setBitmapPreview] = useState<{ request: ParametricDocument; context: (NonNullable<BuildResult["operationContext"]> & { opacity: number }) | null } | null>(null);
   const [exportFileName, setExportFileName] = useState(document.name);
   const [exportScope, setExportScope] = useState<"project" | "selection">("project");
   const [stlExportScope, setStlExportScope] = useState<"project" | "selection">("project");
@@ -1140,6 +1142,82 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const selectedSketchPlacement = useMemo(() => selectedSketchId ? viewportPlacementForSketchFeature(document, selectedSketchId) : null, [document, selectedSketchId]);
   const selectedOriginObjectId = modelSelection.length === 1 && selectionKind === "object" ? selectedObjectId : null;
   const selectedReferenceObject = selectedOriginObjectId ? document.objects.find((object) => object.id === selectedOriginObjectId && object.referenceMesh) : undefined;
+  const bitmapTraceSource = selectedReferenceObject?.visible && selectedReferenceObject.referenceMesh?.image &&
+    !sketchSession && !pendingSweepPathId && !pendingEdgeTreatment && !pendingFaceExtrude && !pendingShell && !pendingRevolve &&
+    !placingWorkplane && !alignOpen && !placingSection && !editingSection && !editingMirrorPlaneId && !originEditObjectId &&
+    !selectingTopologyEdges && !selectingTopologyFaces ? selectedReferenceObject : null;
+  const bitmapTraceActive = bitmapTrace && bitmapTraceSource?.id === bitmapTrace.sourceId ? bitmapTrace : null;
+  const tracingBitmap = Boolean(bitmapTraceActive);
+  const bitmapImage = bitmapTraceActive ? bitmapTraceSource?.referenceMesh?.image : undefined;
+  const bitmapUrl = bitmapImage?.dataUrl;
+  const bitmapScale = bitmapTraceSource?.transform.scale;
+  useEffect(() => {
+    if (bitmapTrace && !bitmapTraceActive) setBitmapTrace(null);
+  }, [bitmapTrace, bitmapTraceActive]);
+  useEffect(() => {
+    if (!bitmapUrl) {
+      setBitmapSample(null);
+      return;
+    }
+    let active = true;
+    void sampleTraceImage(bitmapUrl).then(
+      (pixels) => { if (active) setBitmapSample({ url: bitmapUrl, pixels }); },
+      () => { if (active) setBitmapSample({ url: bitmapUrl, pixels: null }); },
+    );
+    return () => { active = false; };
+  }, [bitmapUrl]);
+  const bitmapPixels = bitmapSample && bitmapSample.url === bitmapUrl ? bitmapSample.pixels : undefined;
+  const bitmapThreshold = bitmapTraceActive?.threshold;
+  const bitmapInverted = bitmapTraceActive?.invert ?? false;
+  const bitmapOutline = useMemo(() => {
+    const threshold = Number(bitmapThreshold);
+    if (!bitmapPixels || !bitmapImage || !bitmapScale || !bitmapThreshold || !Number.isInteger(threshold) || threshold < 0 || threshold > 255) return null;
+    const traced = traceBitmap(bitmapPixels, threshold, bitmapInverted, {
+      width: bitmapImage.width * bitmapScale.x,
+      height: bitmapImage.height * bitmapScale.y,
+    });
+    if (traced.status === "ready" && !validateDrawnSketchProfile(traced.profile).valid) return { status: "invalid" as const };
+    return traced;
+  }, [bitmapPixels, bitmapImage, bitmapScale, bitmapThreshold, bitmapInverted]);
+  const bitmapHeight = displayLengthToMillimeters(Number(bitmapTraceActive?.height), displayUnit);
+  const bitmapBuild = useMemo(() => {
+    if (bitmapOutline?.status !== "ready" || !bitmapTraceSource || !Number.isFinite(bitmapHeight) || Math.abs(bitmapHeight) <= 1e-8) return null;
+    const preview = createEmptyDocument();
+    const featureId = appendBitmapTrace(preview, bitmapOutline.profile, bitmapTraceSource, bitmapHeight);
+    return { preview, featureId };
+  }, [bitmapOutline, bitmapTraceSource, bitmapHeight]);
+  useEffect(() => {
+    if (!bitmapBuild) {
+      setBitmapPreview(null);
+      return;
+    }
+    const { preview, featureId } = bitmapBuild;
+    let active = true;
+    const timeout = window.setTimeout(() => {
+      topologyPreviewQueueRef.current = topologyPreviewQueueRef.current.catch(() => {}).then(async () => {
+        if (!active) return;
+        try {
+          const context = await topologyPreviewWorkerRef.current?.buildContext(preview, featureId);
+          if (active) setBitmapPreview({ request: preview, context: context ? { ...context, detailMesh: context.mesh, opacity: 0 } : null });
+        } catch {
+          if (active) setBitmapPreview({ request: preview, context: null });
+        }
+      });
+    }, 60);
+    return () => { active = false; window.clearTimeout(timeout); };
+  }, [bitmapBuild]);
+  const bitmapContext = bitmapPreview?.request === bitmapBuild?.preview ? bitmapPreview?.context : undefined;
+  const bitmapStatus = bitmapPixels === undefined ? "bitmapTrace.loading" : bitmapPixels === null ? "bitmapTrace.invalidImage"
+    : bitmapOutline?.status === "empty" ? "bitmapTrace.empty" : bitmapOutline?.status === "complex" ? "bitmapTrace.complex"
+      : bitmapOutline?.status === "invalid" || bitmapContext === null ? "bitmapTrace.invalidProfile" : null;
+  const acceptBitmapTrace = () => {
+    if (!bitmapContext || bitmapOutline?.status !== "ready" || !bitmapTraceSource) return;
+    let extrusionId = "";
+    if (mutate((draft) => { extrusionId = appendBitmapTrace(draft, bitmapOutline.profile, bitmapTraceSource, bitmapHeight); })) {
+      setBitmapTrace(null);
+      setModelSelection([{ id: extrusionId, kind: "feature" }]);
+    }
+  };
   const selectedOperationOriginId = modelSelection.length === 1 ? selectedFeature?.kind === "polarPattern" ? selectedFeature.id : selectedTransformOperationId : null;
   const selectedObjectVisible = Boolean(selectedObjectId && document.objects.find((object) => object.id === selectedObjectId)?.visible);
   const viewportSelectedObjectIds = useMemo(() => [...new Set(modelSelection.flatMap((item) => {
@@ -1192,8 +1270,8 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   // Camera orientation updates must not recreate GPU manipulator resources.
   const activeViewportObjectOrigins = useMemo(() => editingSection
     ? [{ objectId: SECTION_PLANE_ID, visible: true, position: sectionPose.position, rotation: sectionPose.rotation, positionVisible: sectionPositionVisible, rotationEditable: sectionRotationVisible }]
-    : alignOpen ? [] : viewportObjectOrigins,
-  [editingSection, sectionPose, sectionPositionVisible, sectionRotationVisible, alignOpen, viewportObjectOrigins]);
+    : alignOpen || tracingBitmap ? [] : viewportObjectOrigins,
+  [editingSection, sectionPose, sectionPositionVisible, sectionRotationVisible, alignOpen, tracingBitmap, viewportObjectOrigins]);
   const activeViewportOperationOrigins = useMemo(() => editingSection || alignOpen ? [] : viewportOperationOrigins,
     [editingSection, alignOpen, viewportOperationOrigins]);
   const viewportSketchOverlays = useMemo(() => document.features.flatMap((feature) => {
@@ -3015,6 +3093,11 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
+      if (bitmapTraceActive && event.key === "Escape") {
+        event.preventDefault();
+        setBitmapTrace(null);
+        return;
+      }
       if (target?.matches("input, select, textarea")) return;
       if (sketchSession) {
         if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
@@ -3056,7 +3139,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [deleteCurrentSelection, document.workplane, mutate, selectedId, selectedAnnotationId, selectedObjectId, selectionKind, sketchSelection, sketchSession, selectedSketchAnnotationId, sketchAnnotationTool, snapAmount]);
+  }, [bitmapTraceActive, deleteCurrentSelection, document.workplane, mutate, selectedId, selectedAnnotationId, selectedObjectId, selectionKind, sketchSelection, sketchSession, selectedSketchAnnotationId, sketchAnnotationTool, snapAmount]);
 
   const [droppingToWorkplane, setDroppingToWorkplane] = useState(false);
   const dropWorkerRef = useRef<Worker | null>(null);
@@ -3840,7 +3923,10 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
               <Tool label={t("toolbar.chamfer")} active={pendingEdgeTreatment === "chamfer"} onClick={() => beginEdgeTreatment("chamfer")}><ToolbarChamferIcon /></Tool>
               <Tool label={t("toolbar.fillet")} active={pendingEdgeTreatment === "fillet"} onClick={() => beginEdgeTreatment("fillet")}><ToolbarFilletIcon /></Tool>
               <Tool label={modelSelection.length === 2 && selectedSketches.length === 2 ? t("operation.loft") : selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? t("toolbar.extrudeSketch") : t("toolbar.extrudeFace")} active={Boolean(pendingFaceExtrude)} onClick={() => modelSelection.length === 2 && selectedSketches.length === 2 ? addExtrudeFromSketch(selectedSketches[0], selectedSketches[1]) : selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? addExtrudeFromSketch(selectedFeature) : beginFaceExtrude("add")}><ToolbarExtrudeIcon /></Tool>
-              <Tool label={t("bitmapTrace.title")} active={bitmapTraceOpen} onClick={() => setBitmapTraceOpen(true)}><ThemedToolbarImage className="toolbar-command-icon toolbar-user-art-icon" src="/assets/kercad/toolbar-3d/extrude-from-bitmap.svg" alt="" draggable={false} /></Tool>
+              <Tool label={t("bitmapTrace.title")} enabled={Boolean(bitmapTraceSource)} active={Boolean(bitmapTraceActive)} onClick={() => {
+                if (!bitmapTraceSource) return;
+                setBitmapTrace(bitmapTraceActive ? null : { sourceId: bitmapTraceSource.id, threshold: "128", invert: false, height: String(millimetersToDisplayLength(10, displayUnit)) });
+              }}><ThemedToolbarImage className="toolbar-command-icon toolbar-user-art-icon" src="/assets/kercad/toolbar-3d/extrude-from-bitmap.svg" alt="" draggable={false} /></Tool>
               <Tool label={selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? t("toolbar.revolveSketch") : t("toolbar.revolve")} active={Boolean(pendingRevolve)} onClick={() => selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? addRevolveFromSketch(selectedFeature) : beginRevolve()}><ToolbarRevolveIcon /></Tool>
               <Tool label={t("operation.sweep")} active={Boolean(pendingSweepPathId)} onClick={beginSweep}><ToolbarSweepIcon /></Tool>
               <Tool label={t("toolbar.shell")} active={Boolean(pendingShell)} onClick={() => beginShell()}><ToolbarShellIcon /></Tool>
@@ -4231,10 +4317,10 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
           onAlign={alignSelection}
           sketchOverlays={viewportSketchOverlays}
           editableOriginId={alignOpen ? null : originEditObjectId}
-          selectedObjectOriginId={editingSection ? SECTION_PLANE_ID : selectedAnnotation && selectedAnnotationPoint ? selectedAnnotation.id : selectedOriginObjectId}
+          selectedObjectOriginId={bitmapTraceActive ? null : editingSection ? SECTION_PLANE_ID : selectedAnnotation && selectedAnnotationPoint ? selectedAnnotation.id : selectedOriginObjectId}
           selectedOperationOriginId={editingSection ? null : selectedOperationOriginId}
           selectedObjectIds={viewportSelectedObjectIds}
-          operationContext={pendingEdgeTreatment || pendingFaceExtrude || pendingShell || pendingRevolve ? viewportTopologyPreviewContext : viewportOperationContext}
+          operationContext={bitmapTraceActive ? bitmapContext : pendingEdgeTreatment || pendingFaceExtrude || pendingShell || pendingRevolve ? viewportTopologyPreviewContext : viewportOperationContext}
           isolatedHistoryObjectId={!editingEdgeTreatmentId && !editingFaceExtrudeId && !editingShellId && !editingRevolveId && selectedOperationTimeline && selectedOperationTimeline.index < selectedOperationTimeline.count - 1 ? selectedOperationTimeline.objectId : null}
           color={document.color}
           projectName={document.name}
@@ -4248,10 +4334,22 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
           displayUnit={displayUnit}
           locale={locale}
           parameterHandlesVisible={!alignOpen && showParameterHandles}
-          contextToolbarVisible={Boolean(pendingSweepPathId) || editingSection || (pendingFaceExtrude || pendingRevolve || pendingShell ? true : pendingEdgeTreatment
+          contextToolbarVisible={Boolean(bitmapTraceActive || pendingSweepPathId) || editingSection || (pendingFaceExtrude || pendingRevolve || pendingShell ? true : pendingEdgeTreatment
             ? selectedTopologyFaces.length + selectedTopologyEdges.length > 0
             : modelSelection.length > 0 || Boolean(selectedAnnotation))}
-          manipulatorControls={pendingSweepPathId ? <>
+          manipulatorControls={bitmapTraceActive ? <div className="kercad-bitmap-trace-controls" role="group" aria-label={t("bitmapTrace.title")}>
+            <label>{t("bitmapTrace.threshold")}
+              <input type="number" min={0} max={255} step={1} required value={bitmapTraceActive.threshold} onChange={(event) => setBitmapTrace({ ...bitmapTraceActive, threshold: event.target.value })} />
+            </label>
+            <Tool label={t("bitmapTrace.invert")} active={bitmapTraceActive.invert} onClick={() => setBitmapTrace({ ...bitmapTraceActive, invert: !bitmapTraceActive.invert })}><ViewToolbarIcon file="inverse" /></Tool>
+            <label>{t("property.height")}
+              <input type="number" step="any" required value={bitmapTraceActive.height} onChange={(event) => setBitmapTrace({ ...bitmapTraceActive, height: event.target.value })} />
+              <span>{displayUnitLabel(displayUnit)}</span>
+            </label>
+            <Tool className="accept" label={t("dashboard.ok.9ce3bd")} enabled={Boolean(bitmapContext)} onClick={acceptBitmapTrace}><Check /></Tool>
+            <Tool className="cancel" label={t("common.cancel")} onClick={() => setBitmapTrace(null)}><X /></Tool>
+            {bitmapStatus && <span className="kercad-bitmap-trace-status" role="status">{t(bitmapStatus)}</span>}
+          </div> : pendingSweepPathId ? <>
             <span>{t("sweep.selectFace")}</span>
             <Tool label={t("dashboard.cancel.77dfd2")} onClick={beginSweep}><X /></Tool>
           </> : editingSection ? <>
@@ -4313,9 +4411,9 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
             </>}
           </>}
           selection={editingSection || placingSection || alignOpen || originEditObjectId || placingWorkplane || editingMirrorPlaneId || selectingTopologyFaces || selectingTopologyEdges ? null : selectedBox}
-          scaleTarget={showScaleManipulator && !selectedAnnotation && !editingSection && !placingSection && !alignOpen && !originEditObjectId && !placingWorkplane && !editingMirrorPlaneId && !selectingTopologyFaces && !selectingTopologyEdges && !pendingSweepPathId ? scaleTarget : null}
+          scaleTarget={showScaleManipulator && !bitmapTraceActive && !selectedAnnotation && !editingSection && !placingSection && !alignOpen && !originEditObjectId && !placingWorkplane && !editingMirrorPlaneId && !selectingTopologyFaces && !selectingTopologyEdges && !pendingSweepPathId ? scaleTarget : null}
           onParametricScale={(target, factors, pivot) => mutate((draft) => applyParametricScale(draft, target, factors, pivot))}
-          referenceImageSelection={modelSelection.length === 1 && selectionKind === "object" && !editingSection && !placingSection && !alignOpen && !originEditObjectId && !placingWorkplane && !editingMirrorPlaneId && !selectingTopologyFaces && !selectingTopologyEdges ? document.objects.find((object) => object.id === selectedObjectId && object.referenceMesh?.image) : null}
+          referenceImageSelection={!bitmapTraceActive && modelSelection.length === 1 && selectionKind === "object" && !editingSection && !placingSection && !alignOpen && !originEditObjectId && !placingWorkplane && !editingMirrorPlaneId && !selectingTopologyFaces && !selectingTopologyEdges ? document.objects.find((object) => object.id === selectedObjectId && object.referenceMesh?.image) : null}
           onReferenceImageScale={(id, factor) => updateObject(id, (object) => { object.transform.scale.x *= factor; object.transform.scale.y *= factor; })}
           snap={snapAmount}
           operationModesVisible={Boolean(selectedOperationId && hasPreviousSolidOperation(document, selectedOperationId))}
@@ -4722,17 +4820,6 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
       </section>
 
       {importOpen && <ImportDesignDialog locale={locale} onClose={() => setImportOpen(false)} onBrowse={() => importRef.current?.click()} onFile={(file) => { setImportOpen(false); void importManagedFile(file); }} />}
-      {bitmapTraceOpen && <BitmapTraceDialog locale={locale} onClose={() => setBitmapTraceOpen(false)} onAccept={(profile) => {
-        let extrusionId = "";
-        const committed = mutate((draft) => {
-          const created = appendProfileAsParametricExtrusion(draft, profile, null);
-          const object = draft.objects.find((candidate) => candidate.id === created.objectId);
-          if (object) object.expanded = true;
-          extrusionId = created.extrusionId;
-        });
-        if (committed) setModelSelection([{ id: extrusionId, kind: "feature" }]);
-        return committed;
-      }} />}
       <PopupPointer open={exportOpen} panel=".kercad-export-panel" trigger='button[data-kercad-popup="export"]' />
       <PopupPointer open={settingsOpen} panel=".kercad-settings-panel" trigger='button[data-kercad-popup="settings"]' />
       <PopupPointer open={workplaneOpen} panel=".kercad-workplane-popover" trigger='button[data-kercad-popup="grid"]' />

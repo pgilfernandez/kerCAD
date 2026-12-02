@@ -466,6 +466,10 @@ button {
 }
 .kercad-viewport-context-toolbar::-webkit-scrollbar { display: none; }
 .kercad-context-toolbar-group { display: flex; flex: 0 0 auto; align-items: center; gap: 2px; }
+.kercad-bitmap-trace-controls { display: flex; align-items: center; gap: 4px; padding-inline: 5px 0; }
+.kercad-bitmap-trace-controls label { display: flex; align-items: center; gap: 5px; font-size: 13px; white-space: nowrap; }
+.kercad-bitmap-trace-controls input { width: 66px; padding: 5px; color: var(--theme-text); background: var(--theme-surface); border: 1px solid var(--theme-border); border-radius: 6px; font: inherit; }
+.kercad-bitmap-trace-status { max-width: 22ch; padding-inline: 4px; font-size: 12px; line-height: 1.2; }
 .kercad-context-object-select { width: 160px; max-width: 30vw; height: 36px; margin: 0 3px; padding: 0 8px; border: 1px solid var(--theme-dark-border, #c2d1db); border-radius: 8px; background: var(--theme-surface); color: var(--theme-text); font: inherit; }
 .kercad-context-toolbar-group + .kercad-context-toolbar-group { padding-left: 5px; border-left: 1px solid rgba(151, 174, 188, 0.72); }
 .kercad-viewport-context-toolbar button {
@@ -1446,15 +1450,6 @@ html[data-theme="dark"] .kercad-viewport-context-toolbar .kercad-alignment-mode 
 .kercad-new-document-dialog > footer button { min-width: 78px; min-height: 34px; padding: 0 13px; color: var(--theme-text-536b7b); background: var(--theme-surface); border: 1px solid var(--theme-border); border-radius: 6px; font-size: 10px; font-weight: 800; }
 .kercad-new-document-dialog > footer button.primary { color: #fff; background: var(--kercad-primary-blue); border-color: var(--kercad-primary-blue); }
 .kercad-new-document-dialog > footer button.danger { color: #fff; background: #c84a50; border-color: #b83d44; }
-.kercad-new-document-dialog.kercad-bitmap-trace { width: min(460px, 100%); max-height: calc(100dvh - 32px); overflow: auto; }
-.kercad-bitmap-trace > label, .kercad-bitmap-trace-options { display: flex; padding: 8px 16px; gap: 12px; font-size: 13px; }
-.kercad-bitmap-trace > label { flex-direction: column; gap: 5px; }
-.kercad-bitmap-trace input[type="file"] { width: 100%; }
-.kercad-bitmap-trace-options { flex-wrap: wrap; align-items: center; }
-.kercad-bitmap-trace-options label { display: flex; align-items: center; gap: 6px; }
-.kercad-bitmap-trace-options input[type="number"] { width: 72px; padding: 5px; color: inherit; background: var(--theme-surface); border: 1px solid var(--theme-border); border-radius: 5px; }
-.kercad-bitmap-trace-preview { display: block; width: calc(100% - 32px); height: 190px; margin: 8px 16px 16px; color: #172633; background: #f7fafc; border: 1px solid var(--theme-border); border-radius: 6px; }
-.kercad-bitmap-trace > footer button:disabled { opacity: .48; cursor: not-allowed; }
 
 .kercad-rename-dialog > header { display: flex; min-height: 48px; align-items: center; justify-content: space-between; padding: 0 14px; border-bottom: 1px solid var(--theme-line-e1e8ed); }
 .kercad-rename-dialog > header strong { font-size: 14px; }

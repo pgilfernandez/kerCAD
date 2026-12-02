@@ -1,3 +1,5 @@
+import { appendProfileAsParametricExtrusion } from "@/lib/svgParametricImport";
+import type { ParametricDocument, ParametricObject } from "@/types/parametric";
 import type { SketchProfile } from "@/types/workplane";
 
 type Point = { x: number; y: number };
@@ -10,7 +12,21 @@ const cellEdges = [
   [[2, 3]], [[0, 2]], [[0, 1], [2, 3]], [[1, 2]], [[1, 3]], [[0, 1]], [[3, 0]], [],
 ];
 
-export function traceBitmap({ data, width, height }: ImageData, threshold: number, invert: boolean) {
+export async function sampleTraceImage(dataUrl: string) {
+  const image = new Image();
+  image.src = dataUrl;
+  await image.decode();
+  const scale = Math.min(1, 256 / Math.max(image.naturalWidth, image.naturalHeight));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+  canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error();
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return context.getImageData(0, 0, canvas.width, canvas.height);
+}
+
+export function traceBitmap({ data, width, height }: ImageData, threshold: number, invert: boolean, size: { width: number; height: number }) {
   const stride = width + 2;
   const mask = new Uint8Array(stride * (height + 2));
   for (let y = 0; y < height; y++) {
@@ -68,13 +84,12 @@ export function traceBitmap({ data, width, height }: ImageData, threshold: numbe
   }
   if (!outlines.length) return { status: "empty" as const };
 
-  const scale = 40 / Math.max(width, height);
   const profile: SketchProfile = { points: [], segments: [] };
   for (const outline of outlines) {
     const points = outline.map(({ x, y }, index) => ({
       id: `bitmap-point-${profile.points.length + index}`,
-      x: (x - width / 2) * scale,
-      z: (height / 2 - y) * scale,
+      x: (x / width - 0.5) * size.width,
+      z: (0.5 - y / height) * size.height,
     }));
     profile.segments.push(...points.map((point, index) => ({
       id: `bitmap-edge-${point.id}`,
@@ -84,6 +99,16 @@ export function traceBitmap({ data, width, height }: ImageData, threshold: numbe
     })));
     profile.points.push(...points);
   }
-  const path = outlines.map((outline) => `M${outline.map(({ x, y }) => `${x},${y}`).join("L")}Z`).join("");
-  return { status: "ready" as const, path, profile };
+  return { status: "ready" as const, profile };
+}
+
+export function appendBitmapTrace(document: ParametricDocument, profile: SketchProfile, source: ParametricObject, height: number) {
+  const { objectId, extrusionId } = appendProfileAsParametricExtrusion(document, profile, null);
+  const object = document.objects.find((candidate) => candidate.id === objectId)!;
+  const extrusion = document.features.find((candidate) => candidate.id === extrusionId)!;
+  object.transform.position = { ...source.transform.position };
+  object.transform.rotation = { ...source.transform.rotation };
+  object.expanded = true;
+  if (extrusion.kind === "extrude") extrusion.distance = height;
+  return extrusionId;
 }
