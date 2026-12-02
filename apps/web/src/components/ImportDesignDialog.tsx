@@ -20,7 +20,7 @@ export function ImportDesignDialog({ locale, onClose, onBrowse, onFile, onFiles,
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
   const formats = [
-    [".jpg · .jpeg · .png", uiText("ui.importdesigndialog.reference.images.409986", {}, locale), uiText("ui.importdesigndialog.flat.images.you.can.move.rotate.and.scale.they.d.16eba3", {}, locale)],
+    [".jpg · .jpeg · .png · .webp", uiText("ui.importdesigndialog.reference.images.409986", {}, locale), uiText("ui.importdesigndialog.flat.images.you.can.move.rotate.and.scale.they.d.16eba3", {}, locale)],
     [".kercad · .json", uiText("ui.importdesigndialog.kercad.projects.1d7ed8", {}, locale), newProject ? (uiText("ui.importdesigndialog.create.a.new.local.copy.of.the.project.6d65dd", {}, locale)) : (uiText("ui.importdesigndialog.open.the.project.or.add.its.objects.to.the.curre.a7e181", {}, locale))],
     [".step · .stp", uiText("ui.importdesigndialog.solid.geometry.1e125e", {}, locale), uiText("ui.importdesigndialog.import.cad.solids.to.work.with.them.64edfd", {}, locale)],
     [".stl · .obj", uiText("ui.importdesigndialog.reference.meshes.713d73", {}, locale), uiText("ui.importdesigndialog.added.as.references.not.as.parametric.solids.6b9148", {}, locale)],
@@ -40,7 +40,7 @@ export function ImportDesignDialog({ locale, onClose, onBrowse, onFile, onFiles,
           const files = event.dataTransfer.files;
           if (!files.length) return;
           if (!onFiles && files.length !== 1) { setError(uiText("ui.importdesigndialog.drop.one.file.at.a.time.bb1eaf", {}, locale)); return; }
-          if (Array.from(files).some((file) => !/\.(kercad|json|step|stp|stl|obj|svg|jpe?g|png)$/i.test(file.name))) { setError(uiText("ui.importdesigndialog.unsupported.format.use.one.of.the.formats.listed.c7e9b7", {}, locale)); return; }
+          if (Array.from(files).some((file) => !/\.(kercad|json|step|stp|stl|obj|svg|jpe?g|png|webp)$/i.test(file.name))) { setError(uiText("ui.importdesigndialog.unsupported.format.use.one.of.the.formats.listed.c7e9b7", {}, locale)); return; }
           if (onFiles) onFiles(Array.from(files));
           else onFile(files[0]);
         }}>

@@ -255,7 +255,7 @@ export type ParametricObject = {
   /** Non-parametric visual aid. It never enters the OpenCascade history. */
   referenceMesh?: {
     sourceName: string;
-    format: "stl" | "obj" | "jpg" | "png";
+    format: "stl" | "obj" | "jpg" | "png" | "webp";
     image?: { dataUrl: string; width: number; height: number };
     positions: number[];
     normals: number[];

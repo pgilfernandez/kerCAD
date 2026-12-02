@@ -77,11 +77,13 @@ export function importReferenceMesh(document: ParametricDocument, sourceName: st
 
 export async function importReferenceImage(document: ParametricDocument, file: File) {
   if (file.size > 10 * 1024 * 1024) throw new Error("Reference images must be smaller than 10 MB.");
+  const format = /\.webp$/i.test(file.name) ? "webp" : /\.png$/i.test(file.name) ? "png" : "jpg";
+  const mimeType = format === "jpg" ? "image/jpeg" : "image/" + format;
   const dataUrl = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result));
     reader.onerror = () => reject(new Error("Could not read the reference image."));
-    reader.readAsDataURL(file.slice(0, file.size, /\.png$/i.test(file.name) ? "image/png" : "image/jpeg"));
+    reader.readAsDataURL(file.slice(0, file.size, mimeType));
   });
   const image = new Image();
   image.src = dataUrl;
@@ -92,10 +94,10 @@ export async function importReferenceImage(document: ParametricDocument, file: F
   const width = 100, height = width * image.naturalHeight / image.naturalWidth;
   const x = width / 2, y = height / 2;
   const object = createParametricObject(document.objects.length + 1);
-  object.name = file.name.replace(/\.(?:jpe?g|png)$/i, "");
+  object.name = file.name.replace(/\.(?:jpe?g|png|webp)$/i, "");
   object.color = "#ffffff";
   object.referenceMesh = {
-    sourceName: file.name, format: /\.png$/i.test(file.name) ? "png" : "jpg",
+    sourceName: file.name, format,
     image: { dataUrl, width, height }, opacity: 1, displayMode: "solidEdges", pickable: true,
     positions: [-x,-y,0, x,-y,0, x,y,0, -x,-y,0, x,y,0, -x,y,0],
     normals: [0,0,1, 0,0,1, 0,0,1, 0,0,1, 0,0,1, 0,0,1],

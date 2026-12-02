@@ -1656,7 +1656,7 @@
         {
           "title": "Importa y exporta",
           "lines": [
-            "Importa proyectos kerCAD, sólidos STEP, dibujos SVG, mallas de referencia STL/OBJ o imágenes de referencia JPG/PNG.",
+            "Importa proyectos kerCAD, sólidos STEP, dibujos SVG, mallas de referencia STL/OBJ o imágenes de referencia JPG/PNG/WebP.",
             "Exporta el proyecto editable como .kercad o el modelo como STEP o STL para compartirlo e imprimirlo en 3D."
           ]
         },
@@ -1866,7 +1866,7 @@
             "Importación y exportación de sólidos STEP",
             "Exportación STL con calidad configurable",
             "Mallas de referencia STL/OBJ",
-            "Imágenes de referencia JPG/PNG",
+            "Imágenes de referencia JPG/PNG/WebP",
             "Retos compartidos en paquetes ZIP"
           ],
           "image": "challenge.svg",
@@ -1956,7 +1956,7 @@
             {
               "id": "project-import",
               "title": "Importar",
-              "content": "| Formato | Resultado |\n| --- | --- |\n| `.kercad`, `.json` compatible | Proyecto con su estructura paramétrica. |\n| `.step`, `.stp` | Geometría CAD sólida. El archivo aporta el sólido y kerCAD permite añadir operaciones posteriores. |\n| `.stl`, `.obj` | Malla de referencia, útil para calcar o comparar con otro modelo. |\n| `.svg` | Dibujo vectorial convertido en boceto con una extrusión al importarlo desde la vista 3D. |\n| `.jpg`, `.jpeg`, `.png` | Imagen plana de referencia que puedes mover, girar y escalar. |"
+              "content": "| Formato | Resultado |\n| --- | --- |\n| `.kercad`, `.json` compatible | Proyecto con su estructura paramétrica. |\n| `.step`, `.stp` | Geometría CAD sólida. El archivo aporta el sólido y kerCAD permite añadir operaciones posteriores. |\n| `.stl`, `.obj` | Malla de referencia, útil para calcar o comparar con otro modelo. |\n| `.svg` | Dibujo vectorial convertido en boceto con una extrusión al importarlo desde la vista 3D. |\n| `.jpg`, `.jpeg`, `.png`, `.webp` | Imagen plana de referencia que puedes mover, girar y escalar. |"
             },
             {
               "id": "project-export",
@@ -2003,12 +2003,12 @@
             {
               "id": "view-3d-import",
               "title": "Importar",
-              "content": "En la barra 3D, pulsa **Importar** y elige o suelta un archivo. El resultado depende del formato.\n\n| Formato | Resultado |\n| --- | --- |\n| `.kercad`, `.json` compatible | Proyecto con su estructura paramétrica. |\n| `.step`, `.stp` | Geometría CAD sólida. El archivo aporta el sólido y kerCAD permite añadir operaciones posteriores. |\n| `.stl`, `.obj` | Malla de referencia, útil para calcar o comparar con otro modelo. |\n| `.svg` | Dibujo vectorial convertido en boceto con una extrusión al importarlo desde la vista 3D. |\n| `.jpg`, `.jpeg`, `.png` | Imagen plana de referencia que puedes mover, girar y escalar. |\n\nPuedes abrir un proyecto kerCAD o añadir sus objetos al diseño actual."
+              "content": "En la barra 3D, pulsa **Importar** y elige o suelta un archivo. El resultado depende del formato.\n\n| Formato | Resultado |\n| --- | --- |\n| `.kercad`, `.json` compatible | Proyecto con su estructura paramétrica. |\n| `.step`, `.stp` | Geometría CAD sólida. El archivo aporta el sólido y kerCAD permite añadir operaciones posteriores. |\n| `.stl`, `.obj` | Malla de referencia, útil para calcar o comparar con otro modelo. |\n| `.svg` | Dibujo vectorial convertido en boceto con una extrusión al importarlo desde la vista 3D. |\n| `.jpg`, `.jpeg`, `.png`, `.webp` | Imagen plana de referencia que puedes mover, girar y escalar. |\n\nPuedes abrir un proyecto kerCAD o añadir sus objetos al diseño actual."
             },
             {
               "id": "reference-images",
               "title": "Importar una imagen de referencia",
-              "content": "1. Abre un proyecto y pulsa **Importar** en la barra 3D. Suelta un archivo **PNG, JPG o JPEG** en el cuadro de importación o elígelo desde tu dispositivo.\n2. Selecciona la imagen en el canvas o en el árbol de objetos. Usa los manipuladores para moverla o girarla y arrastra un tirador de escala para cambiar su tamaño.\n3. Ajusta la **Opacidad** para ver el modelo o la rejilla a través de la imagen. Elige **Color**, **Color y aristas** o **Sólo aristas** para cambiar su visualización.\n\nLa imagen es una referencia plana. Puedes usarla como guía al modelar o [trazarla para obtener geometría editable](#toolbar-3d-modify)."
+              "content": "1. Abre un proyecto y pulsa **Importar** en la barra 3D. Suelta un archivo **PNG, JPG, JPEG o WebP** en el cuadro de importación o elígelo desde tu dispositivo.\n2. Selecciona la imagen en el canvas o en el árbol de objetos. Usa los manipuladores para moverla o girarla y arrastra un tirador de escala para cambiar su tamaño.\n3. Ajusta la **Opacidad** para ver el modelo o la rejilla a través de la imagen. Elige **Color**, **Color y aristas** o **Sólo aristas** para cambiar su visualización.\n\nLa imagen es una referencia plana. Puedes usarla como guía al modelar o [trazarla para obtener geometría editable](#toolbar-3d-modify)."
             },
             {
               "id": "view-3d-export",

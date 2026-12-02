@@ -1656,7 +1656,7 @@
         {
           "title": "Importation et exportation",
           "lines": [
-            "Importez des projets kerCAD, des solides STEP, des dessins SVG, des maillages de référence STL/OBJ ou des images de référence JPG/PNG.",
+            "Importez des projets kerCAD, des solides STEP, des dessins SVG, des maillages de référence STL/OBJ ou des images de référence JPG/PNG/WebP.",
             "Exportez votre projet modifiable sous .kercad, ou votre modèle sous STEP ou STL pour le partage et l'impression 3D."
           ]
         },
@@ -1866,7 +1866,7 @@
             "STEP importation et exportation solides",
             "Exportation STL avec paramètres de qualité",
             "Maillages de référence STL/OBJ",
-            "Références d'images JPG/PNG",
+            "Références d'images JPG/PNG/WebP",
             "Partagez les défis sous forme de packages ZIP"
           ],
           "image": "challenge.svg",
@@ -1956,7 +1956,7 @@
             {
               "id": "project-import",
               "title": "Importer",
-              "content": "| Fichier | Résultat |\n| --- | --- |\n| .kercad, .json compatible | Projet modifiable avec sa structure paramétrique. |\n| .step, .stp | Solide CAO auquel vous pouvez ajouter des opérations. |\n| .stl, .obj | Maillage de référence pour tracer ou comparer. |\n| .svg | Dessin vectoriel importé comme esquisse avec extrusion depuis la vue 3D. |\n| .jpg, .jpeg, .png | Image de référence déplaçable, orientable et redimensionnable. |"
+              "content": "| Fichier | Résultat |\n| --- | --- |\n| .kercad, .json compatible | Projet modifiable avec sa structure paramétrique. |\n| .step, .stp | Solide CAO auquel vous pouvez ajouter des opérations. |\n| .stl, .obj | Maillage de référence pour tracer ou comparer. |\n| .svg | Dessin vectoriel importé comme esquisse avec extrusion depuis la vue 3D. |\n| .jpg, .jpeg, .png, .webp | Image de référence déplaçable, orientable et redimensionnable. |"
             },
             {
               "id": "project-export",
@@ -2003,12 +2003,12 @@
             {
               "id": "view-3d-import",
               "title": "Importer",
-              "content": "Dans la barre 3D, cliquez sur **Importer**, puis choisissez ou déposez un fichier. Le résultat dépend du format.\n\n| Fichier | Résultat |\n| --- | --- |\n| .kercad, .json compatible | Projet modifiable avec sa structure paramétrique. |\n| .step, .stp | Solide CAO auquel vous pouvez ajouter des opérations. |\n| .stl, .obj | Maillage de référence pour tracer ou comparer. |\n| .svg | Dessin vectoriel importé comme esquisse avec extrusion depuis la vue 3D. |\n| .jpg, .jpeg, .png | Image de référence déplaçable, orientable et redimensionnable. |\n\nVous pouvez ouvrir un projet kerCAD ou ajouter ses objets à la conception en cours."
+              "content": "Dans la barre 3D, cliquez sur **Importer**, puis choisissez ou déposez un fichier. Le résultat dépend du format.\n\n| Fichier | Résultat |\n| --- | --- |\n| .kercad, .json compatible | Projet modifiable avec sa structure paramétrique. |\n| .step, .stp | Solide CAO auquel vous pouvez ajouter des opérations. |\n| .stl, .obj | Maillage de référence pour tracer ou comparer. |\n| .svg | Dessin vectoriel importé comme esquisse avec extrusion depuis la vue 3D. |\n| .jpg, .jpeg, .png, .webp | Image de référence déplaçable, orientable et redimensionnable. |\n\nVous pouvez ouvrir un projet kerCAD ou ajouter ses objets à la conception en cours."
             },
             {
               "id": "reference-images",
               "title": "Importer une image de référence",
-              "content": "1. Ouvrez un projet et sélectionnez **Importer** dans la barre 3D. Déposez un fichier **PNG, JPG ou JPEG** dans la boîte de dialogue ou choisissez-le sur votre appareil.\n2. Sélectionnez l’image dans la vue 3D ou dans l’arborescence. Utilisez les manipulateurs pour la déplacer ou la faire pivoter et faites glisser une poignée d’échelle pour la redimensionner.\n3. Réglez l’**Opacité** pour voir le modèle ou la grille à travers l’image. Choisissez **Couleur**, **Couleur et arêtes** ou **Arêtes uniquement** pour changer l’affichage.\n\nL’image est une référence plane. Utilisez-la comme guide de modélisation ou [vectorisez-la pour obtenir une géométrie modifiable](#toolbar-3d-modify)."
+              "content": "1. Ouvrez un projet et sélectionnez **Importer** dans la barre 3D. Déposez un fichier **PNG, JPG, JPEG ou WebP** dans la boîte de dialogue ou choisissez-le sur votre appareil.\n2. Sélectionnez l’image dans la vue 3D ou dans l’arborescence. Utilisez les manipulateurs pour la déplacer ou la faire pivoter et faites glisser une poignée d’échelle pour la redimensionner.\n3. Réglez l’**Opacité** pour voir le modèle ou la grille à travers l’image. Choisissez **Couleur**, **Couleur et arêtes** ou **Arêtes uniquement** pour changer l’affichage.\n\nL’image est une référence plane. Utilisez-la comme guide de modélisation ou [vectorisez-la pour obtenir une géométrie modifiable](#toolbar-3d-modify)."
             },
             {
               "id": "view-3d-export",

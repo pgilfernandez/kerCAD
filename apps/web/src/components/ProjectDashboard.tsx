@@ -202,7 +202,7 @@ export function ProjectDashboard({ projects, sharedEnabled = false, onSharedSave
     </div> : null}
     {sharing && sharedEnabled && <ShareProjectDialog key={sharing.id} project={sharing} locale={locale} onClose={() => setSharing(null)} onSaved={() => { setSharing(null); setSharedNotice(true); onSharedSaved(); }} />}
     {importOpen && <ImportDesignDialog locale={locale} newProject onClose={() => setImportOpen(false)} onBrowse={() => inputRef.current?.click()} onFile={(file) => { setImportOpen(false); onImport([file]); }} onFiles={(files) => { setImportOpen(false); onImport(files); }} />}
-    <input ref={inputRef} hidden multiple type="file" accept={".kercad,.kercad.json,.json,.svg,.step,.stp,.stl,.obj,.jpg,.jpeg,.png,application/vnd.kercad.project+zip,application/json,image/svg+xml,model/step,model/stl,model/obj,image/jpeg,image/png ," + LEGACY_PROJECT_ACCEPT} onChange={(event) => { const files = Array.from(event.target.files ?? []); if (files.length) { setImportOpen(false); onImport(files); } event.target.value = ""; }} />
+    <input ref={inputRef} hidden multiple type="file" accept={".kercad,.kercad.json,.json,.svg,.step,.stp,.stl,.obj,.jpg,.jpeg,.png,.webp,application/vnd.kercad.project+zip,application/json,image/svg+xml,model/step,model/stl,model/obj,image/jpeg,image/png,image/webp ," + LEGACY_PROJECT_ACCEPT} onChange={(event) => { const files = Array.from(event.target.files ?? []); if (files.length) { setImportOpen(false); onImport(files); } event.target.value = ""; }} />
     <input ref={challengeInputRef} hidden multiple type="file" accept=".zip,application/zip" onChange={(event) => { const files = Array.from(event.target.files ?? []); if (files.length) onImportChallenge(files); event.target.value = ""; }} />
   </main>;
 }

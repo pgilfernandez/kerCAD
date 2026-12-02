@@ -1656,7 +1656,7 @@
         {
           "title": "Import and export",
           "lines": [
-            "Import kerCAD projects, STEP solids, SVG drawings, STL/OBJ reference meshes or JPG/PNG reference images.",
+            "Import kerCAD projects, STEP solids, SVG drawings, STL/OBJ reference meshes or JPG/PNG/WebP reference images.",
             "Export your editable project as .kercad, or your model as STEP or STL for sharing and 3D printing."
           ]
         },
@@ -1866,7 +1866,7 @@
             "STEP solid import and export",
             "STL export with quality settings",
             "STL/OBJ reference meshes",
-            "JPG/PNG image references",
+            "JPG/PNG/WebP image references",
             "Share challenges as ZIP packages"
           ],
           "image": "challenge.svg",
@@ -1956,7 +1956,7 @@
             {
               "id": "project-import",
               "title": "Import",
-              "content": "| File | Result |\n| --- | --- |\n| .kercad, compatible .json | Editable project with its parametric structure. |\n| .step, .stp | CAD solid you can build on with later operations. |\n| .stl, .obj | Reference mesh for tracing or comparison. |\n| .svg | Vector drawing imported as a sketch with an extrusion from the 3D view. |\n| .jpg, .jpeg, .png | Flat reference image you can move, rotate and scale. |"
+              "content": "| File | Result |\n| --- | --- |\n| .kercad, compatible .json | Editable project with its parametric structure. |\n| .step, .stp | CAD solid you can build on with later operations. |\n| .stl, .obj | Reference mesh for tracing or comparison. |\n| .svg | Vector drawing imported as a sketch with an extrusion from the 3D view. |\n| .jpg, .jpeg, .png, .webp | Flat reference image you can move, rotate and scale. |"
             },
             {
               "id": "project-export",
@@ -2003,12 +2003,12 @@
             {
               "id": "view-3d-import",
               "title": "Import",
-              "content": "In the 3D toolbar, select **Import** and choose or drop one file. The result depends on the format.\n\n| File | Result |\n| --- | --- |\n| .kercad, compatible .json | Editable project with its parametric structure. |\n| .step, .stp | CAD solid you can build on with later operations. |\n| .stl, .obj | Reference mesh for tracing or comparison. |\n| .svg | Vector drawing imported as a sketch with an extrusion from the 3D view. |\n| .jpg, .jpeg, .png | Flat reference image you can move, rotate and scale. |\n\nA kerCAD project can be opened or its objects can be added to the current design."
+              "content": "In the 3D toolbar, select **Import** and choose or drop one file. The result depends on the format.\n\n| File | Result |\n| --- | --- |\n| .kercad, compatible .json | Editable project with its parametric structure. |\n| .step, .stp | CAD solid you can build on with later operations. |\n| .stl, .obj | Reference mesh for tracing or comparison. |\n| .svg | Vector drawing imported as a sketch with an extrusion from the 3D view. |\n| .jpg, .jpeg, .png, .webp | Flat reference image you can move, rotate and scale. |\n\nA kerCAD project can be opened or its objects can be added to the current design."
             },
             {
               "id": "reference-images",
               "title": "Import a reference image",
-              "content": "1. Open a project and select **Import** in the 3D toolbar. Drop a **PNG, JPG or JPEG** into the dialog or choose it from your device.\n2. Select the image on the canvas or in the object tree. Use the manipulators to move or rotate it and drag a scale handle to resize it.\n3. Adjust **Opacity** to see the model or grid through the image. Choose **Color**, **Color and edges** or **Only edges** to control its display.\n\nThe image is a flat reference. Use it as a guide while modeling, or [trace it into editable geometry](#toolbar-3d-modify)."
+              "content": "1. Open a project and select **Import** in the 3D toolbar. Drop a **PNG, JPG, JPEG or WebP** into the dialog or choose it from your device.\n2. Select the image on the canvas or in the object tree. Use the manipulators to move or rotate it and drag a scale handle to resize it.\n3. Adjust **Opacity** to see the model or grid through the image. Choose **Color**, **Color and edges** or **Only edges** to control its display.\n\nThe image is a flat reference. Use it as a guide while modeling, or [trace it into editable geometry](#toolbar-3d-modify)."
             },
             {
               "id": "view-3d-export",

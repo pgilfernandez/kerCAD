@@ -3799,7 +3799,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   };
 
   const importManagedFile = async (file: File) => {
-    if (/\.(?:jpe?g|png)$/i.test(file.name)) {
+    if (/\.(?:jpe?g|png|webp)$/i.test(file.name)) {
       try {
         const temporary = cloneDocument(latestDocumentRef.current);
         const id = await importReferenceImage(temporary, file);
@@ -4965,7 +4965,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
         </aside>
       )}
 
-      <input ref={importRef} hidden type="file" accept={".kercad,.kercad.json,.json,.svg,.step,.stp,.stl,.obj,.jpg,.jpeg,.png,image/jpeg,image/png,application/vnd.kercad.project+zip,application/json,image/svg+xml,model/step,model/stl,model/obj ," + LEGACY_PROJECT_ACCEPT} onChange={(event) => { const file = event.target.files?.[0]; if (file) { setImportOpen(false); void importManagedFile(file); } event.target.value = ""; }} />
+      <input ref={importRef} hidden type="file" accept={".kercad,.kercad.json,.json,.svg,.step,.stp,.stl,.obj,.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp,application/vnd.kercad.project+zip,application/json,image/svg+xml,model/step,model/stl,model/obj ," + LEGACY_PROJECT_ACCEPT} onChange={(event) => { const file = event.target.files?.[0]; if (file) { setImportOpen(false); void importManagedFile(file); } event.target.value = ""; }} />
       <input ref={sketchSvgImportRef} hidden type="file" accept=".svg,image/svg+xml" onChange={(event) => { const file = event.target.files?.[0]; if (file) void importSvgIntoSketch(file); event.target.value = ""; }} />
     </main>
   );

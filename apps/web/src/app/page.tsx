@@ -323,7 +323,7 @@ export default function Home() {
           } else {
             document = createEmptyDocument();
             document.name = file.name.replace(/\.[^.]+$/, "").trim() || document.name;
-            if (/\.(?:jpe?g|png)$/i.test(file.name)) {
+            if (/\.(?:jpe?g|png|webp)$/i.test(file.name)) {
               const { importReferenceImage } = await import("@/lib/parametricReferenceImport");
               await importReferenceImage(document, file);
             } else if (/\.(?:stl|obj)$/i.test(file.name)) {

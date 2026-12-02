@@ -1866,7 +1866,7 @@
             "STEP importação e exportação sólidas",
             "STL exportação com configurações de qualidade",
             "STL/OBJ malhas de referência",
-            "Referências de imagem JPG/PNG",
+            "Referências de imagem JPG/PNG/WebP",
             "Compartilhar desafios como pacotes ZIP"
           ],
           "image": "challenge.svg",
@@ -1956,7 +1956,7 @@
             {
               "id": "project-import",
               "title": "Importar",
-              "content": "| Arquivo | Resultado |\n| --- | --- |\n| .kercad, compatível .json | Projeto editável com sua estrutura paramétrica. |\n| .step, .stp | CAD sólido que você pode construir com operações posteriores. |\n| .stl, .obj | Malha de referência para rastreamento ou comparação. |\n| .svg | Desenho vetorial importado como um esboço com uma extrusão da vista 3D. |\n| .jpg, .jpeg, .png | Imagem de referência plana que você pode mover, girar e escalar. |"
+              "content": "| Arquivo | Resultado |\n| --- | --- |\n| .kercad, compatível .json | Projeto editável com sua estrutura paramétrica. |\n| .step, .stp | CAD sólido que você pode construir com operações posteriores. |\n| .stl, .obj | Malha de referência para rastreamento ou comparação. |\n| .svg | Desenho vetorial importado como um esboço com uma extrusão da vista 3D. |\n| .jpg, .jpeg, .png, .webp | Imagem de referência plana que você pode mover, girar e escalar. |"
             },
             {
               "id": "project-export",
@@ -2003,12 +2003,12 @@
             {
               "id": "view-3d-import",
               "title": "Importar",
-              "content": "Na barra 3D, selecione **Importar** e escolha ou solte um arquivo. O resultado depende do formato.\n\n| Arquivo | Resultado |\n| --- | --- |\n| .kercad, compatível .json | Projeto editável com sua estrutura paramétrica. |\n| .step, .stp | CAD sólido que você pode construir com operações posteriores. |\n| .stl, .obj | Malha de referência para rastreamento ou comparação. |\n| .svg | Desenho vetorial importado como um esboço com uma extrusão da vista 3D. |\n| .jpg, .jpeg, .png | Imagem de referência plana que você pode mover, girar e escalar. |\n\nVocê pode abrir um projeto kerCAD ou adicionar seus objetos ao desenho atual."
+              "content": "Na barra 3D, selecione **Importar** e escolha ou solte um arquivo. O resultado depende do formato.\n\n| Arquivo | Resultado |\n| --- | --- |\n| .kercad, compatível .json | Projeto editável com sua estrutura paramétrica. |\n| .step, .stp | CAD sólido que você pode construir com operações posteriores. |\n| .stl, .obj | Malha de referência para rastreamento ou comparação. |\n| .svg | Desenho vetorial importado como um esboço com uma extrusão da vista 3D. |\n| .jpg, .jpeg, .png, .webp | Imagem de referência plana que você pode mover, girar e escalar. |\n\nVocê pode abrir um projeto kerCAD ou adicionar seus objetos ao desenho atual."
             },
             {
               "id": "reference-images",
               "title": "Importar uma imagem de referência",
-              "content": "1. Abra um projeto e selecione **Importar** na barra 3D. Solte um arquivo **PNG, JPG ou JPEG** na caixa de diálogo ou escolha-o no seu dispositivo.\n2. Selecione a imagem na vista 3D ou na árvore de objetos. Use os manipuladores para mover ou girar a imagem e arraste uma alça de escala para redimensioná-la.\n3. Ajuste a **Opacidade** para ver o modelo ou a grade através da imagem. Escolha **Cor**, **Cor e bordas** ou **Apenas bordas** para alterar a exibição.\n\nA imagem é uma referência plana. Use-a como guia na modelagem ou [vetorize-a para obter geometria editável](#toolbar-3d-modify)."
+              "content": "1. Abra um projeto e selecione **Importar** na barra 3D. Solte um arquivo **PNG, JPG, JPEG ou WebP** na caixa de diálogo ou escolha-o no seu dispositivo.\n2. Selecione a imagem na vista 3D ou na árvore de objetos. Use os manipuladores para mover ou girar a imagem e arraste uma alça de escala para redimensioná-la.\n3. Ajuste a **Opacidade** para ver o modelo ou a grade através da imagem. Escolha **Cor**, **Cor e bordas** ou **Apenas bordas** para alterar a exibição.\n\nA imagem é uma referência plana. Use-a como guia na modelagem ou [vetorize-a para obter geometria editável](#toolbar-3d-modify)."
             },
             {
               "id": "view-3d-export",

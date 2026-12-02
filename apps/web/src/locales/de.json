@@ -1656,7 +1656,7 @@
         {
           "title": "Import und Export",
           "lines": [
-            "Importieren Sie kerCAD-Projekte, STEP-Volumenkörper, SVG-Zeichnungen, STL/OBJ-Referenznetze oder JPG/PNG-Referenzbilder.",
+            "Importieren Sie kerCAD-Projekte, STEP-Volumenkörper, SVG-Zeichnungen, STL/OBJ-Referenznetze oder JPG/PNG/WebP-Referenzbilder.",
             "Exportieren Sie Ihr bearbeitbares Projekt als .kercad oder Ihr Modell als STEP oder STL zum Teilen und 3D-Drucken."
           ]
         },
@@ -1866,7 +1866,7 @@
             "STEP solider Import und Export",
             "STL-Export mit Qualitätseinstellungen",
             "STL/OBJ Referenznetze",
-            "JPG/PNG Bildreferenzen",
+            "JPG/PNG/WebP Bildreferenzen",
             "Teilen Sie Herausforderungen als ZIP-Pakete"
           ],
           "image": "challenge.svg",
@@ -1956,7 +1956,7 @@
             {
               "id": "project-import",
               "title": "Importieren",
-              "content": "| Datei | Ergebnis |\n| --- | --- |\n| .kercad, kompatible .json | Bearbeitbares Projekt mit seiner parametrischen Struktur. |\n| .step, .stp | CAD-Volumenkörper, den du mit weiteren Operationen bearbeiten kannst. |\n| .stl, .obj | Referenznetz zum Nachzeichnen oder Vergleichen. |\n| .svg | Vektorzeichnung, die aus der 3D-Ansicht als Skizze mit Extrusion importiert wird. |\n| .jpg, .jpeg, .png | Ebenes Referenzbild, das du verschieben, drehen und skalieren kannst. |"
+              "content": "| Datei | Ergebnis |\n| --- | --- |\n| .kercad, kompatible .json | Bearbeitbares Projekt mit seiner parametrischen Struktur. |\n| .step, .stp | CAD-Volumenkörper, den du mit weiteren Operationen bearbeiten kannst. |\n| .stl, .obj | Referenznetz zum Nachzeichnen oder Vergleichen. |\n| .svg | Vektorzeichnung, die aus der 3D-Ansicht als Skizze mit Extrusion importiert wird. |\n| .jpg, .jpeg, .png, .webp | Ebenes Referenzbild, das du verschieben, drehen und skalieren kannst. |"
             },
             {
               "id": "project-export",
@@ -2003,12 +2003,12 @@
             {
               "id": "view-3d-import",
               "title": "Importieren",
-              "content": "Wähle **Importieren** in der 3D-Symbolleiste und wähle eine Datei aus oder ziehe sie in den Dialog. Das Ergebnis hängt vom Format ab.\n\n| Datei | Ergebnis |\n| --- | --- |\n| .kercad, kompatible .json | Bearbeitbares Projekt mit seiner parametrischen Struktur. |\n| .step, .stp | CAD-Volumenkörper, den du mit weiteren Operationen bearbeiten kannst. |\n| .stl, .obj | Referenznetz zum Nachzeichnen oder Vergleichen. |\n| .svg | Vektorzeichnung, die aus der 3D-Ansicht als Skizze mit Extrusion importiert wird. |\n| .jpg, .jpeg, .png | Ebenes Referenzbild, das du verschieben, drehen und skalieren kannst. |\n\nDu kannst ein kerCAD-Projekt öffnen oder seine Objekte zum aktuellen Entwurf hinzufügen."
+              "content": "Wähle **Importieren** in der 3D-Symbolleiste und wähle eine Datei aus oder ziehe sie in den Dialog. Das Ergebnis hängt vom Format ab.\n\n| Datei | Ergebnis |\n| --- | --- |\n| .kercad, kompatible .json | Bearbeitbares Projekt mit seiner parametrischen Struktur. |\n| .step, .stp | CAD-Volumenkörper, den du mit weiteren Operationen bearbeiten kannst. |\n| .stl, .obj | Referenznetz zum Nachzeichnen oder Vergleichen. |\n| .svg | Vektorzeichnung, die aus der 3D-Ansicht als Skizze mit Extrusion importiert wird. |\n| .jpg, .jpeg, .png, .webp | Ebenes Referenzbild, das du verschieben, drehen und skalieren kannst. |\n\nDu kannst ein kerCAD-Projekt öffnen oder seine Objekte zum aktuellen Entwurf hinzufügen."
             },
             {
               "id": "reference-images",
               "title": "Ein Referenzbild importieren",
-              "content": "1. Öffne ein Projekt und wähle **Importieren** in der 3D-Symbolleiste. Ziehe eine **PNG-, JPG- oder JPEG-Datei** in den Dialog oder wähle sie auf deinem Gerät aus.\n2. Wähle das Bild in der 3D-Ansicht oder im Objektbaum aus. Verwende die Manipulatoren zum Verschieben und Drehen und ziehe an einem Skaliergriff, um die Größe zu ändern.\n3. Passe die **Deckkraft** an, damit das Modell oder das Raster durch das Bild sichtbar wird. Wähle **Farbe**, **Farbe und Kanten** oder **Nur Kanten** für die gewünschte Darstellung.\n\nDas Bild ist eine flache Referenz. Nutze es beim Modellieren als Vorlage oder [zeichne es als bearbeitbare Geometrie nach](#toolbar-3d-modify)."
+              "content": "1. Öffne ein Projekt und wähle **Importieren** in der 3D-Symbolleiste. Ziehe eine **PNG-, JPG-, JPEG- oder WebP-Datei** in den Dialog oder wähle sie auf deinem Gerät aus.\n2. Wähle das Bild in der 3D-Ansicht oder im Objektbaum aus. Verwende die Manipulatoren zum Verschieben und Drehen und ziehe an einem Skaliergriff, um die Größe zu ändern.\n3. Passe die **Deckkraft** an, damit das Modell oder das Raster durch das Bild sichtbar wird. Wähle **Farbe**, **Farbe und Kanten** oder **Nur Kanten** für die gewünschte Darstellung.\n\nDas Bild ist eine flache Referenz. Nutze es beim Modellieren als Vorlage oder [zeichne es als bearbeitbare Geometrie nach](#toolbar-3d-modify)."
             },
             {
               "id": "view-3d-export",
