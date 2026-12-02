@@ -1601,7 +1601,18 @@
     "model.skippedNonPrimitive.one": " · se omitió {count} forma no primitiva",
     "model.skippedNonPrimitive.other": " · se omitieron {count} formas no primitivas",
     "documentation.actualImageSize": "Ver a tamaño real",
-    "documentation.fitImage": "Ajustar imagen a la ventana"
+    "documentation.fitImage": "Ajustar imagen a la ventana",
+    "bitmapTrace.title": "Trazar dibujo",
+    "bitmapTrace.hint": "Elige una imagen y ajusta el umbral. La vista previa muestra las zonas que se extruirán.",
+    "bitmapTrace.image": "Imagen",
+    "bitmapTrace.threshold": "Umbral (0–255)",
+    "bitmapTrace.invert": "Invertir",
+    "bitmapTrace.preview": "Vista previa del trazado",
+    "bitmapTrace.loading": "Cargando imagen…",
+    "bitmapTrace.invalidImage": "No se pudo abrir la imagen. Usa PNG, JPEG, WebP, BMP o GIF de hasta 20 MB.",
+    "bitmapTrace.empty": "No hay zonas para trazar. Ajusta el umbral o invierte la selección.",
+    "bitmapTrace.complex": "El dibujo tiene demasiado detalle. Ajusta el umbral o usa una imagen más sencilla.",
+    "bitmapTrace.invalidProfile": "No se pudo crear un perfil válido. Prueba otro umbral."
   },
   "content": {
     "tutorial": {

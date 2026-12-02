@@ -9,6 +9,7 @@ import { PopupPointer } from "@/components/PopupPointer";
 import { updateAutoSmoothNodes } from "@/lib/sketchAutoSmooth";
 import { ToolbarSweepIcon } from "@/components/icons";
 import { ThemedToolbarImage } from "@/components/ThemedToolbarImage";
+import { BitmapTraceDialog } from "@/components/BitmapTraceDialog";
 import { sketchOverlayPositions } from "@/lib/sketchOverlayGeometry";
 import { adjacentSweepSketchPair } from "@/lib/sweepInputSelection";
 import { setSphereEllipsoidal, setTorusElliptical, setTubeElliptical } from "@/lib/parametricObjects";
@@ -89,7 +90,7 @@ import { buildParametricStlMeshes, exportParametricStep, type StlTessellationQua
 import { ParametricBuildWorkerClient } from "@/lib/parametricBuildWorker";
 import { binaryStlFromRenderMeshes } from "@/lib/stlExport";
 import { sketchProfileFromSvg } from "@/lib/svgImport";
-import { importSvgAsParametricExtrusion } from "@/lib/svgParametricImport";
+import { appendProfileAsParametricExtrusion, importSvgAsParametricExtrusion } from "@/lib/svgParametricImport";
 import { addParametricText } from "@/lib/parametricText";
 import { appendScribbleContour } from "@/lib/parametricScribble";
 import { KERCAD_PACKAGE_LIMITS, KERCAD_PACKAGE_MEDIA_TYPE, exportKercadProject, importKercadProject } from "@/lib/kercadProject";
@@ -380,6 +381,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const [compactSketchToolbar, setCompactSketchToolbar] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+  const [bitmapTraceOpen, setBitmapTraceOpen] = useState(false);
   const [exportFileName, setExportFileName] = useState(document.name);
   const [exportScope, setExportScope] = useState<"project" | "selection">("project");
   const [stlExportScope, setStlExportScope] = useState<"project" | "selection">("project");
@@ -3838,6 +3840,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
               <Tool label={t("toolbar.chamfer")} active={pendingEdgeTreatment === "chamfer"} onClick={() => beginEdgeTreatment("chamfer")}><ToolbarChamferIcon /></Tool>
               <Tool label={t("toolbar.fillet")} active={pendingEdgeTreatment === "fillet"} onClick={() => beginEdgeTreatment("fillet")}><ToolbarFilletIcon /></Tool>
               <Tool label={modelSelection.length === 2 && selectedSketches.length === 2 ? t("operation.loft") : selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? t("toolbar.extrudeSketch") : t("toolbar.extrudeFace")} active={Boolean(pendingFaceExtrude)} onClick={() => modelSelection.length === 2 && selectedSketches.length === 2 ? addExtrudeFromSketch(selectedSketches[0], selectedSketches[1]) : selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? addExtrudeFromSketch(selectedFeature) : beginFaceExtrude("add")}><ToolbarExtrudeIcon /></Tool>
+              <Tool label={t("bitmapTrace.title")} active={bitmapTraceOpen} onClick={() => setBitmapTraceOpen(true)}><ThemedToolbarImage className="toolbar-command-icon toolbar-user-art-icon" src="/assets/kercad/toolbar-3d/extrude-from-bitmap.svg" alt="" draggable={false} /></Tool>
               <Tool label={selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? t("toolbar.revolveSketch") : t("toolbar.revolve")} active={Boolean(pendingRevolve)} onClick={() => selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? addRevolveFromSketch(selectedFeature) : beginRevolve()}><ToolbarRevolveIcon /></Tool>
               <Tool label={t("operation.sweep")} active={Boolean(pendingSweepPathId)} onClick={beginSweep}><ToolbarSweepIcon /></Tool>
               <Tool label={t("toolbar.shell")} active={Boolean(pendingShell)} onClick={() => beginShell()}><ToolbarShellIcon /></Tool>
@@ -4719,6 +4722,17 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
       </section>
 
       {importOpen && <ImportDesignDialog locale={locale} onClose={() => setImportOpen(false)} onBrowse={() => importRef.current?.click()} onFile={(file) => { setImportOpen(false); void importManagedFile(file); }} />}
+      {bitmapTraceOpen && <BitmapTraceDialog locale={locale} onClose={() => setBitmapTraceOpen(false)} onAccept={(profile) => {
+        let extrusionId = "";
+        const committed = mutate((draft) => {
+          const created = appendProfileAsParametricExtrusion(draft, profile, null);
+          const object = draft.objects.find((candidate) => candidate.id === created.objectId);
+          if (object) object.expanded = true;
+          extrusionId = created.extrusionId;
+        });
+        if (committed) setModelSelection([{ id: extrusionId, kind: "feature" }]);
+        return committed;
+      }} />}
       <PopupPointer open={exportOpen} panel=".kercad-export-panel" trigger='button[data-kercad-popup="export"]' />
       <PopupPointer open={settingsOpen} panel=".kercad-settings-panel" trigger='button[data-kercad-popup="settings"]' />
       <PopupPointer open={workplaneOpen} panel=".kercad-workplane-popover" trigger='button[data-kercad-popup="grid"]' />

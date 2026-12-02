@@ -15,6 +15,11 @@ export function appendSvgProfileAsParametricExtrusion(document: ParametricDocume
   const validation = validateDrawnSketchProfile(profile);
   if (!validation.valid) throw new Error(validation.diagnostics[0]?.message ?? "The SVG does not contain a valid closed profile.");
 
+  const name = svgOperationName(fileName);
+  return appendProfileAsParametricExtrusion(document, profile, selectedObjectId, { name, sketchName: `${name} · Sketch` });
+}
+
+export function appendProfileAsParametricExtrusion(document: ParametricDocument, profile: SketchProfile, selectedObjectId: string | null, names?: { name: string; sketchName: string }) {
   let objectId = selectedObjectId && document.objects.some((object) => object.id === selectedObjectId) ? selectedObjectId : null;
   if (!objectId) {
     objectId = addParametricObject(document, document.workplane.origin);
@@ -23,19 +28,18 @@ export function appendSvgProfileAsParametricExtrusion(document: ParametricDocume
       const placement = objectPlacementForWorkplane(document.workplane);
       object.transform.position = placement.position;
       object.transform.rotation = placement.rotation;
-      object.name = svgOperationName(fileName);
+      if (names) object.name = names.name;
     }
   }
 
-  const name = svgOperationName(fileName);
   const sketch = createDrawnSketchFeature(document.features.filter((feature) => feature.kind === "sketch" && feature.purpose === "user").length + 1, profile);
   sketch.objectId = objectId;
-  sketch.name = `${name} · Sketch`;
+  if (names) sketch.name = names.sketchName;
   sketch.visible = false;
 
   const extrusion = createExtrudeFeature(sketch.id, document.features.filter((feature) => feature.kind === "extrude").length + 1, false);
   extrusion.objectId = objectId;
-  extrusion.name = name;
+  if (names) extrusion.name = names.name;
   extrusion.dependencies = [{ type: "feature", id: sketch.id }];
   document.features.push(sketch, extrusion);
 
