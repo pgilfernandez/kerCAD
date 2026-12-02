@@ -1,9 +1,11 @@
 import { appendProfileAsParametricExtrusion, appendProfileAsParametricSketch } from "@/lib/svgParametricImport";
+import { fitBitmapOutline } from "@/lib/bitmapCurveFit";
 import type { ParametricDocument, ParametricObject } from "@/types/parametric";
 import type { SketchProfile } from "@/types/workplane";
 
 type Point = { x: number; y: number };
 export type BitmapTraceDetails = { speckles: number; smooth: number; optimize: number };
+export const defaultBitmapTraceDetails: BitmapTraceDetails = { speckles: 2, smooth: 1.2, optimize: 0.2 };
 const maxSegments = 1500;
 
 // Each pair joins two edges of a cell, indexed clockwise from its top.
@@ -12,6 +14,14 @@ const cellEdges = [
   [], [[3, 0]], [[0, 1]], [[3, 1]], [[1, 2]], [[3, 0], [1, 2]], [[0, 2]], [[3, 2]],
   [[2, 3]], [[0, 2]], [[0, 1], [2, 3]], [[1, 2]], [[1, 3]], [[0, 1]], [[3, 0]], [],
 ];
+
+const cornerX = [-0.5, 0.5, 0.5, -0.5];
+const cornerY = [-0.5, -0.5, 0.5, 0.5];
+
+function luminance(data: Uint8ClampedArray, offset: number) {
+  const alpha = data[offset + 3] / 255;
+  return (0.2126 * data[offset] + 0.7152 * data[offset + 1] + 0.0722 * data[offset + 2]) * alpha + 255 * (1 - alpha);
+}
 
 export async function sampleTraceImage(dataUrl: string, resolution: number) {
   const image = new Image();
@@ -34,16 +44,35 @@ export function traceBitmap({ data, width, height }: ImageData, threshold: numbe
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const offset = (y * width + x) * 4;
-      const alpha = data[offset + 3] / 255;
-      const grayscale = (0.2126 * data[offset] + 0.7152 * data[offset + 1] + 0.0722 * data[offset + 2]) * alpha + 255 * (1 - alpha);
-      if (alpha > 0 && (invert ? grayscale > threshold : grayscale <= threshold)) mask[(y + 1) * stride + x + 1] = 1;
+      if (!data[offset + 3]) continue;
+      const grayscale = luminance(data, offset);
+      if (invert ? grayscale > threshold : grayscale <= threshold) mask[(y + 1) * stride + x + 1] = 1;
     }
   }
 
   const visited = new Uint8Array(stride * (height + 1));
   const neighbors = [-stride, 1, stride, -1];
-  const edgeX = [0, 0.5, 0, -0.5];
-  const edgeY = [-0.5, 0, 0.5, 0];
+  const crossing = (cell: number, enter: number) => {
+    const x = cell % stride;
+    const y = Math.floor(cell / stride);
+    const exit = (enter + 1) % 4;
+    const from = { x: x + cornerX[enter], y: y + cornerY[enter] };
+    const to = { x: x + cornerX[exit], y: y + cornerY[exit] };
+    let t = 0.5;
+    if (Math.min(from.x, to.x, from.y, to.y) >= 0 && Math.max(from.x, to.x) < width && Math.max(from.y, to.y) < height) {
+      const a = 4 * (Math.floor(from.y) * width + Math.floor(from.x));
+      const b = 4 * (Math.floor(to.y) * width + Math.floor(to.x));
+      const first = luminance(data, a);
+      const second = luminance(data, b);
+      // Gray samples carry information about fractional coverage. Keep the
+      // midpoint for binary images and for padding or transparent cutouts.
+      if (data[a + 3] && data[b + 3] && Math.abs(first - second) > 1e-8 &&
+        (first > 1e-8 && first < 255 - 1e-8 || second > 1e-8 && second < 255 - 1e-8)) {
+        t = Math.max(0.05, Math.min(0.95, (threshold - first) / (second - first)));
+      }
+    }
+    return interpolate(from, to, t);
+  };
   const edgesAt = (cell: number) => cellEdges[mask[cell] | (mask[cell + 1] << 1) | (mask[cell + stride + 1] << 2) | (mask[cell + stride] << 3)];
   const profile: SketchProfile = { points: [], segments: [] };
   const toSketch = ({ x, y }: Point) => ({ x: (x / width - 0.5) * size.width, z: (0.5 - y / height) * size.height });
@@ -61,7 +90,7 @@ export function traceBitmap({ data, width, height }: ImageData, threshold: numbe
         do {
           if (loop.length >= 250_000) return { status: "complex" as const };
           visited[cell] |= 1 << edgeIndex;
-          loop.push({ x: cell % stride + edgeX[enter], y: Math.floor(cell / stride) + edgeY[enter] });
+          loop.push(crossing(cell, enter));
           const edge = edgesAt(cell)[edgeIndex];
           const exit = edge[0] === enter ? edge[1] : edge[0];
           cell += neighbors[exit];
@@ -76,15 +105,22 @@ export function traceBitmap({ data, width, height }: ImageData, threshold: numbe
         const corners = loop.filter((point, i) => {
           const before = loop[(i + loop.length - 1) % loop.length];
           const after = loop[(i + 1) % loop.length];
-          return (point.x - before.x) * (after.y - point.y) !== (point.y - before.y) * (after.x - point.x);
+          return Math.abs((point.x - before.x) * (after.y - point.y) - (point.y - before.y) * (after.x - point.x)) > 1e-8;
         });
-        const outline = optimize ? simplifyOutline(corners, optimize) : corners;
+        // Account for half a pixel of quantization on each axis before
+        // applying the user's tolerance. Tiny loops keep their full detail.
+        const tolerance = Math.SQRT1_2 + optimize;
+        const outline = optimize ? simplifyOutline(corners, corners.length > 8 ? tolerance : optimize) : corners;
         if (profile.points.length + outline.length > maxSegments) return { status: "complex" as const };
         const points: SketchProfile["points"] = [];
         const addPoint = (point: Point, handles?: Pick<SketchProfile["points"][number], "handleIn" | "handleOut">) => {
           points.push({ id: `bitmap-point-${profile.points.length + points.length}`, ...toSketch(point), ...handles });
         };
-        for (let i = 0; i < outline.length; i++) {
+        if (smooth && outline.length > 8) {
+          for (const node of fitBitmapOutline(outline, smooth, tolerance)) {
+            addPoint(node, { handleIn: node.handleIn && toSketch(node.handleIn), handleOut: node.handleOut && toSketch(node.handleOut) });
+          }
+        } else for (let i = 0; i < outline.length; i++) {
           const point = outline[i];
           if (!smooth) { addPoint(point); continue; }
           const before = outline[(i + outline.length - 1) % outline.length];

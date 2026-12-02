@@ -9,7 +9,7 @@ import { PopupPointer } from "@/components/PopupPointer";
 import { updateAutoSmoothNodes } from "@/lib/sketchAutoSmooth";
 import { ToolbarSweepIcon } from "@/components/icons";
 import { ThemedToolbarImage } from "@/components/ThemedToolbarImage";
-import { appendBitmapTrace, sampleTraceImage, type traceBitmap, type BitmapTraceDetails } from "@/lib/bitmapTrace";
+import { appendBitmapTrace, defaultBitmapTraceDetails, sampleTraceImage, type traceBitmap, type BitmapTraceDetails } from "@/lib/bitmapTrace";
 import { sketchOverlayPositions } from "@/lib/sketchOverlayGeometry";
 import { adjacentSweepSketchPair } from "@/lib/sweepInputSelection";
 import { setSphereEllipsoidal, setTorusElliptical, setTubeElliptical } from "@/lib/parametricObjects";
@@ -3964,7 +3964,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
               <Tool label={modelSelection.length === 2 && selectedSketches.length === 2 ? t("operation.loft") : selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? t("toolbar.extrudeSketch") : t("toolbar.extrudeFace")} active={Boolean(pendingFaceExtrude)} onClick={() => modelSelection.length === 2 && selectedSketches.length === 2 ? addExtrudeFromSketch(selectedSketches[0], selectedSketches[1]) : selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? addExtrudeFromSketch(selectedFeature) : beginFaceExtrude("add")}><ToolbarExtrudeIcon /></Tool>
               <Tool label={t("bitmapTrace.title")} enabled={Boolean(bitmapTraceSource)} active={Boolean(bitmapTraceActive)} onClick={() => {
                 if (!bitmapTraceSource) return;
-                setBitmapTrace(bitmapTraceActive ? null : { sourceId: bitmapTraceSource.id, threshold: 128, resolution: 4096, invert: false, height: 0, details: { speckles: 0, smooth: 0, optimize: 0.6 } });
+                setBitmapTrace(bitmapTraceActive ? null : { sourceId: bitmapTraceSource.id, threshold: 128, resolution: 4096, invert: false, height: 0, details: defaultBitmapTraceDetails });
               }}><ThemedToolbarImage className="toolbar-command-icon toolbar-user-art-icon" src="/assets/kercad/toolbar-3d/extrude-from-bitmap.svg" alt="" draggable={false} /></Tool>
               <Tool label={selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? t("toolbar.revolveSketch") : t("toolbar.revolve")} active={Boolean(pendingRevolve)} onClick={() => selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? addRevolveFromSketch(selectedFeature) : beginRevolve()}><ToolbarRevolveIcon /></Tool>
               <Tool label={t("operation.sweep")} active={Boolean(pendingSweepPathId)} onClick={beginSweep}><ToolbarSweepIcon /></Tool>

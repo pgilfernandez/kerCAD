@@ -12,10 +12,16 @@ self.onmessage = ({ data }: MessageEvent<{ pixels: ImageData } | {
     return;
   }
   try {
-    const result = traceBitmap(pixels, ...data.options);
+    const [threshold, invert, size, details] = data.options;
+    let result = traceBitmap(pixels, threshold, invert, size, details);
+    let valid = result.status !== "ready" || validateDrawnSketchProfile(result.profile).valid;
+    if (!valid && (details.smooth || details.optimize)) {
+      result = traceBitmap(pixels, threshold, invert, size, { ...details, smooth: 0, optimize: 0 });
+      valid = result.status !== "ready" || validateDrawnSketchProfile(result.profile).valid;
+    }
     self.postMessage({
       id: data.id,
-      outline: result.status === "ready" && !validateDrawnSketchProfile(result.profile).valid ? { status: "invalid" } : result,
+      outline: valid ? result : { status: "invalid" },
     });
   } catch {
     self.postMessage({ id: data.id, outline: { status: "invalid" } });

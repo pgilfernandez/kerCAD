@@ -1,6 +1,6 @@
 import { Vector3 } from "three";
 import { describe, expect, it } from "vitest";
-import { appendBitmapTrace, traceBitmap } from "@/lib/bitmapTrace";
+import { appendBitmapTrace, defaultBitmapTraceDetails, traceBitmap } from "@/lib/bitmapTrace";
 import { createEmptyDocument, createParametricObject } from "@/lib/parametricDocument";
 import { parametricTransformMatrix } from "@/lib/parametricWorkplane";
 import { validateDrawnSketchProfile } from "@/lib/sketchProfileValidation";
@@ -47,6 +47,50 @@ describe("bitmap tracing", () => {
     if (detail.status !== "ready" || optimized.status !== "ready") throw new Error("Missing bitmap outlines");
     expect(optimized.profile.segments.length).toBeLessThan(detail.profile.segments.length);
     expect(validateDrawnSketchProfile(optimized.profile)).toMatchObject({ valid: true, closedContourCount: 1 });
+  });
+
+  it("fits extended curve spans while retaining the two contours of a ring", () => {
+    const width = 128;
+    const image = bitmap(Array.from({ length: width }, (_, y) => Array.from({ length: width }, (_, x) => {
+      const radius = Math.hypot(x - 63.5, y - 63.5);
+      return radius >= 25 && radius <= 49 ? "#" : ".";
+    }).join("")));
+    const traced = traceBitmap(image, 128, false, size, defaultBitmapTraceDetails);
+    if (traced.status !== "ready") throw new Error("Missing bitmap outlines");
+    const { profile } = traced;
+    expect(validateDrawnSketchProfile(profile)).toMatchObject({ valid: true, closedContourCount: 2 });
+    expect(profile.segments.length).toBeLessThan(32);
+    const points = new Map(profile.points.map((point) => [point.id, point]));
+    expect(profile.segments.some((segment) => {
+      const start = points.get(segment.startId)!;
+      const end = points.get(segment.endId)!;
+      return segment.kind === "bezier" && Math.hypot(start.x - end.x, start.z - end.z) > 7;
+    })).toBe(true);
+  });
+
+  it("fits a long straight edge across the steps of a raster diagonal", () => {
+    const image = bitmap(Array.from({ length: 96 }, (_, y) => {
+      const edge = 12 + Math.round(y * 0.72);
+      return "#".repeat(edge) + ".".repeat(96 - edge);
+    }));
+    const traced = traceBitmap(image, 128, false, size, defaultBitmapTraceDetails);
+    if (traced.status !== "ready") throw new Error("Missing bitmap outlines");
+    const points = new Map(traced.profile.points.map((point) => [point.id, point]));
+    expect(traced.profile.segments.some((segment) => {
+      const start = points.get(segment.startId)!;
+      const end = points.get(segment.endId)!;
+      return segment.kind === "line" && Math.abs(start.x - end.x) > 25 && Math.abs(start.z - end.z) > 35;
+    })).toBe(true);
+  });
+
+  it("uses gray samples to position the contour between pixels", () => {
+    const image = bitmap([".#.", ".#.", ".#."]);
+    for (let offset = 0; offset < image.data.length; offset += 12) image.data.fill(192, offset, offset + 3);
+    const trace = (threshold: number) => traceBitmap(image, threshold, false, { width: 3, height: 3 });
+    const low = trace(64);
+    const high = trace(160);
+    if (low.status !== "ready" || high.status !== "ready") throw new Error("Missing bitmap outlines");
+    expect(Math.min(...high.profile.points.map((point) => point.x))).toBeLessThan(Math.min(...low.profile.points.map((point) => point.x)));
   });
 
   it("places the scaled raster sketch on the source plane with a physical extrusion height", () => {
