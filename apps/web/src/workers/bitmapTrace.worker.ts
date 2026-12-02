@@ -15,7 +15,11 @@ self.onmessage = ({ data }: MessageEvent<{ pixels: ImageData } | {
     const [threshold, invert, size, details] = data.options;
     let result = traceBitmap(pixels, threshold, invert, size, details);
     let valid = result.status !== "ready" || validateDrawnSketchProfile(result.profile).valid;
-    if (!valid && (details.smooth || details.optimize)) {
+    if (!valid && details.smooth) {
+      result = traceBitmap(pixels, threshold, invert, size, { ...details, smooth: 0 });
+      valid = result.status !== "ready" || validateDrawnSketchProfile(result.profile).valid;
+    }
+    if (!valid && details.optimize) {
       result = traceBitmap(pixels, threshold, invert, size, { ...details, smooth: 0, optimize: 0 });
       valid = result.status !== "ready" || validateDrawnSketchProfile(result.profile).valid;
     }

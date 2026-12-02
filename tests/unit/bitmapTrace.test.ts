@@ -83,6 +83,24 @@ describe("bitmap tracing", () => {
     })).toBe(true);
   });
 
+  it("rounds corners after fitting while keeping the fitted straight runs", () => {
+    const image = bitmap(Array.from({ length: 96 }, (_, y) => {
+      const edge = Math.floor(y / 8) % 2 === 0 ? 48 : 72;
+      return "#".repeat(edge) + ".".repeat(96 - edge);
+    }));
+    const trace = (smooth: number) => traceBitmap(image, 128, false, size, { ...defaultBitmapTraceDetails, smooth });
+    const before = trace(0);
+    const after = trace(1.2);
+    const larger = trace(4);
+    if (before.status !== "ready" || after.status !== "ready" || larger.status !== "ready") throw new Error("Missing bitmap outlines");
+    expect(before.profile.segments.length).toBeGreaterThan(8);
+    const curves = after.profile.segments.filter((segment) => segment.kind === "bezier").length;
+    expect(curves).toBeGreaterThan(before.profile.segments.filter((segment) => segment.kind === "bezier").length);
+    expect(after.profile.segments.some((segment) => segment.kind === "line")).toBe(true);
+    expect(larger.profile.points).not.toEqual(after.profile.points);
+    expect(validateDrawnSketchProfile(after.profile)).toMatchObject({ valid: true, closedContourCount: 1 });
+  });
+
   it("uses gray samples to position the contour between pixels", () => {
     const image = bitmap([".#.", ".#.", ".#."]);
     for (let offset = 0; offset < image.data.length; offset += 12) image.data.fill(192, offset, offset + 3);

@@ -73,11 +73,11 @@ function fitSpan(points: Point[], tangents: [Point, Point], tolerance: number, o
   }
 }
 
-export function fitBitmapOutline(outline: Point[], smoothing: number, tolerance: number): BitmapCurveNode[] {
+export function fitBitmapOutline(outline: Point[], tolerance: number): BitmapCurveNode[] {
   const count = outline.length;
   const at = (index: number) => outline[(index + count) % count];
   const sharp = outline.map((point, i) =>
-    dot(direction(at(i - 1), point), direction(point, at(i + 1))) < Math.cos(Math.min(80, 45 * smoothing) * Math.PI / 180));
+    dot(direction(at(i - 1), point), direction(point, at(i + 1))) < Math.cos(54 * Math.PI / 180));
   const breaks = outline.flatMap((_, i) => sharp[i] ? [i] : []);
   // Give long closed curves multiple fitting spans without introducing corners at the joins.
   if (breaks.length < 2) {
@@ -100,4 +100,57 @@ export function fitBitmapOutline(outline: Point[], smoothing: number, tolerance:
     handleOut: span.first,
     handleIn: spans[(i + spans.length - 1) % spans.length].second,
   }));
+}
+
+type Cubic = [Point, Point, Point, Point];
+const mix = (a: Point, b: Point, t: number) => move(a, subtract(b, a), t);
+
+function splitCubic([start, first, second, end]: Cubic, t: number): [Cubic, Cubic] {
+  const a = mix(start, first, t);
+  const b = mix(first, second, t);
+  const c = mix(second, end, t);
+  const d = mix(a, b, t);
+  const e = mix(b, c, t);
+  const point = mix(d, e, t);
+  return [[start, a, d, point], [point, e, c, end]];
+}
+
+export function roundBitmapCorners(nodes: BitmapCurveNode[], radius: number): BitmapCurveNode[] {
+  if (!radius) return nodes;
+  const count = nodes.length;
+  const next = (index: number) => (index + 1) % count;
+  const previous = (index: number) => (index + count - 1) % count;
+  const cuts = nodes.map((node, i) => {
+    const before = nodes[previous(i)];
+    const after = nodes[next(i)];
+    const incoming = direction(node.handleIn ?? before, node);
+    const outgoing = direction(node, node.handleOut ?? after);
+    if (dot(incoming, outgoing) >= Math.cos(Math.PI / 8)) return 0;
+    return Math.min(radius, length(subtract(node, before)) / 4, length(subtract(after, node)) / 4);
+  });
+  if (!cuts.some(Boolean)) return nodes;
+
+  const spans = nodes.map((start, i) => {
+    const end = nodes[next(i)];
+    const chord = length(subtract(end, start));
+    const from = chord ? cuts[i] / chord : 0;
+    const to = chord ? 1 - cuts[next(i)] / chord : 1;
+    const curved = Boolean(start.handleOut || end.handleIn);
+    const cubic: Cubic = [start, start.handleOut ?? mix(start, end, 1 / 3), end.handleIn ?? mix(start, end, 2 / 3), end];
+    const [prefix] = splitCubic(cubic, to);
+    const [, trimmed] = splitCubic(prefix, from / to);
+    return { cubic: trimmed, curved };
+  });
+  return nodes.flatMap((_, i) => {
+    const before = spans[previous(i)];
+    const after = spans[i];
+    const [, , incoming, entry] = before.cubic;
+    const [exit, outgoing] = after.cubic;
+    if (!cuts[i]) return [{ ...exit, handleIn: before.curved ? incoming : undefined, handleOut: after.curved ? outgoing : undefined }];
+    const handleLength = Math.min(cuts[i] * 2 / 3, length(subtract(exit, entry)) / 2);
+    return [
+      { ...entry, handleIn: before.curved ? incoming : undefined, handleOut: move(entry, direction(incoming, entry), handleLength) },
+      { ...exit, handleIn: move(exit, direction(outgoing, exit), handleLength), handleOut: after.curved ? outgoing : undefined },
+    ];
+  });
 }

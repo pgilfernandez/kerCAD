@@ -4392,7 +4392,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
                   onCommit={(resolution) => setBitmapTrace((current) => current && { ...current, resolution })} />
                 {(["speckles", "smooth", "optimize"] as const).map((key) => {
                   const update = (value: number) => setBitmapTrace((current) => current && { ...current, details: { ...current.details, [key]: value } });
-                  return <AdvancedNumberInput key={key} label={t(`bitmapTrace.${key}`)} locale={locale} displayUnit={displayUnit} unit={key === "speckles" ? "px?" : "px"} expressionUnit={key === "speckles" ? "" : "px"} step={key === "speckles" ? 1 : 0.1} round={key === "speckles"} min={0} max={key === "speckles" ? 10000 : 10} value={bitmapTraceActive.details[key]} onPreview={update} onCommit={update} />;
+                  return <AdvancedNumberInput key={key} label={t(`bitmapTrace.${key}`)} locale={locale} displayUnit={displayUnit} unit="px" step={key === "speckles" ? 1 : 0.1} round={key === "speckles"} min={0} max={key === "speckles" ? 10000 : 10} value={bitmapTraceActive.details[key]} onPreview={update} onCommit={update} />;
                 })}
               </div>
               <Tool className="accept" label={t("dashboard.ok.9ce3bd")} enabled={canAcceptBitmapTrace} onClick={acceptBitmapTrace}><Check /></Tool>

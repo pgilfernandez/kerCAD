@@ -1,11 +1,11 @@
 import { appendProfileAsParametricExtrusion, appendProfileAsParametricSketch } from "@/lib/svgParametricImport";
-import { fitBitmapOutline } from "@/lib/bitmapCurveFit";
+import { fitBitmapOutline, roundBitmapCorners } from "@/lib/bitmapCurveFit";
 import type { ParametricDocument, ParametricObject } from "@/types/parametric";
 import type { SketchProfile } from "@/types/workplane";
 
 type Point = { x: number; y: number };
 export type BitmapTraceDetails = { speckles: number; smooth: number; optimize: number };
-export const defaultBitmapTraceDetails: BitmapTraceDetails = { speckles: 2, smooth: 1.2, optimize: 0.2 };
+export const defaultBitmapTraceDetails: BitmapTraceDetails = { speckles: 2, smooth: 1.2, optimize: 0.5 };
 const maxSegments = 1500;
 
 // Each pair joins two edges of a cell, indexed clockwise from its top.
@@ -112,27 +112,15 @@ export function traceBitmap({ data, width, height }: ImageData, threshold: numbe
         const tolerance = Math.SQRT1_2 + optimize;
         const outline = optimize ? simplifyOutline(corners, corners.length > 8 ? tolerance : optimize) : corners;
         if (profile.points.length + outline.length > maxSegments) return { status: "complex" as const };
-        const points: SketchProfile["points"] = [];
-        const addPoint = (point: Point, handles?: Pick<SketchProfile["points"][number], "handleIn" | "handleOut">) => {
-          points.push({ id: `bitmap-point-${profile.points.length + points.length}`, ...toSketch(point), ...handles });
-        };
-        if (smooth && outline.length > 8) {
-          for (const node of fitBitmapOutline(outline, smooth, tolerance)) {
-            addPoint(node, { handleIn: node.handleIn && toSketch(node.handleIn), handleOut: node.handleOut && toSketch(node.handleOut) });
-          }
-        } else for (let i = 0; i < outline.length; i++) {
-          const point = outline[i];
-          if (!smooth) { addPoint(point); continue; }
-          const before = outline[(i + outline.length - 1) % outline.length];
-          const after = outline[(i + 1) % outline.length];
-          const approach = Math.min(0.25, smooth / Math.hypot(before.x - point.x, before.y - point.y));
-          const departure = Math.min(0.25, smooth / Math.hypot(after.x - point.x, after.y - point.y));
-          const entry = interpolate(point, before, approach);
-          const exit = interpolate(point, after, departure);
-          addPoint(entry, { handleOut: toSketch(interpolate(entry, point, 2 / 3)) });
-          addPoint(exit, { handleIn: toSketch(interpolate(exit, point, 2 / 3)) });
-        }
-        if (profile.points.length + points.length > maxSegments) return { status: "complex" as const };
+        const fitted = (smooth || optimize) && outline.length > 8 ? fitBitmapOutline(outline, tolerance) : outline;
+        const rounded = roundBitmapCorners(fitted, smooth);
+        if (profile.points.length + rounded.length > maxSegments) return { status: "complex" as const };
+        const points = rounded.map((node, i) => ({
+          id: `bitmap-point-${profile.points.length + i}`,
+          ...toSketch(node),
+          handleIn: node.handleIn && toSketch(node.handleIn),
+          handleOut: node.handleOut && toSketch(node.handleOut),
+        }));
         for (let i = 0; i < points.length; i++) {
           const point = points[i];
           profile.segments.push({ id: `bitmap-edge-${point.id}`, startId: point.id, endId: points[(i + 1) % points.length].id, kind: point.handleOut ? "bezier" : "line" });
