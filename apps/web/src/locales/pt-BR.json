@@ -1603,7 +1603,7 @@
     "documentation.actualImageSize": "Ver em tamanho real",
     "documentation.fitImage": "Ajustar imagem à janela",
     "bitmapTrace.title": "Vetorizar desenho",
-    "bitmapTrace.threshold": "Limiar (0–1)",
+    "bitmapTrace.threshold": "Limiar",
     "bitmapTrace.resolution": "Resolução do traçado",
     "bitmapTrace.details": "Detalhes do traçado",
     "bitmapTrace.speckles": "Remover manchas",
@@ -2006,7 +2006,7 @@
             {
               "id": "trace-drawing",
               "title": "Vetorizar um desenho",
-              "content": "1. Selecione uma [imagem de referência importada](#reference-images). Na barra 3D, clique em **Vetorizar desenho**, logo à direita de **Extrudar face**.\n2. Ajuste o **Limiar (0–1)** na barra contextual para escolher os tons que serão traçados. Por padrão, a ferramenta traça as áreas escuras. Clique em **Inverter** para traçar as claras. O contorno editável aparece no plano da imagem e mantém sua posição, orientação e escala.\n3. Deixe a **Altura** em **0** e clique em **Está bem** para salvar apenas o esboço. Digite uma altura positiva ou negativa para visualizar a extrusão do lado correspondente do plano. **Está bem** salva o esboço e a extrusão como operações editáveis separadas. Use **Cancelar** ou **Esc** para descartar a prévia.\n\nClique na engrenagem para abrir os **Detalhes do traçado**. A **Resolução do traçado** limita a amostragem no lado mais longo. O valor padrão é **4096 px**, com máximo de **16.384 px**. **Remover manchas** descarta contornos pequenos, **Suavizar cantos** arredonda as junções após o ajuste do contorno e **Otimizar contornos** controla a simplificação do traçado."
+              "content": "1. Selecione uma [imagem de referência importada](#reference-images). Na barra 3D, clique em **Vetorizar desenho**, logo à direita de **Extrudar face**.\n2. Ajuste o **Limiar** na barra contextual para escolher os tons que serão traçados. Por padrão, a ferramenta traça as áreas escuras. Clique em **Inverter** para traçar as claras. O contorno editável aparece no plano da imagem e mantém sua posição, orientação e escala.\n3. Deixe a **Altura** em **0** e clique em **Está bem** para salvar apenas o esboço. Digite uma altura positiva ou negativa para visualizar a extrusão do lado correspondente do plano. **Está bem** salva o esboço e a extrusão como operações editáveis separadas. Use **Cancelar** ou **Esc** para descartar a prévia.\n\nClique na engrenagem para abrir os **Detalhes do traçado**. A **Resolução do traçado** limita a amostragem no lado mais longo. O valor padrão é **4096 px**, com máximo de **16.384 px**. **Remover manchas** descarta contornos pequenos, **Suavizar cantos** arredonda as junções após o ajuste do contorno e **Otimizar contornos** controla a simplificação do traçado."
             }
           ]
         },

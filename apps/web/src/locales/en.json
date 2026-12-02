@@ -1603,7 +1603,7 @@
     "documentation.actualImageSize": "View at actual size",
     "documentation.fitImage": "Fit image to window",
     "bitmapTrace.title": "Trace drawing",
-    "bitmapTrace.threshold": "Threshold (0–1)",
+    "bitmapTrace.threshold": "Threshold",
     "bitmapTrace.resolution": "Trace resolution",
     "bitmapTrace.details": "Trace details",
     "bitmapTrace.speckles": "Suppress speckles",
@@ -2006,7 +2006,7 @@
             {
               "id": "trace-drawing",
               "title": "Trace a drawing",
-              "content": "1. Select an [imported reference image](#reference-images). In the 3D toolbar, select **Trace drawing**, immediately to the right of **Extrude face**.\n2. Adjust **Threshold (0–1)** in the context toolbar to choose which shades are traced. By default, the tool traces darker areas. Use **Invert** to trace lighter areas. The editable outline appears on the image plane and uses the image’s position, orientation and scale.\n3. Leave **Height** at **0** and select **OK** to save only the sketch. Enter a positive or negative height to preview an extrusion on the corresponding side of the image plane. **OK** then saves the sketch and the extrusion as separate editable operations. Use **Cancel** or **Esc** to discard the preview.\n\nOpen the gear menu for **Trace details**. **Trace resolution** controls the maximum number of pixels sampled along the longest side and defaults to **4096 px**, up to **16,384 px**. **Suppress speckles** removes small contours, **Smooth corners** rounds joins after fitting the outline, and **Optimize paths** controls how much the outline is simplified."
+              "content": "1. Select an [imported reference image](#reference-images). In the 3D toolbar, select **Trace drawing**, immediately to the right of **Extrude face**.\n2. Adjust **Threshold** in the context toolbar to choose which shades are traced. By default, the tool traces darker areas. Use **Invert** to trace lighter areas. The editable outline appears on the image plane and uses the image’s position, orientation and scale.\n3. Leave **Height** at **0** and select **OK** to save only the sketch. Enter a positive or negative height to preview an extrusion on the corresponding side of the image plane. **OK** then saves the sketch and the extrusion as separate editable operations. Use **Cancel** or **Esc** to discard the preview.\n\nOpen the gear menu for **Trace details**. **Trace resolution** controls the maximum number of pixels sampled along the longest side and defaults to **4096 px**, up to **16,384 px**. **Suppress speckles** removes small contours, **Smooth corners** rounds joins after fitting the outline, and **Optimize paths** controls how much the outline is simplified."
             }
           ]
         },

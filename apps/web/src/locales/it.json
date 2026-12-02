@@ -1603,7 +1603,7 @@
     "documentation.actualImageSize": "Mostra a dimensione reale",
     "documentation.fitImage": "Adatta l’immagine alla finestra",
     "bitmapTrace.title": "Vettorializza disegno",
-    "bitmapTrace.threshold": "Soglia (0–1)",
+    "bitmapTrace.threshold": "Soglia",
     "bitmapTrace.resolution": "Risoluzione del tracciato",
     "bitmapTrace.details": "Dettagli del tracciato",
     "bitmapTrace.speckles": "Rimuovi le macchie",
@@ -2006,7 +2006,7 @@
             {
               "id": "trace-drawing",
               "title": "Vettorializzare un disegno",
-              "content": "1. Seleziona un’[immagine di riferimento importata](#reference-images). Nella barra 3D, fai clic su **Vettorializza disegno**, subito a destra di **Estrudi faccia**.\n2. Regola la **Soglia (0–1)** nella barra contestuale per scegliere quali toni tracciare. Per impostazione predefinita si tracciano le zone scure. Premi **Inverti** per tracciare quelle chiare. Il contorno modificabile appare sul piano dell’immagine e ne riprende la posizione, l’orientamento e la scala.\n3. Lascia l’**Altezza** a **0** e premi **OK** per salvare solo lo schizzo. Inserisci un’altezza positiva o negativa per visualizzare l’anteprima dell’estrusione sul lato corrispondente del piano. **OK** salva lo schizzo e l’estrusione come operazioni modificabili separatamente. Premi **Annulla** o **Esc** per chiudere l’anteprima.\n\nApri i **Dettagli del tracciato** con il pulsante a ingranaggio. La **Risoluzione del tracciato** limita il campionamento sul lato più lungo. Il valore predefinito è **4096 px**, con un massimo di **16 384 px**. **Rimuovi le macchie** elimina i contorni piccoli, **Smussa gli angoli** arrotonda le giunzioni dopo l’adattamento del contorno e **Ottimizza i contorni** ne regola la semplificazione."
+              "content": "1. Seleziona un’[immagine di riferimento importata](#reference-images). Nella barra 3D, fai clic su **Vettorializza disegno**, subito a destra di **Estrudi faccia**.\n2. Regola la **Soglia** nella barra contestuale per scegliere quali toni tracciare. Per impostazione predefinita si tracciano le zone scure. Premi **Inverti** per tracciare quelle chiare. Il contorno modificabile appare sul piano dell’immagine e ne riprende la posizione, l’orientamento e la scala.\n3. Lascia l’**Altezza** a **0** e premi **OK** per salvare solo lo schizzo. Inserisci un’altezza positiva o negativa per visualizzare l’anteprima dell’estrusione sul lato corrispondente del piano. **OK** salva lo schizzo e l’estrusione come operazioni modificabili separatamente. Premi **Annulla** o **Esc** per chiudere l’anteprima.\n\nApri i **Dettagli del tracciato** con il pulsante a ingranaggio. La **Risoluzione del tracciato** limita il campionamento sul lato più lungo. Il valore predefinito è **4096 px**, con un massimo di **16 384 px**. **Rimuovi le macchie** elimina i contorni piccoli, **Smussa gli angoli** arrotonda le giunzioni dopo l’adattamento del contorno e **Ottimizza i contorni** ne regola la semplificazione."
             }
           ]
         },
