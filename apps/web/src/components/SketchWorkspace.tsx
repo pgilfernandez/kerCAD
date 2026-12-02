@@ -141,6 +141,7 @@ type PointerAction =
   | { kind: "move-point"; pointerId: number; pointId: string; current: { x: number; z: number } }
   | { kind: "move-handle"; pointerId: number; pointId: string; handle: "in" | "out"; current: { x: number; z: number } }
   | { kind: "pan"; pointerId: number; clientX: number; clientY: number }
+  | { kind: "zoom"; pointerId: number; clientX: number; clientY: number; startZoom: number; startPan: { x: number; z: number }; anchor: { x: number; z: number }; dragged: boolean }
   | { kind: "marquee"; pointerId: number; origin: { x: number; z: number }; current: { x: number; z: number } }
   | { kind: "freehand"; pointerId: number; origin: { x: number; z: number }; current: { x: number; z: number }; points: Array<{ x: number; z: number }>; smooth: boolean }
   | { kind: "move-image"; pointerId: number; imageId: string; origin: { x: number; z: number }; current: { x: number; z: number }; start: SketchImage }
@@ -1140,6 +1141,19 @@ export function SketchWorkspace({
   };
 
   const handlePointerMove = (event: ReactPointerEvent<SVGSVGElement>) => {
+    if (pointerAction?.kind === "zoom") {
+      if (event.pointerId !== pointerAction.pointerId) return;
+      const { clientX, clientY, startZoom, startPan, anchor, dragged } = pointerAction;
+      const travelY = clientY - event.clientY;
+      if (!dragged && Math.hypot(event.clientX - clientX, travelY) < 3) return;
+      if (!dragged) setPointerAction({ ...pointerAction, dragged: true });
+      const nextZoom = clamp(startZoom * 1.15 ** (travelY / 50), 0.75, maxZoom);
+      if (nextZoom === zoom) return;
+      const ratio = startZoom / nextZoom;
+      setPan({ x: anchor.x - (anchor.x - startPan.x) * ratio, z: anchor.z - (anchor.z - startPan.z) * ratio });
+      setZoom(nextZoom);
+      return;
+    }
     setCreationRotationLocked(event.shiftKey);
     if (pointerAction?.kind === "pan") {
       const matrix = svgRef.current?.getScreenCTM();
@@ -1176,12 +1190,25 @@ export function SketchWorkspace({
     } else if (point && pointerAction) setPointerAction(pointerAction.kind === "transform-selection" ? { ...pointerAction, current: point, shift: event.shiftKey } : { ...pointerAction, current: point });
   };
 
+  const cancelSketchContextTool = () => {
+    if (annotationTool) {
+      setAnnotationPicks([]);
+      setAnnotationHover(null);
+    } else {
+      if (!["line", "connect", "slot", "arcSlot", "rectangle", "centerRectangle", "roundedRectangle", "ellipse", "polygon"].includes(tool)) return;
+      setPointerAction(null);
+      setHover(null);
+    }
+    onCancelActiveTool?.();
+  };
+
   const finishPointerAction = (event: ReactPointerEvent<SVGSVGElement>) => {
     const action = pointerAction;
     if (!action || action.pointerId !== event.pointerId) return;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
-    if (action.kind === "pan") {
+    if (action.kind === "pan" || action.kind === "zoom") {
       setPointerAction(null);
+      if (action.kind === "zoom" && !action.dragged && Math.hypot(event.clientX - action.clientX, event.clientY - action.clientY) < 3) cancelSketchContextTool();
       return;
     }
     if (action.kind === "transform-selection") {
@@ -1445,11 +1472,20 @@ export function SketchWorkspace({
       <section className="sketch-plate-wrap" aria-label={uiText("ui.sketchworkspace.2d.sketch.plate.da6dc0", {}, locale)}>
         <svg
           ref={svgRef}
-          className={`sketch-plate tool-${tool} ${pointerAction?.kind === "pan" ? "panning" : ""}`}
+          className={`sketch-plate tool-${tool} ${pointerAction?.kind === "pan" ? "panning" : pointerAction?.kind === "zoom" ? "zooming" : ""}`}
           viewBox={`${pan.x - viewWidth / 2} ${-pan.z - viewDepth / 2} ${viewWidth} ${viewDepth}`}
           preserveAspectRatio="none"
           onPointerDown={(event) => { if (selectedAnnotationId) onSelectAnnotation?.(null); handlePlanePointerDown(event); }}
           onPointerDownCapture={(event) => {
+            if (event.button === 2) {
+              const anchor = pointFromEvent(event, false, false);
+              if (!anchor || pointerAction) return;
+              event.preventDefault();
+              event.stopPropagation();
+              event.currentTarget.setPointerCapture(event.pointerId);
+              setPointerAction({ kind: "zoom", pointerId: event.pointerId, clientX: event.clientX, clientY: event.clientY, startZoom: zoom, startPan: pan, anchor, dragged: false });
+              return;
+            }
             if (annotationTool && event.button === 0) {
               const point = pointFromEvent(event, false, true); if (!point) return;
               event.preventDefault(); event.stopPropagation();
@@ -1470,17 +1506,13 @@ export function SketchWorkspace({
             event.currentTarget.setPointerCapture(event.pointerId);
             setPointerAction({ kind: "move-selection", pointerId: event.pointerId, origin, current: origin, selection: selected, entityKind: entity.getAttribute("data-sketch-entity")!, entityId: entity.getAttribute("data-sketch-id")! });
           }}
-          onPointerMove={(event) => { if (annotationTool) { const point = pointFromEvent(event, false, true); if (point) setAnnotationHover({ x: point.x, y: point.z }); } else handlePointerMove(event); }}
+          onPointerMove={(event) => { if (annotationTool && pointerAction?.kind !== "zoom") { const point = pointFromEvent(event, false, true); if (point) setAnnotationHover({ x: point.x, y: point.z }); } else handlePointerMove(event); }}
           onPointerUp={finishPointerAction}
           onPointerCancel={() => setPointerAction(null)}
           onPointerLeave={() => !pointerAction && setHover(null)}
           onContextMenu={(event) => {
-            if (annotationTool) { event.preventDefault(); setAnnotationPicks([]); setAnnotationHover(null); onCancelActiveTool?.(); return; }
-            if (!["line", "connect", "slot", "arcSlot", "rectangle", "centerRectangle", "roundedRectangle", "ellipse", "polygon"].includes(tool)) return;
             event.preventDefault();
-            setPointerAction(null);
-            setHover(null);
-            onCancelActiveTool?.();
+            if (event.button !== 2) cancelSketchContextTool();
           }}
         >
           <g className="sketch-plate-world" transform="scale(1 -1)">

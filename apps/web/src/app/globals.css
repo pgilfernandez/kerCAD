@@ -5590,6 +5590,10 @@ html[data-theme="dark"] .kercad-documentation-page {
   cursor: grabbing;
 }
 
+.sketch-plate.zooming {
+  cursor: ns-resize;
+}
+
 .sketch-reference-axes .reference-axis {
   fill: none;
   stroke-width: 2px;
@@ -5628,7 +5632,7 @@ html[data-theme="dark"] .kercad-documentation-page {
   stroke: var(--accent-shade-168fba);
 }
 
-.sketch-plate.tool-select:not(.panning) {
+.sketch-plate.tool-select:not(.panning, .zooming) {
   cursor: default;
 }
 
