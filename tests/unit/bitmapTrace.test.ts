@@ -73,4 +73,16 @@ describe("bitmap tracing", () => {
     });
     expect(bounds).toEqual([[-40, 10], [13, 20], [30, 45]]);
   });
+
+  it("adds only a visible sketch at zero height", () => {
+    const document = createEmptyDocument();
+    const source = createParametricObject(1, { x: 2, y: 3, z: 4 });
+    source.transform.rotation.x = 45;
+    document.objects.push(source);
+    const traced = traceBitmap(bitmap(["##", "##"]), 128, false, size);
+    if (traced.status !== "ready") throw new Error("Missing bitmap outlines");
+    const id = appendBitmapTrace(document, traced.profile, source, 0);
+    expect(document.features).toMatchObject([{ id, kind: "sketch", visible: true, objectId: document.objects[1].id }]);
+    expect(document.objects[1].transform).toEqual(source.transform);
+  });
 });

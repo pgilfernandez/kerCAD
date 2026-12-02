@@ -19,7 +19,7 @@ export function appendSvgProfileAsParametricExtrusion(document: ParametricDocume
   return appendProfileAsParametricExtrusion(document, profile, selectedObjectId, { name, sketchName: `${name} · Sketch` });
 }
 
-export function appendProfileAsParametricExtrusion(document: ParametricDocument, profile: SketchProfile, selectedObjectId: string | null, names?: { name: string; sketchName: string }) {
+export function appendProfileAsParametricSketch(document: ParametricDocument, profile: SketchProfile, selectedObjectId: string | null, names?: { name: string; sketchName: string }) {
   let objectId = selectedObjectId && document.objects.some((object) => object.id === selectedObjectId) ? selectedObjectId : null;
   if (!objectId) {
     objectId = addParametricObject(document, document.workplane.origin);
@@ -35,13 +35,19 @@ export function appendProfileAsParametricExtrusion(document: ParametricDocument,
   const sketch = createDrawnSketchFeature(document.features.filter((feature) => feature.kind === "sketch" && feature.purpose === "user").length + 1, profile);
   sketch.objectId = objectId;
   if (names) sketch.name = names.sketchName;
+  document.features.push(sketch);
+  return { objectId, sketch };
+}
+
+export function appendProfileAsParametricExtrusion(document: ParametricDocument, profile: SketchProfile, selectedObjectId: string | null, names?: { name: string; sketchName: string }) {
+  const { objectId, sketch } = appendProfileAsParametricSketch(document, profile, selectedObjectId, names);
   sketch.visible = false;
 
   const extrusion = createExtrudeFeature(sketch.id, document.features.filter((feature) => feature.kind === "extrude").length + 1, false);
   extrusion.objectId = objectId;
   if (names) extrusion.name = names.name;
   extrusion.dependencies = [{ type: "feature", id: sketch.id }];
-  document.features.push(sketch, extrusion);
+  document.features.push(extrusion);
 
   return {
     objectId,

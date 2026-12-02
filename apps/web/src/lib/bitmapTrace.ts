@@ -1,4 +1,4 @@
-import { appendProfileAsParametricExtrusion } from "@/lib/svgParametricImport";
+import { appendProfileAsParametricExtrusion, appendProfileAsParametricSketch } from "@/lib/svgParametricImport";
 import type { ParametricDocument, ParametricObject } from "@/types/parametric";
 import type { SketchProfile } from "@/types/workplane";
 
@@ -154,12 +154,15 @@ function simplifyOutline(points: Point[], tolerance: number) {
 }
 
 export function appendBitmapTrace(document: ParametricDocument, profile: SketchProfile, source: ParametricObject, height: number) {
-  const { objectId, extrusionId } = appendProfileAsParametricExtrusion(document, profile, null);
-  const object = document.objects.find((candidate) => candidate.id === objectId)!;
-  const extrusion = document.features.find((candidate) => candidate.id === extrusionId)!;
+  const created = height === 0
+    ? appendProfileAsParametricSketch(document, profile, null)
+    : appendProfileAsParametricExtrusion(document, profile, null);
+  const object = document.objects.find((candidate) => candidate.id === created.objectId)!;
   object.transform.position = { ...source.transform.position };
   object.transform.rotation = { ...source.transform.rotation };
   object.expanded = true;
-  if (extrusion.kind === "extrude") extrusion.distance = height;
-  return extrusionId;
+  if ("sketch" in created) return created.sketch.id;
+  const extrusion = document.features.find((candidate) => candidate.id === created.extrusionId);
+  if (extrusion?.kind === "extrude") extrusion.distance = height;
+  return created.extrusionId;
 }

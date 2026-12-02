@@ -1244,15 +1244,16 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     return () => { active = false; window.clearTimeout(timeout); };
   }, [bitmapBuild]);
   const bitmapContext = bitmapPreview?.request === bitmapBuild?.preview ? bitmapPreview?.context : undefined;
+  const canAcceptBitmapTrace = bitmapOutline?.status === "ready" && (bitmapHeight === 0 || Boolean(bitmapContext));
   const bitmapStatus = bitmapPixels === undefined ? "bitmapTrace.loading" : bitmapPixels === null ? "bitmapTrace.invalidImage"
     : bitmapOutline?.status === "empty" ? "bitmapTrace.empty" : bitmapOutline?.status === "complex" ? "bitmapTrace.complex"
       : bitmapOutline?.status === "invalid" || bitmapContext === null ? "bitmapTrace.invalidProfile" : null;
   const acceptBitmapTrace = () => {
-    if (!bitmapContext || bitmapOutline?.status !== "ready" || !bitmapTraceSource) return;
-    let extrusionId = "";
-    if (mutate((draft) => { extrusionId = appendBitmapTrace(draft, bitmapOutline.profile, bitmapTraceSource, bitmapHeight); })) {
+    if (!canAcceptBitmapTrace || bitmapOutline?.status !== "ready" || !bitmapTraceSource) return;
+    let featureId = "";
+    if (mutate((draft) => { featureId = appendBitmapTrace(draft, bitmapOutline.profile, bitmapTraceSource, bitmapHeight); })) {
       setBitmapTrace(null);
-      setModelSelection([{ id: extrusionId, kind: "feature" }]);
+      setModelSelection([{ id: featureId, kind: "feature" }]);
     }
   };
   const selectedOperationOriginId = modelSelection.length === 1 ? selectedFeature?.kind === "polarPattern" ? selectedFeature.id : selectedTransformOperationId : null;
@@ -4394,7 +4395,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
                   return <AdvancedNumberInput key={key} label={t(`bitmapTrace.${key}`)} locale={locale} displayUnit={displayUnit} unit={key === "speckles" ? "px?" : "px"} expressionUnit={key === "speckles" ? "" : "px"} step={key === "speckles" ? 1 : 0.1} round={key === "speckles"} min={0} max={key === "speckles" ? 10000 : 10} value={bitmapTraceActive.details[key]} onPreview={update} onCommit={update} />;
                 })}
               </div>
-              <Tool className="accept" label={t("dashboard.ok.9ce3bd")} enabled={Boolean(bitmapContext)} onClick={acceptBitmapTrace}><Check /></Tool>
+              <Tool className="accept" label={t("dashboard.ok.9ce3bd")} enabled={canAcceptBitmapTrace} onClick={acceptBitmapTrace}><Check /></Tool>
               <Tool className="cancel" label={t("common.cancel")} onClick={() => setBitmapTrace(null)}><X /></Tool>
             </div>
             {bitmapStatus && <div className="kercad-bitmap-trace-status" role="status">{t(bitmapStatus)}</div>}
