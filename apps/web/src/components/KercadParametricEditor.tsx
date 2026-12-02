@@ -4375,27 +4375,29 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
           contextToolbarVisible={Boolean(bitmapTraceActive || pendingSweepPathId) || editingSection || (pendingFaceExtrude || pendingRevolve || pendingShell ? true : pendingEdgeTreatment
             ? selectedTopologyFaces.length + selectedTopologyEdges.length > 0
             : modelSelection.length > 0 || Boolean(selectedAnnotation))}
-          manipulatorControls={bitmapTraceActive ? <div className="kercad-bitmap-trace-controls" role="group" aria-label={t("bitmapTrace.title")}>
-            <AdvancedNumberInput label={t("bitmapTrace.threshold")} locale={locale} displayUnit={displayUnit} unit="" step={1} round min={0} max={255} value={bitmapTraceActive.threshold}
-              onPreview={(threshold) => setBitmapTrace((current) => current && { ...current, threshold })}
-              onCommit={(threshold) => setBitmapTrace((current) => current && { ...current, threshold })} />
-            <Tool label={t("bitmapTrace.invert")} active={bitmapTraceActive.invert} onClick={() => setBitmapTrace({ ...bitmapTraceActive, invert: !bitmapTraceActive.invert })}><ViewToolbarIcon file="inverse" /></Tool>
-            <AdvancedNumberInput label={t("property.height")} locale={locale} displayUnit={displayUnit} unit="mm" step={Math.max(0.01, snapAmount / 2)} value={bitmapTraceActive.height}
-              onPreview={(height) => setBitmapTrace((current) => current && { ...current, height })}
-              onCommit={(height) => setBitmapTrace((current) => current && { ...current, height })} />
-            <AdvancedNumberInput label={t("bitmapTrace.resolution")} locale={locale} displayUnit={displayUnit} unit="px" step={32} round min={64} max={4096} value={bitmapTraceActive.resolution}
-              onPreview={(resolution) => setBitmapTrace((current) => current && { ...current, resolution })}
-              onCommit={(resolution) => setBitmapTrace((current) => current && { ...current, resolution })} />
-            <button type="button" className="toolbar-icon kercad-bitmap-details-trigger" popoverTarget="kercad-bitmap-details" aria-label={t("bitmapTrace.details")} title={t("bitmapTrace.details")}><Settings /></button>
-            <div id="kercad-bitmap-details" className="kercad-bitmap-details" popover="auto" role="group" aria-label={t("bitmapTrace.details")}>
-              {(["speckles", "smooth", "optimize"] as const).map((key) => {
-                const update = (value: number) => setBitmapTrace((current) => current && { ...current, details: { ...current.details, [key]: value } });
-                return <AdvancedNumberInput key={key} label={t(`bitmapTrace.${key}`)} locale={locale} displayUnit={displayUnit} unit={key === "speckles" ? "px?" : "px"} expressionUnit={key === "speckles" ? "" : "px"} step={key === "speckles" ? 1 : 0.1} round={key === "speckles"} min={0} max={key === "speckles" ? 10000 : 10} value={bitmapTraceActive.details[key]} onPreview={update} onCommit={update} />;
-              })}
+          manipulatorControls={bitmapTraceActive ? <div className="kercad-bitmap-trace-panel" role="group" aria-label={t("bitmapTrace.title")}>
+            <div className="kercad-bitmap-trace-controls">
+              <AdvancedNumberInput label={t("bitmapTrace.threshold")} locale={locale} displayUnit={displayUnit} unit="" step={1} round min={0} max={255} value={bitmapTraceActive.threshold}
+                onPreview={(threshold) => setBitmapTrace((current) => current && { ...current, threshold })}
+                onCommit={(threshold) => setBitmapTrace((current) => current && { ...current, threshold })} />
+              <Tool label={t("bitmapTrace.invert")} active={bitmapTraceActive.invert} onClick={() => setBitmapTrace({ ...bitmapTraceActive, invert: !bitmapTraceActive.invert })}><ViewToolbarIcon file="inverse" /></Tool>
+              <AdvancedNumberInput label={t("property.height")} locale={locale} displayUnit={displayUnit} unit="mm" step={Math.max(0.01, snapAmount / 2)} value={bitmapTraceActive.height}
+                onPreview={(height) => setBitmapTrace((current) => current && { ...current, height })}
+                onCommit={(height) => setBitmapTrace((current) => current && { ...current, height })} />
+              <AdvancedNumberInput label={t("bitmapTrace.resolution")} locale={locale} displayUnit={displayUnit} unit="px" step={32} round min={64} max={4096} value={bitmapTraceActive.resolution}
+                onPreview={(resolution) => setBitmapTrace((current) => current && { ...current, resolution })}
+                onCommit={(resolution) => setBitmapTrace((current) => current && { ...current, resolution })} />
+              <button type="button" className="toolbar-icon kercad-bitmap-details-trigger" popoverTarget="kercad-bitmap-details" aria-label={t("bitmapTrace.details")} title={t("bitmapTrace.details")}><Settings /></button>
+              <div id="kercad-bitmap-details" className="kercad-bitmap-details" popover="auto" role="group" aria-label={t("bitmapTrace.details")}>
+                {(["speckles", "smooth", "optimize"] as const).map((key) => {
+                  const update = (value: number) => setBitmapTrace((current) => current && { ...current, details: { ...current.details, [key]: value } });
+                  return <AdvancedNumberInput key={key} label={t(`bitmapTrace.${key}`)} locale={locale} displayUnit={displayUnit} unit={key === "speckles" ? "px?" : "px"} expressionUnit={key === "speckles" ? "" : "px"} step={key === "speckles" ? 1 : 0.1} round={key === "speckles"} min={0} max={key === "speckles" ? 10000 : 10} value={bitmapTraceActive.details[key]} onPreview={update} onCommit={update} />;
+                })}
+              </div>
+              <Tool className="accept" label={t("dashboard.ok.9ce3bd")} enabled={Boolean(bitmapContext)} onClick={acceptBitmapTrace}><Check /></Tool>
+              <Tool className="cancel" label={t("common.cancel")} onClick={() => setBitmapTrace(null)}><X /></Tool>
             </div>
-            <Tool className="accept" label={t("dashboard.ok.9ce3bd")} enabled={Boolean(bitmapContext)} onClick={acceptBitmapTrace}><Check /></Tool>
-            <Tool className="cancel" label={t("common.cancel")} onClick={() => setBitmapTrace(null)}><X /></Tool>
-            {bitmapStatus && <span className="kercad-bitmap-trace-status" role="status">{t(bitmapStatus)}</span>}
+            {bitmapStatus && <div className="kercad-bitmap-trace-status" role="status">{t(bitmapStatus)}</div>}
           </div> : pendingSweepPathId ? <>
             <span>{t("sweep.selectFace")}</span>
             <Tool label={t("dashboard.cancel.77dfd2")} onClick={beginSweep}><X /></Tool>
