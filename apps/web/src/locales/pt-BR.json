@@ -1970,7 +1970,8 @@
         "android": "Android",
         "ios": "iOS"
       },
-      "home": "Início"
+      "home": "Início",
+      "keychainVideo": "Exemplo: criar um chaveiro no kerCAD"
     },
     "tutorial": {
       "close": "Feche e não apareça novamente",

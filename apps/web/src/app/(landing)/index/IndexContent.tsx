@@ -113,6 +113,9 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
       </article>)}
       </div>
     </div>
+    <div className="about2-container about2-example-video">
+      <video src="/assets/kercad/videos/example_keychain.mp4" aria-label={text.keychainVideo} width={1280} height={720} autoPlay muted loop playsInline controls preload="metadata" />
+    </div>
     <section id="about2-flavors" className="about2-container about2-section">
       <h2 className="about2-section-title"><Markdown options={markdownOptions}>{text.flavorsHeading}</Markdown></h2>
       <div className="about2-flavors">

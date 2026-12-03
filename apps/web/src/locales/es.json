@@ -1970,7 +1970,8 @@
         "android": "Android",
         "ios": "iOS"
       },
-      "home": "Inicio"
+      "home": "Inicio",
+      "keychainVideo": "Ejemplo: diseño de un llavero en kerCAD"
     },
     "tutorial": {
       "close": "Cerrar y no volver a mostrar",

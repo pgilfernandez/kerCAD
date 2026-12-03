@@ -24,6 +24,7 @@
 .about2-hero-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 42px; align-items: center; }
 .about2-hero-copy { text-align: right; color: var(--theme-link); }
 .about2-page h1 { margin: 0; font-size: clamp(34px, 3.8vw, 58px); font-weight: 400; line-height: 1.24; letter-spacing: -.025em; }
+.about2-hero-copy h1 { text-shadow: 3px 5px 10px rgb(0 0 0 / .22); }
 .about2-page h1 span, .about2-page h1 strong { display: block; }
 .about2-hero-copy h1 span { font-size: .95em; }
 .about2-page h1 strong { font-weight: 850; }
@@ -57,6 +58,8 @@
 .about2-intro article:first-child p { text-align: right; }
 .about2-intro article:last-child p { text-align: left; }
 .about2-section { padding-block: 34px 66px; }
+.about2-example-video { margin-block: 36px; border: 1px solid #808080; border-radius: 16px; overflow: hidden; }
+.about2-example-video video { display: block; width: 100%; height: auto; }
 .about2-page h2 { margin: 0 0 34px; font-size: clamp(34px, 4vw, 54px); line-height: 1.2; letter-spacing: -.025em; font-weight: 400; }
 .about2-page h3 { margin: 0 0 20px; font-size: clamp(25px, 2.8vw, 36px); line-height: 1.2; letter-spacing: -.02em; font-weight: 500; }
 .about2-section-title { text-align: center; color: #bd54a3; }
