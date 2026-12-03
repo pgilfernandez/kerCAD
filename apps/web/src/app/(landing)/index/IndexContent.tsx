@@ -21,7 +21,7 @@ const featureColors = [8, 2, 4, 6, 7, 5, 0].map((index) => ACCENT_COLOR_PRESETS[
 const flavorColors = ["#647f2b", "#5476c6", "#c83f46", "#d9843d"];
 const essentialIcons = [BadgeDollarSign, CodeXml, Globe, HardDriveDownload, UserRoundX, ShieldCheck, LockKeyhole];
 const flavorLinks = [
-  "/",
+  "/app",
   "https://github.com/pgilfernandez/kerCAD/tree/main/deploy",
   "https://github.com/pgilfernandez/kerCAD/releases",
 ];
@@ -76,7 +76,7 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
       <nav aria-label={text.navigationLabel}>
         {(["flavors", "features", "community", "stories"] as const).map((id) => <a key={id} href={`#about2-${id}`}>{text[id].title}</a>)}
       </nav>
-      <EditorHeaderActions locale={locale} onLocaleChange={setLocale} onShowLanding={() => { window.location.href = "/"; }} showDocumentation={false} startDesigning compactInformation />
+      <EditorHeaderActions locale={locale} onLocaleChange={setLocale} onShowLanding={() => { window.location.href = "/app"; }} showDocumentation={false} startDesigning compactInformation />
     </header>
 
     <section ref={hero} className="about2-hero" tabIndex={-1}>
@@ -88,7 +88,7 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
           <div className="about2-hero-copy">
             <h1><span>{text.heroLead}</span><span>{text.heroMiddle}</span><strong>{text.heroEnd}</strong></h1>
             <div className="about2-hero-actions">
-              <a className="about2-primary" href={`/?lang=${locale}`}>{text.startProject}</a>
+              <a className="about2-primary" href={`/app?lang=${locale}`}>{text.startProject}</a>
               <a className="about2-secondary" href="#about2-learning">{text.moreInformation}</a>
             </div>
           </div>
@@ -115,16 +115,16 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
           <h3>{item.title}</h3>
           <p>{index === 3 ? null : index === 2 ? item.description.replace(" Linux / macOS / Windows", "") : item.description}
             {index === 2 && <span className="about2-desktop-platforms">
-              <span role="img" aria-label="Linux" title="Linux"><span className="about2-platform-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/tux.svg)" }} /></span>
-              <span role="img" aria-label="macOS" title="macOS"><span className="about2-platform-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/apple.svg)" }} /></span>
-              <span role="img" aria-label="Windows" title="Windows"><span className="about2-platform-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/windows.svg)" }} /></span>
+              <span role="img" aria-label={text.platforms.linux} title={text.platforms.linux}><span className="about2-platform-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/tux.svg)" }} /></span>
+              <span role="img" aria-label={text.platforms.macos} title={text.platforms.macos}><span className="about2-platform-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/apple.svg)" }} /></span>
+              <span role="img" aria-label={text.platforms.windows} title={text.platforms.windows}><span className="about2-platform-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/windows.svg)" }} /></span>
             </span>}
             {index === 3 && <span className="about2-desktop-platforms">
-              <span role="img" aria-label="Android" title="Android"><span className="about2-platform-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/android.svg)" }} /></span>
-              <span role="img" aria-label="iOS" title="iOS"><span className="about2-platform-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/apple.svg)" }} /></span>
+              <span role="img" aria-label={text.platforms.android} title={text.platforms.android}><span className="about2-platform-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/android.svg)" }} /></span>
+              <span role="img" aria-label={text.platforms.ios} title={text.platforms.ios}><span className="about2-platform-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/apple.svg)" }} /></span>
             </span>}
           </p>
-          {index === 0 && <a className="about2-flavor-action about2-flavor-open" href={`/?lang=${locale}`}><ArrowUpRight size={19} aria-hidden="true" />{uiText("common.open", {}, locale)}</a>}
+          {index === 0 && <a className="about2-flavor-action about2-flavor-open" href={`/app?lang=${locale}`}><ArrowUpRight size={19} aria-hidden="true" />{uiText("common.open", {}, locale)}</a>}
           {index === 1 && <a className="about2-flavor-action" href={flavorLinks[index]} target="_blank" rel="noopener noreferrer"><span className="about2-action-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/github.svg)" }} aria-hidden="true" />{uiText("ui.editorheaderactions.github.5442e2", {}, locale)}</a>}
           {index === 2 && <a className="about2-flavor-action" href={flavorLinks[index]} target="_blank" rel="noopener noreferrer"><span className="about2-action-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/download.svg)" }} aria-hidden="true" />{text.download}</a>}
           {index === 3 && <button type="button" className="about2-flavor-action coming-soon" disabled>{text.comingSoon}</button>}

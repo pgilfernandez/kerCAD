@@ -186,7 +186,7 @@ export function AdminPanel({ slug, passwordRequired: initialPasswordRequired }: 
   return <main className="kercad-admin">
     <header className="kercad-dashboard-topbar">
       <strong className="kercad-dashboard-brand"><DashboardBrandLogo /><span>{uiText("ui.page.kercad.c0bf6d", {}, locale)}</span></strong>
-      <EditorHeaderActions locale={locale} onLocaleChange={setLocale} onShowLanding={() => { window.location.href = "/"; }} showDocumentation={false} showDonation startDesigning startDesigningAfterDonation />
+      <EditorHeaderActions locale={locale} onLocaleChange={setLocale} onShowLanding={() => { window.location.href = "/app"; }} showDocumentation={false} showDonation startDesigning startDesigningAfterDonation />
     </header>
     <div className="kercad-admin-content">
     <h1>{uiText("admin.title", {}, locale)}</h1>

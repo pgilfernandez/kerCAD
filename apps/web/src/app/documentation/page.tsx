@@ -215,7 +215,7 @@ export default function DocumentationPage() {
     <header className="kercad-dashboard-topbar">
       <strong className="kercad-dashboard-brand"><DashboardBrandLogo /><span>{uiText("ui.page.kercad.c0bf6d", {}, locale)}</span></strong>
       <h1 className="kercad-documentation-header-title">{uiText("ui.page.documentation.9e9cf3", {}, locale)}</h1>
-      <EditorHeaderActions locale={locale} onLocaleChange={setLocale} onShowLanding={() => { window.location.href = "/"; }} showDocumentation={false} startDesigning />
+      <EditorHeaderActions locale={locale} onLocaleChange={setLocale} onShowLanding={() => { window.location.href = "/app"; }} showDocumentation={false} startDesigning />
     </header>
     <div className="kercad-documentation-layout" data-index-collapsed={indexCollapsed || undefined}>
       <aside className="kercad-documentation-sidebar">

@@ -1,7 +1,7 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 
-const reserved = new Set(["api", "assets", "occt", "documentation", "migrate-local-projects"]);
+const reserved = new Set(["app", "index", "api", "assets", "occt", "documentation", "migrate-local-projects"]);
 
 export function normalizeAdminSlug(value: string) {
   const slug = value.trim().replace(/^\//, "");

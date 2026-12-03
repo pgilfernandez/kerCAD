@@ -9,5 +9,5 @@ export async function openProjectDashboard(page: Page, project?: unknown) {
     localStorage.setItem("kercad.getting-started.v1.dismissed", "true");
     if (stored) localStorage.setItem("kercad.parametric.document.v1", JSON.stringify(stored));
   }, project ?? null);
-  await page.goto("/");
+  await page.goto("/app");
 }

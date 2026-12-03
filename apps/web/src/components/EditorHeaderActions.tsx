@@ -84,7 +84,7 @@ export function EditorHeaderActions({ locale, onLocaleChange, onShowLanding, onL
         </dl>
         <nav className="kercad-about-links" aria-label={t("about.resources")}>
           <a href={`/documentation?lang=${locale}`} target="_blank" rel="noopener noreferrer"><HeaderToolbarIcon file="documentation" />{t("about.documentation")}</a>
-          <a href="/?about=1" target="_blank" rel="noopener noreferrer"><HeaderToolbarIcon file="project-overview" />{t("about.projectOverview")}</a>
+          <a href="/" target="_blank" rel="noopener noreferrer"><HeaderToolbarIcon file="project-overview" />{t("about.projectOverview")}</a>
           {onLaunchTutorial && <button type="button" onClick={() => { setInfoOpen(false); onLaunchTutorial(); }}><HeaderToolbarIcon file="documentation" />{t("about.launchTutorial")}</button>}
           <div className="kercad-about-support-links">
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" title={uiText("ui.editorheaderactions.github.5442e2", {}, locale)}><HeaderToolbarIcon file="github" />{uiText("ui.editorheaderactions.github.5442e2", {}, locale)}</a>

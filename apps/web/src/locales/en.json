@@ -1962,7 +1962,14 @@
       "teachers": "teachers",
       "flavorsHeading": "choose your **flavor**",
       "download": "download",
-      "comingSoon": "coming soon"
+      "comingSoon": "coming soon",
+      "platforms": {
+        "linux": "Linux",
+        "macos": "macOS",
+        "windows": "Windows",
+        "android": "Android",
+        "ios": "iOS"
+      }
     },
     "tutorial": {
       "close": "Close and do not show again",

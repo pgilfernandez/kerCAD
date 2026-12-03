@@ -149,7 +149,7 @@ export default function MigrateLocalProjectsPage() {
         if (!sourceWindow) setStatus(uiText("ui.page.el.navegador.bloqueo.la.ventana.permite.ventanas.28089f"));
         else setStatus(uiText("ui.page.leyendo.la.biblioteca.anterior.6d07b0"));
       }} style={{ marginTop: 20, padding: "10px 16px", border: 0, borderRadius: 7, color: "white", background: "#148eb8", fontWeight: 700, cursor: "pointer" }}>{uiText("ui.page.copiar.proyectos.desde.172.23.7.18.0f1b44")}</button> : null}
-      {finished ? <a href="/" style={{ display: "inline-block", marginTop: 20, padding: "10px 16px", borderRadius: 7, color: "white", background: "#148eb8", textDecoration: "none", fontWeight: 700 }}>{uiText("ui.page.abrir.proyectos.7888af")}</a> : null}
+      {finished ? <a href="/app" style={{ display: "inline-block", marginTop: 20, padding: "10px 16px", borderRadius: 7, color: "white", background: "#148eb8", textDecoration: "none", fontWeight: 700 }}>{uiText("ui.page.abrir.proyectos.7888af")}</a> : null}
     </section>
   </main>;
 }
