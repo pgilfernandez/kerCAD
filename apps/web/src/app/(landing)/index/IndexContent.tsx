@@ -34,6 +34,10 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const scroller = useRef<HTMLElement>(null);
   const hero = useRef<HTMLElement>(null);
+  const scrollToTop = () => {
+    hero.current?.focus({ preventScroll: true });
+    scroller.current?.scrollTo({ top: 0 });
+  };
   useEffect(() => {
     const root = scroller.current;
     if (!root) return;
@@ -72,15 +76,15 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
     <header className="about2-header kercad-dashboard-topbar" data-visible={headerVisible || headerHovered} inert={!headerVisible && !headerHovered}
       onPointerLeave={() => setHeaderHovered(false)}
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeaderHovered(false); }}>
-      <a className="about2-brand kercad-dashboard-brand" href="#" aria-label={text.brand}><DashboardBrandLogo /><span>{text.brand}</span></a>
+      <a className="about2-brand kercad-dashboard-brand" href="#about2-home" aria-label={text.brand} onClick={(event) => { event.preventDefault(); scrollToTop(); }}><DashboardBrandLogo /><span>{text.brand}</span></a>
       <nav aria-label={text.navigationLabel}>
-        <a href="#">{text.home}</a>
+        <a href="#about2-home" onClick={(event) => { event.preventDefault(); scrollToTop(); }}>{text.home}</a>
         {(["flavors", "features", "community", "stories"] as const).map((id) => <a key={id} href={`#about2-${id}`}>{text[id].title}</a>)}
       </nav>
       <EditorHeaderActions locale={locale} onLocaleChange={setLocale} onShowLanding={() => { window.location.href = "/app"; }} showDocumentation={false} startDesigning compactInformation />
     </header>
 
-    <section ref={hero} className="about2-hero" tabIndex={-1}>
+    <section id="about2-home" ref={hero} className="about2-hero" tabIndex={-1}>
       <div className="about2-container">
         <object className="about2-hero-logo" data="/assets/kercad/kercad_logo_hero2.svg" type="image/svg+xml" role="img" aria-label={text.brand} width={330} height={220}>
           <Image src="/assets/kercad/kercad_logo_hero2.svg" alt={text.brand} width={330} height={220} unoptimized />
@@ -178,7 +182,7 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
     </footer>
     {showBackToTop && <button type="button" className="kercad-documentation-control kercad-documentation-back-to-top about2-back-to-top"
       aria-label={uiText("documentation.backToTop", {}, locale)} title={uiText("documentation.backToTop", {}, locale)}
-      onClick={() => { hero.current?.focus({ preventScroll: true }); scroller.current?.scrollTo({ top: 0 }); }}>
+      onClick={scrollToTop}>
       <ArrowUp size={21} aria-hidden="true" />
     </button>}
   </main>;
