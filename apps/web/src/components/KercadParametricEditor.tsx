@@ -2973,7 +2973,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const addPathShape = (kind: "spiral" | "helix") => {
     let featureId = "";
     mutate((draft) => {
-      let object = draft.objects.find((item) => item.id === selectedObjectId && item.visible && !item.locked);
+      let object = draft.objects.find((item) => item.id === selectedObjectId && item.visible && !item.locked && !item.referenceMesh);
       if (!object) {
         const id = addParametricObject(draft, draft.workplane.origin);
         object = draft.objects.find((item) => item.id === id)!;
@@ -3019,7 +3019,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     if (!changed || !completed) return;
     setModelSelection([{ id: completed.extrusionId, kind: "feature" }]);
     setShapesOpen(false);
-    setNotice({ type: "ok", text: selectedObjectId ? t("notice.textAdded") : t("notice.textCreated") });
+    setNotice({ type: "ok", text: completed.objectId === selectedObjectId ? t("notice.textAdded") : t("notice.textCreated") });
   };
 
   const removeSelected = useCallback(() => {

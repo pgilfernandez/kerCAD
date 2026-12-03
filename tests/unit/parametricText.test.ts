@@ -5,6 +5,22 @@ import { updateParametricShapeParameter, viewportSelectionForFeature } from "@/l
 import { validateDrawnSketchProfile } from "@/lib/sketchProfileValidation";
 
 describe("parametric text", () => {
+  it("creates text separately from a selected reference image", () => {
+    const document = createStarterDocument(123);
+    const image = document.objects[0];
+    document.features = [];
+    image.referenceMesh = {
+      sourceName: "reference.png", format: "png",
+      image: { dataUrl: "data:image/png;base64,reference", width: 200, height: 100 },
+      positions: [], normals: [], edges: [], opacity: 1, displayMode: "solid", pickable: true,
+    };
+    const original = structuredClone(image);
+    const result = addParametricText(document, image.id);
+    expect(result.objectId).not.toBe(image.id);
+    expect(document.features.every((feature) => feature.objectId === result.objectId)).toBe(true);
+    expect(image).toEqual(original);
+  });
+
   it.each([
     ["Montserrat", "bold"], ["Ubuntu", "bold-italic"], ["Work Sans", "italic"], ["Lora", "italic"],
     ["Fredoka", "bold"], ["Oswald", "bold"], ["Roboto", "bold-italic"], ["DM Sans", "bold-italic"], ["Lora", "bold-italic"],

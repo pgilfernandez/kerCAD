@@ -312,7 +312,7 @@ export function addPrimitiveToSelection(
 ) {
   let objectId = selectedObjectId;
   let createdObject = false;
-  if (!objectId || !document.objects.some((object) => object.id === objectId)) {
+  if (!objectId || !document.objects.some((object) => object.id === objectId && !object.referenceMesh)) {
     objectId = addParametricObject(document, document.workplane.origin);
     const object = document.objects.find((candidate) => candidate.id === objectId)!;
     const placement = objectPlacementForWorkplane(document.workplane);

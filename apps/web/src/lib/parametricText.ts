@@ -254,7 +254,7 @@ export function updateParametricTextSketch(sketch: SketchFeature, update: Partia
 }
 
 export function addParametricText(document: ParametricDocument, selectedObjectId: string | null) {
-  let objectId = selectedObjectId && document.objects.some((object) => object.id === selectedObjectId) ? selectedObjectId : null;
+  let objectId = selectedObjectId && document.objects.some((object) => object.id === selectedObjectId && !object.referenceMesh) ? selectedObjectId : null;
   if (!objectId) {
     objectId = addParametricObject(document, document.workplane.origin);
     const object = document.objects.find((candidate) => candidate.id === objectId);

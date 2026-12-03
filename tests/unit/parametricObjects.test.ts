@@ -265,6 +265,28 @@ describe("parametric object workflow", () => {
     expect(parametricObjectTree(document).at(-1)?.operations.map((feature) => feature.name)).toEqual(["Box"]);
   });
 
+  it.each(["box", "sphere", "cylinder"] as const)("creates %s in a new object when a reference image is selected", (kind) => {
+    const document = createStarterDocument(123);
+    const imageId = addParametricObject(document);
+    const image = document.objects.find((object) => object.id === imageId)!;
+    image.referenceMesh = {
+      sourceName: "reference.png", format: "png",
+      image: { dataUrl: "data:image/png;base64,reference", width: 200, height: 100 },
+      positions: [], normals: [], edges: [], opacity: 1, displayMode: "solid", pickable: true,
+    };
+    image.transform.position = { x: 80, y: 30, z: 12 };
+    const originalImage = structuredClone(image);
+
+    const result = addPrimitiveToSelection(document, imageId, kind);
+
+    expect(result.createdObject).toBe(true);
+    expect(result.objectId).not.toBe(imageId);
+    expect(document.features.filter((feature) => feature.objectId === imageId)).toEqual([]);
+    expect(document.features.find((feature) => feature.id === result.featureId)?.objectId).toBe(result.objectId);
+    expect(image).toEqual(originalImage);
+    expect(document.objects.find((object) => object.id === result.objectId)?.referenceMesh).toBeUndefined();
+  });
+
   it("reorders selected objects as a stable group", () => {
     const document = createStarterDocument(123);
     const secondId = addParametricObject(document);
