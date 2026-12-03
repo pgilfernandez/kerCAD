@@ -72,7 +72,7 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
     <header className="about2-header kercad-dashboard-topbar" data-visible={headerVisible || headerHovered} inert={!headerVisible && !headerHovered}
       onPointerLeave={() => setHeaderHovered(false)}
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeaderHovered(false); }}>
-      <a className="about2-brand kercad-dashboard-brand" href="/" aria-label={text.brand}><DashboardBrandLogo /><span>{text.brand}</span></a>
+      <a className="about2-brand kercad-dashboard-brand" href="#" aria-label={text.brand}><DashboardBrandLogo /><span>{text.brand}</span></a>
       <nav aria-label={text.navigationLabel}>
         {(["flavors", "features", "community", "stories"] as const).map((id) => <a key={id} href={`#about2-${id}`}>{text[id].title}</a>)}
       </nav>
