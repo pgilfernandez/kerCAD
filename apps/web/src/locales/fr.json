@@ -1971,7 +1971,8 @@
         "ios": "iOS"
       },
       "home": "Accueil",
-      "keychainVideo": "Exemple : concevoir un porte-clés dans kerCAD"
+      "keychainVideo": "Exemple : concevoir un porte-clés dans kerCAD",
+      "quickDemo": "Démo rapide"
     },
     "tutorial": {
       "close": "Fermer et ne plus afficher",

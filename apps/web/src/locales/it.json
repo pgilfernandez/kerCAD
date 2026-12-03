@@ -1971,7 +1971,8 @@
         "ios": "iOS"
       },
       "home": "Home",
-      "keychainVideo": "Esempio: progettare un portachiavi in kerCAD"
+      "keychainVideo": "Esempio: progettare un portachiavi in kerCAD",
+      "quickDemo": "Demo rapida"
     },
     "tutorial": {
       "close": "Chiudi e non mostrare più",

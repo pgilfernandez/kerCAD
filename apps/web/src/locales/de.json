@@ -1971,7 +1971,8 @@
         "ios": "iOS"
       },
       "home": "Startseite",
-      "keychainVideo": "Beispiel: Einen Schlüsselanhänger in kerCAD gestalten"
+      "keychainVideo": "Beispiel: Einen Schlüsselanhänger in kerCAD gestalten",
+      "quickDemo": "Kurze Demo"
     },
     "tutorial": {
       "close": "Schließen und nicht mehr anzeigen",

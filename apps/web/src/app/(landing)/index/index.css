@@ -58,7 +58,9 @@
 .about2-intro article:first-child p { text-align: right; }
 .about2-intro article:last-child p { text-align: left; }
 .about2-section { padding-block: 34px 66px; }
-.about2-example-video { margin-block: 36px; border: 1px solid #808080; border-radius: 16px; overflow: hidden; }
+.about2-demo { margin-block: 36px; }
+.about2-page .about2-demo h2 { color: var(--theme-link); text-align: center; margin-bottom: 24px; }
+.about2-example-video { border: 1px solid #808080; border-radius: 16px; overflow: hidden; }
 .about2-example-video video { display: block; width: 100%; height: auto; }
 .about2-page h2 { margin: 0 0 34px; font-size: clamp(34px, 4vw, 54px); line-height: 1.2; letter-spacing: -.025em; font-weight: 400; }
 .about2-page h3 { margin: 0 0 20px; font-size: clamp(25px, 2.8vw, 36px); line-height: 1.2; letter-spacing: -.02em; font-weight: 500; }

@@ -1971,7 +1971,8 @@
         "ios": "iOS"
       },
       "home": "Inicio",
-      "keychainVideo": "Ejemplo: diseño de un llavero en kerCAD"
+      "keychainVideo": "Ejemplo: diseño de un llavero en kerCAD",
+      "quickDemo": "Demo rápida"
     },
     "tutorial": {
       "close": "Cerrar y no volver a mostrar",

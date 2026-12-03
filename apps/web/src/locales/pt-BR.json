@@ -1971,7 +1971,8 @@
         "ios": "iOS"
       },
       "home": "Início",
-      "keychainVideo": "Exemplo: criar um chaveiro no kerCAD"
+      "keychainVideo": "Exemplo: criar um chaveiro no kerCAD",
+      "quickDemo": "Demonstração rápida"
     },
     "tutorial": {
       "close": "Feche e não apareça novamente",
