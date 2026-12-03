@@ -1624,7 +1624,9 @@
     "bitmapTrace.invalidImage": "Could not read the selected image.",
     "bitmapTrace.empty": "No areas to trace. Adjust the threshold or invert the selection.",
     "bitmapTrace.complex": "The drawing has too much detail. Adjust the threshold or use a simpler image.",
-    "bitmapTrace.invalidProfile": "Could not create a valid profile. Try a different threshold."
+    "bitmapTrace.invalidProfile": "Could not create a valid profile. Try a different threshold.",
+    "challenge.saveProgress": "Save progress",
+    "challenge.saveProgressFailed": "Could not save challenge progress. Please try again."
   },
   "content": {
     "about2": {

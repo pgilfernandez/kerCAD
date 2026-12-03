@@ -1,6 +1,6 @@
 "use client";
 
-import { Camera, ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronUp, Eye, GripHorizontal, ImageDown, ImageUp, PanelLeft, PanelRight, PanelsTopLeft, Pencil, Plus, ScanLine, SeparatorHorizontal, Star, Trash2, X } from "lucide-react";
+import { Camera, ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronUp, Eye, GripHorizontal, ImageDown, ImageUp, PanelLeft, PanelRight, PanelsTopLeft, Pencil, Plus, Save, ScanLine, SeparatorHorizontal, Star, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { KercadChallenge } from "@/lib/challengeLibrary";
 import { uiText } from "@/lib/kercadI18n";
@@ -23,15 +23,24 @@ type Props = {
   onCancel: () => void;
   onCollapse: () => void;
   onSave: (challenge: KercadChallenge) => void;
+  onSaveProgress?: (challenge: KercadChallenge) => Promise<void>;
 };
 
 function nextStepId() {
   return typeof crypto.randomUUID === "function" ? `step-${crypto.randomUUID()}` : `step-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
-export function ChallengeEditor({ challenge, dock, capture, selectionParameters = [], onDockChange, onCapture, onCancel, onCollapse, onSave }: Props) {
+export function ChallengeEditor({ challenge, dock, capture, selectionParameters = [], onDockChange, onCapture, onCancel, onCollapse, onSave, onSaveProgress }: Props) {
   const [draft, setDraft] = useState(() => structuredClone(challenge));
   const [stepIndex, setStepIndex] = useState(0);
+  const [savingProgress, setSavingProgress] = useState(false);
+  const saveProgress = async () => {
+    if (!onSaveProgress || savingProgress) return;
+    setSavingProgress(true);
+    try { await onSaveProgress(structuredClone(draft)); }
+    catch { window.alert(uiText("challenge.saveProgressFailed")); }
+    finally { setSavingProgress(false); }
+  };
   const [imageEdit, setImageEdit] = useState<ImageEdit | null>(null);
   const [editingMetadata, setEditingMetadata] = useState(true);
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
@@ -120,6 +129,7 @@ export function ChallengeEditor({ challenge, dock, capture, selectionParameters 
         <button type="button" className={dock === "right" ? "active" : ""} title={uiText("ui.challengeeditor.dock.right.90a15b")} aria-label={uiText("ui.challengeeditor.dock.right.90a15b")} onClick={() => onDockChange("right")}><PanelRight size={17} /></button>
         <button type="button" title={previewLabel} aria-label={previewLabel} onClick={() => setPreviewIndex(previewIndex === null ? (editingMetadata ? 0 : stepIndex) : null)}>{previewIndex === null ? <Eye size={17} /> : <Pencil size={17} />}</button>
         <button type="button" title={uiText("model.collapse")} aria-label={uiText("model.collapse")} onClick={onCollapse}><ChevronsLeft size={17} /></button>
+        {onSaveProgress && <button className="kercad-challenge-save-progress" type="button" disabled={savingProgress} title={uiText(savingProgress ? "dialog.saving" : "challenge.saveProgress")} aria-label={uiText(savingProgress ? "dialog.saving" : "challenge.saveProgress")} onClick={() => void saveProgress()}><Save size={18} /></button>}
         <button type="button" title={uiText("ui.challengeeditor.cancel.editing.26bbc0")} aria-label={uiText("ui.challengeeditor.cancel.editing.26bbc0")} onClick={onCancel}><X size={18} /></button>
       </nav>
       <div><small>{uiText("ui.challengeeditor.challenge.editor.d33237")}</small><strong>{draft.title || uiText("ui.challengeeditor.untitled.challenge.7def40")}</strong></div>

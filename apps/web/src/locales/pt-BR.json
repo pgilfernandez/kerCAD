@@ -1624,7 +1624,9 @@
     "bitmapTrace.invalidImage": "Não foi possível ler a imagem selecionada.",
     "bitmapTrace.empty": "Nenhuma área para vetorizar. Ajuste o limiar ou inverta a seleção.",
     "bitmapTrace.complex": "O desenho tem detalhes demais. Ajuste o limiar ou use uma imagem mais simples.",
-    "bitmapTrace.invalidProfile": "Não foi possível criar um perfil válido. Tente outro limiar."
+    "bitmapTrace.invalidProfile": "Não foi possível criar um perfil válido. Tente outro limiar.",
+    "challenge.saveProgress": "Salvar progresso",
+    "challenge.saveProgressFailed": "Não foi possível salvar o progresso do desafio. Tente novamente."
   },
   "content": {
     "about2": {

@@ -1624,7 +1624,9 @@
     "bitmapTrace.invalidImage": "Impossibile leggere l’immagine selezionata.",
     "bitmapTrace.empty": "Nessuna area da tracciare. Regola la soglia o inverti la selezione.",
     "bitmapTrace.complex": "Il disegno contiene troppi dettagli. Regola la soglia o usa un’immagine più semplice.",
-    "bitmapTrace.invalidProfile": "Impossibile creare un profilo valido. Prova un’altra soglia."
+    "bitmapTrace.invalidProfile": "Impossibile creare un profilo valido. Prova un’altra soglia.",
+    "challenge.saveProgress": "Salva progressi",
+    "challenge.saveProgressFailed": "Impossibile salvare i progressi della sfida. Riprova."
   },
   "content": {
     "about2": {

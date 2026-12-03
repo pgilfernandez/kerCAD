@@ -9675,6 +9675,8 @@ html[data-theme="dark"] .kercad-dashboard-shell [data-tutorial="dashboard-projec
 .kercad-challenge-progress { align-self: start; color: var(--theme-link); font-size: 13px; font-weight: 850; }
 .kercad-challenge-player > header nav { position: absolute; top: 9px; right: 12px; left: 12px; display: flex; gap: 4px; }
 .kercad-challenge-player > header nav button:last-child { margin-left: auto; }
+.kercad-challenge-author > header nav button.kercad-challenge-save-progress { margin-left: auto; }
+.kercad-challenge-author > header nav .kercad-challenge-save-progress + button:last-child { margin-left: 0; }
 .kercad-challenge-player > header nav button { width: 32px; height: 29px; display: grid; place-items: center; color: var(--theme-dark-link, #587287); background: var(--theme-bg-f4f8fa); border: 1px solid var(--theme-dark-border, #d2dee6); border-radius: 6px; }
 .kercad-challenge-player > header nav button:hover, .kercad-challenge-player > header nav button.active { color: var(--theme-link); background: var(--theme-active); border-color: var(--theme-dark-border, var(--accent-shade-91bdf3)); }
 .kercad-challenge-drag-hint { position: absolute; right: 17px; bottom: 15px; color: var(--theme-dark-link, #9bafbd); pointer-events: none; }

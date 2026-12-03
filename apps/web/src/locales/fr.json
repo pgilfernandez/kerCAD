@@ -1624,7 +1624,9 @@
     "bitmapTrace.invalidImage": "Impossible de lire l’image sélectionnée.",
     "bitmapTrace.empty": "Aucune zone à tracer. Ajustez le seuil ou inversez la sélection.",
     "bitmapTrace.complex": "Le dessin contient trop de détails. Ajustez le seuil ou utilisez une image plus simple.",
-    "bitmapTrace.invalidProfile": "Impossible de créer un profil valide. Essayez un autre seuil."
+    "bitmapTrace.invalidProfile": "Impossible de créer un profil valide. Essayez un autre seuil.",
+    "challenge.saveProgress": "Enregistrer la progression",
+    "challenge.saveProgressFailed": "Impossible d’enregistrer la progression du défi. Réessaie."
   },
   "content": {
     "about2": {

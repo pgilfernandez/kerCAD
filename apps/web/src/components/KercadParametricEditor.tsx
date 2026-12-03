@@ -328,10 +328,11 @@ type KercadParametricEditorProps = {
   challenge?: KercadChallenge | null;
   challengeEditor?: KercadChallenge | null;
   onSaveChallenge?: (challenge: KercadChallenge, document: ParametricDocument) => void;
+  onSaveChallengeProgress?: (challenge: KercadChallenge, document: ParametricDocument) => Promise<void>;
   onCancelChallengeEdit?: () => void;
 };
 
-export function KercadParametricEditor({ initialProject, sharedFileName, onSaveShared, onProjectChange, onProjectThumbnail, onExitToProjects, challenge, challengeEditor, onSaveChallenge, onCancelChallengeEdit }: KercadParametricEditorProps = {}) {
+export function KercadParametricEditor({ initialProject, sharedFileName, onSaveShared, onProjectChange, onProjectThumbnail, onExitToProjects, challenge, challengeEditor, onSaveChallenge, onSaveChallengeProgress, onCancelChallengeEdit }: KercadParametricEditorProps = {}) {
   const reportedOpen = useRef(false);
   useEffect(() => {
     if (reportedOpen.current) return;
@@ -4737,6 +4738,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
           }}
           onCancel={() => onCancelChallengeEdit?.()}
           onCollapse={() => setChallengeOpen(false)}
+          onSaveProgress={onSaveChallengeProgress ? (edited) => onSaveChallengeProgress(edited, structuredClone(latestDocumentRef.current)) : undefined}
           onSave={(edited) => onSaveChallenge?.(edited, structuredClone(latestDocumentRef.current))}
         /></div> : null}
         {challenge && !sketchSession ? <div style={{ display: challengeOpen ? "contents" : "none" }}><ChallengePlayer challenge={challenge} dock={challengeDock} onDockChange={setChallengeDock} onClose={() => setChallengeOpen(false)} /></div> : null}

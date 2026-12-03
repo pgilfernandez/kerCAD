@@ -1624,7 +1624,9 @@
     "bitmapTrace.invalidImage": "No se pudo leer la imagen seleccionada.",
     "bitmapTrace.empty": "No hay zonas para trazar. Ajusta el umbral o invierte la selección.",
     "bitmapTrace.complex": "El dibujo tiene demasiado detalle. Ajusta el umbral o usa una imagen más sencilla.",
-    "bitmapTrace.invalidProfile": "No se pudo crear un perfil válido. Prueba otro umbral."
+    "bitmapTrace.invalidProfile": "No se pudo crear un perfil válido. Prueba otro umbral.",
+    "challenge.saveProgress": "Guardar progreso",
+    "challenge.saveProgressFailed": "No se ha podido guardar el progreso del reto. Inténtalo de nuevo."
   },
   "content": {
     "about2": {

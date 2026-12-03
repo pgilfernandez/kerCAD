@@ -1624,7 +1624,9 @@
     "bitmapTrace.invalidImage": "Das ausgewählte Bild konnte nicht gelesen werden.",
     "bitmapTrace.empty": "Keine Bereiche zum Nachzeichnen. Passe den Schwellenwert an oder invertiere die Auswahl.",
     "bitmapTrace.complex": "Die Zeichnung enthält zu viele Details. Passe den Schwellenwert an oder verwende ein einfacheres Bild.",
-    "bitmapTrace.invalidProfile": "Es konnte kein gültiges Profil erstellt werden. Versuche einen anderen Schwellenwert."
+    "bitmapTrace.invalidProfile": "Es konnte kein gültiges Profil erstellt werden. Versuche einen anderen Schwellenwert.",
+    "challenge.saveProgress": "Fortschritt speichern",
+    "challenge.saveProgressFailed": "Der Fortschritt der Aufgabe konnte nicht gespeichert werden. Bitte versuche es erneut."
   },
   "content": {
     "about2": {
