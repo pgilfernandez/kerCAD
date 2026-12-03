@@ -3,6 +3,14 @@
   "name": "Português",
   "direction": "ltr",
   "messages": {
+    "about2.openProjects": "Abrir projetos",
+    "about2.formTitle": "Adicione sua escola",
+    "about2.formRecipient": "Para info@kercad.org",
+    "about2.formEmail": "Seu email",
+    "about2.formSubject": "Assunto",
+    "about2.formBody": "Mensagem",
+    "about2.formPending": "O envio estará disponível mais adiante. As solicitações serão analisadas antes da publicação.",
+    "about2.formSend": "Enviar",
     "text.fontStyle.light": "Luz",
     "text.fontStyle.regular": "Regular",
     "text.fontStyle": "Estilo",
@@ -1619,6 +1627,343 @@
     "bitmapTrace.invalidProfile": "Não foi possível criar um perfil válido. Tente outro limiar."
   },
   "content": {
+    "about2": {
+      "brand": "kerCAD",
+      "tagline": "A melhor forma de aprender CAD",
+      "essentials": "gratuito, open-source, online, sem instalação, sem cadastro, seguro, privado",
+      "intro": [
+        "Se você é aluno: a forma mais **amigável e confortável** de aprender como funciona um ambiente CAD paramétrico.",
+        "se você é professor: a melhor forma de mostrar aos seus alunos como funciona o **design 3D paramétrico** com desafios, sem complicações, e imprimi-los na sua **impressora 3D** favorita."
+      ],
+      "navigationLabel": "Se??es da p?gina",
+      "flavors": {
+        "title": "Versões",
+        "items": [
+          {
+            "title": "online",
+            "description": "sem instalações ou esperas, comece agora mesmo"
+          },
+          {
+            "title": "servidor privado",
+            "description": "instale uma instância do kerCAD na sua rede local ou instituição e adapte às suas necessidades"
+          },
+          {
+            "title": "computador",
+            "description": "máxima privacidade e sem conexão à internet. Linux / macOS / Windows"
+          },
+          {
+            "title": "celular",
+            "description": "Android / iOS"
+          }
+        ]
+      },
+      "features": {
+        "title": "Funcionalidades",
+        "items": [
+          {
+            "title": "design 3D paramétrico",
+            "description": "uma hierarquia de etapas cria sólidos com parâmetros editáveis em qualquer fase do projeto",
+            "id": "parametric",
+            "image": "/assets/kercad/index/model.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "adicionar/furo/comum",
+            "description": "crie projetos complexos a partir de formas básicas",
+            "id": "solid-modes",
+            "image": "/assets/kercad/index/model.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "manipulador de parâmetros",
+            "description": "edite os principais parâmetros das operações sem abrir o painel lateral",
+            "id": "parameters",
+            "image": "/assets/kercad/index/manipulator-parameters.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "manipulador de deslocamento",
+            "description": "faça ajustes precisos nos eixos de coordenadas relativos ao objeto",
+            "id": "translation",
+            "image": "/assets/kercad/index/manipulator-position.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "manipulador de rotação",
+            "description": "faça rotações precisas nos eixos de coordenadas relativos ao objeto",
+            "id": "rotation",
+            "image": "/assets/kercad/index/manipulator-rotation.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "manipulador de escala",
+            "description": "mais liberdade para deformar o objeto ou a operação",
+            "id": "scale",
+            "image": "/assets/kercad/index/manipulator-scale.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "peças paramétricas",
+            "description": "de um simples cubo a cunhas e tubos, até sólidos platônicos ou texto 3D",
+            "id": "primitives",
+            "image": "/assets/kercad/index/primitives.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "chanfro/arredondamento",
+            "description": "suavize as arestas vivas com um chanfro ou arredondamento",
+            "id": "fillet",
+            "image": "/assets/kercad/index/fillet.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "extrusão linear",
+            "description": "extrude um esboço ou uma face de uma geometria existente e edite também o ângulo de extrusão",
+            "id": "extrusion",
+            "image": "/assets/kercad/index/extrusion.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "extrusão de imagens bitmap",
+            "description": "transforme sua imagem `jpg` ou `png` em um projeto 3D em uma única etapa",
+            "id": "bitmap",
+            "image": "/assets/kercad/index/bitmap.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "revolução",
+            "description": "extrusão radial ao redor de um eixo personalizado",
+            "id": "revolve",
+            "image": "/assets/kercad/index/revolve.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "extrusão seguindo um caminho",
+            "description": "para formas complexas (tubos, cabos, molas, ...), use um esboço 2D para o caminho e uma face ou outro esboço para o perfil",
+            "id": "sweep",
+            "image": "/assets/kercad/index/sweep.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "esvaziamento",
+            "description": "crie cavidades de forma rápida e simples",
+            "id": "shell",
+            "image": "/assets/kercad/index/shell.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "simetria",
+            "description": "copie ou espelhe seu projeto",
+            "id": "mirror",
+            "image": "/assets/kercad/index/mirror.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "matrizes lineares/polares",
+            "description": "crie cópias lineares ou radiais de uma operação ou objeto inteiro, escolhendo a quantidade",
+            "id": "patterns",
+            "image": "/assets/kercad/index/patterns.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "booleanas",
+            "description": "para ajustes e configurações complexas entre objetos diferentes",
+            "id": "booleans",
+            "image": "/assets/kercad/index/shell.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "vista de seção",
+            "description": "veja melhor o interior dos seus projetos sem alterá-los",
+            "id": "section",
+            "image": "/assets/kercad/index/section.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "planos de trabalho",
+            "description": "adicione geometria mais rapidamente em posições e ângulos diferentes da origem",
+            "id": "workplane",
+            "image": "/assets/kercad/index/workplane.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "alinhamento de peças",
+            "description": "mova seus objetos com precisão em relação aos demais",
+            "id": "alignment",
+            "image": "/assets/kercad/index/alignment.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "reposicionar a origem dos objetos",
+            "description": "modifique a origem de coordenadas do objeto sem alterar todas as operações já criadas",
+            "id": "origin",
+            "image": "/assets/kercad/index/origin.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "anotações",
+            "description": "adicione indicações visuais no espaço 3D para professores ou alunos",
+            "id": "annotations",
+            "image": "/assets/kercad/index/annotations.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "esboços 2D",
+            "description": "desenhe em um ambiente vetorial bidimensional para criar formas ou caminhos e extrudar depois",
+            "id": "sketch",
+            "image": "/assets/kercad/index/sketch.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "ferramentas para desenhar e editar traçados vetoriais e seus nós",
+            "description": "",
+            "id": "nodes",
+            "image": "/assets/kercad/index/nodes.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "importação de imagens vetoriais SVG nos esboços 2D",
+            "description": "",
+            "id": "svg",
+            "image": "/assets/kercad/index/sketch.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "restrições",
+            "description": "adicione restrições aos esboços 2D para criar desenho técnico",
+            "id": "constraints",
+            "image": "/assets/kercad/index/sketch.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "desafios / tutoriais",
+            "description": "ideais para aprender passo a passo ou para professores que querem ensinar com seus próprios exercícios.",
+            "id": "tutorials",
+            "image": "/assets/kercad/documentation/challenge-player.webp",
+            "width": 1150,
+            "height": 660
+          },
+          {
+            "title": "gestão de projetos",
+            "description": "crie, edite, duplique ou exclua sua coleção de projetos de forma rápida e simples",
+            "id": "projects",
+            "image": "/assets/kercad/documentation/projects.webp",
+            "width": 860,
+            "height": 465
+          },
+          {
+            "title": "gestão de desafios",
+            "description": "crie, edite, duplique, execute ou exclua sua coleção de desafios ou tutoriais",
+            "id": "challenges",
+            "image": "/assets/kercad/documentation/challenge.webp",
+            "width": 1150,
+            "height": 792
+          },
+          {
+            "title": "importar",
+            "description": "um projeto kerCAD antigo, imagem, SVG, STEP ou STL",
+            "id": "import",
+            "image": "/assets/kercad/index/import.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "exportar",
+            "description": "seu projeto em formato kerCAD, STEP ou STL com controle da resolução de exportação",
+            "id": "export",
+            "image": "/assets/kercad/index/export.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "temas",
+            "description": "escolha modo claro/escuro e uma cor de destaque personalizada para criar seu próprio tema",
+            "id": "themes",
+            "image": "/assets/kercad/index/themes.webp",
+            "width": 1280,
+            "height": 850
+          },
+          {
+            "title": "idioma",
+            "description": "escolha entre os disponíveis ou proponha adicionar o seu preferido",
+            "id": "language",
+            "image": "/assets/kercad/index/themes.webp",
+            "width": 1280,
+            "height": 850
+          }
+        ]
+      },
+      "more": {
+        "title": "Tudo isso parece pouco?",
+        "items": [
+          {
+            "name": "FreeCAD",
+            "description": "Então você já é um **designer 3D avançado** e talvez prefira outra ferramenta mais avançada, também **baseada em sólidos paramétricos**:",
+            "domain": "www.freecad.org",
+            "href": "https://www.freecad.org/",
+            "logo": "/assets/kercad/index/freecad_logo.svg"
+          },
+          {
+            "name": "Blender",
+            "description": "Também recomendo esta ferramenta, **baseada em malhas** em vez de sólidos paramétricos, uma excelente ferramenta 3D:",
+            "domain": "www.blender.org",
+            "href": "https://www.blender.org/",
+            "logo": "/assets/kercad/index/blender_logo.svg"
+          }
+        ]
+      },
+      "community": {
+        "title": "Comunidade",
+        "description": "Escolas que já usam kerCAD",
+        "join": "adicione a sua",
+        "institutions": [
+          {
+            "name": "IES Reino Aftasí",
+            "location": "Badajoz, Espanha",
+            "logo": "/assets/kercad/index/schools/01_reino_aftasi.svg"
+          }
+        ]
+      },
+      "stories": {
+        "title": "Vivências",
+        "description": "Conte suas experiências reais em sala de aula, projetos de alunos e ideias de professores."
+      },
+      "heroLead": "simplesmente",
+      "heroMiddle": "a melhor forma de",
+      "heroEnd": "aprender CAD",
+      "startProject": "iniciar projeto",
+      "moreInformation": "+ informações",
+      "students": "alunos",
+      "teachers": "professores",
+      "flavorsHeading": "escolha sua **versão**",
+      "download": "baixar",
+      "comingSoon": "em breve"
+    },
     "tutorial": {
       "close": "Feche e não apareça novamente",
       "previous": "Anterior",

@@ -6,7 +6,7 @@ import { kercadTranslate, type KercadLocale } from "@/lib/kercadI18n";
 import { reportUsage } from "@/lib/usageMetrics";
 import "./donationPopup.css";
 
-const options = [
+export const donationOptions = [
   { name: "GitHub", event: "donateGithub", url: "https://github.com/sponsors/pgilfernandez" },
   { name: "PayPal", event: "donatePaypal", url: "https://www.paypal.com/donate?hosted_button_id=6N7UZHDQW3J6A" },
 ] as const;
@@ -64,7 +64,7 @@ export function DonationPopupProvider({ children }: { children: ReactNode }) {
   } }}>
     {children}
     {popup && createPortal(<section ref={ref} role="dialog" aria-label={kercadTranslate(popup.locale, "about.donate")} className={`kercad-donation-dialog${position.above ? " above" : ""}`} style={{ top: position.top, left: position.left, "--donation-pointer": `${position.pointer}px` } as CSSProperties}>
-      {options.map(({ name, event, url }) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" onClick={() => { void reportUsage(event); setPopup(null); popup.anchor.focus(); }}>{name}</a>)}
+      {donationOptions.map(({ name, event, url }) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" onClick={() => { void reportUsage(event); setPopup(null); popup.anchor.focus(); }}>{name}</a>)}
     </section>, document.body)}
   </DonationContext.Provider>;
 }
