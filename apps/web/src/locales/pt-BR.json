@@ -1969,7 +1969,8 @@
         "windows": "Windows",
         "android": "Android",
         "ios": "iOS"
-      }
+      },
+      "home": "Início"
     },
     "tutorial": {
       "close": "Feche e não apareça novamente",

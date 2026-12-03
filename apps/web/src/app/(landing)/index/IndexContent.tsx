@@ -74,6 +74,7 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeaderHovered(false); }}>
       <a className="about2-brand kercad-dashboard-brand" href="#" aria-label={text.brand}><DashboardBrandLogo /><span>{text.brand}</span></a>
       <nav aria-label={text.navigationLabel}>
+        <a href="#">{text.home}</a>
         {(["flavors", "features", "community", "stories"] as const).map((id) => <a key={id} href={`#about2-${id}`}>{text[id].title}</a>)}
       </nav>
       <EditorHeaderActions locale={locale} onLocaleChange={setLocale} onShowLanding={() => { window.location.href = "/app"; }} showDocumentation={false} startDesigning compactInformation />
