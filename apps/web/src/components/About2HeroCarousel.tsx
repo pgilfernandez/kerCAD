@@ -35,7 +35,7 @@ export function About2HeroCarousel({ images, alt }: { images: string[]; alt: str
 
   if (!images.length) return null;
   return <div className="about2-hero-carousel" data-advanced={index > 0} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-    {index > 0 && <Image key={`previous-${index}`} className="about2-hero-slide previous" src={images[(current - 1 + images.length) % images.length]} alt="" aria-hidden="true" width={1242} height={850} unoptimized />}
-    <Image key={images[current]} className="about2-hero-slide current" src={images[current]} alt={alt} width={1242} height={850} priority unoptimized />
+    {index > 0 && <Image key={`previous-${index}`} className="about2-hero-slide previous" src={images[(current - 1 + images.length) % images.length]} alt="" aria-hidden="true" width={1600} height={900} unoptimized />}
+    <Image key={images[current]} className="about2-hero-slide current" src={images[current]} alt={alt} width={1600} height={900} priority unoptimized />
   </div>;
 }
