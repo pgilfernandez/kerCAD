@@ -1,5 +1,6 @@
 "use client";
 
+import { referenceImageMaterial } from "@/lib/referenceImageMaterial";
 import { closestScreenHandleHit } from "@/lib/parameterHandlePicking";
 import { sketchOverlayPositions } from "@/lib/sketchOverlayGeometry";
 import { platonicPolyhedron, platonicDimensions, type PlatonicType } from "@/lib/platonicSolids";
@@ -3909,7 +3910,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
         body.material.dispose();
         const texture = new THREE.TextureLoader().load(item.reference.image.dataUrl, () => invalidateRef.current());
         texture.colorSpace = THREE.SRGBColorSpace;
-        body.material = new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide, transparent: true, opacity: item.reference.opacity, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+        body.material = referenceImageMaterial(texture, item.reference.opacity);
       }
       body.raycast = acceleratedRaycast;
       body.castShadow = shadingMode !== "noShadows";
