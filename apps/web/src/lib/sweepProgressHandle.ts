@@ -1,10 +1,10 @@
 import * as THREE from "three";
 import type { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { pointAtPathProgress, type SweepPathPoint } from "@/lib/sweepProgress";
+import { pointAtPathProgress, snapSweepProgress, type SweepPathPoint } from "@/lib/sweepProgress";
 import { PARAMETER_HANDLE_RENDER_ORDER } from "@/lib/viewportRenderOrder";
 
 export function attachSweepProgressHandle(model: THREE.Group, camera: THREE.Camera, canvas: HTMLCanvasElement, controls: OrbitControls,
-  points: SweepPathPoint[], value: number, invalidate: () => void, preview: (value: number | null) => void, commit: (value: number) => void) {
+  points: SweepPathPoint[], value: number, snapping: boolean, invalidate: () => void, preview: (value: number | null) => void, commit: (value: number) => void) {
   const layer = new THREE.Group();
   layer.userData.viewportOverlay = true;
   const icon = document.createElement("canvas"); icon.width = icon.height = 64;
@@ -66,7 +66,7 @@ export function attachSweepProgressHandle(model: THREE.Group, camera: THREE.Came
       }
       walked += lengths[index];
     }
-    progress = Math.round(bestProgress * 10) / 10;
+    progress = snapSweepProgress(bestProgress, snapping);
     update(); preview(progress); invalidate();
   };
   const finish = (event: PointerEvent) => {

@@ -1,8 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { createDrawnSketchFeature, createEmptyDocument, createSketchFeature, createExtrudeFeature, createParametricObject, normalizeParametricDocument } from "@/lib/parametricDocument";
-import { normalizeSweepProgress, pointAtPathProgress, sweepSketchPoints, sweepWorldPath } from "@/lib/sweepProgress";
+import { normalizeSweepProgress, pointAtPathProgress, snapSweepProgress, sweepSketchPoints, sweepWorldPath } from "@/lib/sweepProgress";
 
 describe("sweep progress", () => {
+  it("snaps handle movement to whole percentages only when snapping is enabled", () => {
+    expect(snapSweepProgress(37.46, true)).toBe(37);
+    expect(snapSweepProgress(37.56, true)).toBe(38);
+    expect(snapSweepProgress(37.46, false)).toBe(37.5);
+    expect(snapSweepProgress(-1.4, true)).toBe(0);
+    expect(snapSweepProgress(101.4, false)).toBe(100);
+  });
   it("keeps legacy sweeps complete and clamps stored percentages", () => {
     expect(normalizeSweepProgress(undefined)).toBe(100);
     expect(normalizeSweepProgress(NaN)).toBe(100);

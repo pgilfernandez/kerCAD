@@ -4644,12 +4644,12 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
   useEffect(() => {
     const model = modelRef.current, camera = cameraRef.current, controls = controlsRef.current, canvas = rendererRef.current?.domElement;
     if (!sweepFeature || !parameterHandlesVisible || sweepPath.length < 2 || !model || !camera || !controls || !canvas) return;
-    const handle = attachSweepProgressHandle(model, camera, canvas, controls, sweepPath, sweepFeature.pathProgress ?? 100,
+    const handle = attachSweepProgressHandle(model, camera, canvas, controls, sweepPath, sweepFeature.pathProgress ?? 100, workplane.snapToGrid,
       () => invalidateRef.current(), setSweepProgressPreview,
       (pathProgress) => sweepProgressCommitRef.current?.(sweepFeature.id, { pathProgress }));
     sweepProgressHandleRef.current = handle;
     return () => { if (sweepProgressHandleRef.current === handle) sweepProgressHandleRef.current = null; handle.dispose(); };
-  }, [sweepFeature, sweepPath, parameterHandlesVisible, projection, renderQuality, shadingMode]);
+  }, [sweepFeature, sweepPath, parameterHandlesVisible, workplane.snapToGrid, projection, renderQuality, shadingMode]);
 
   const faceExtrudeControls = faceExtrudeDraft ?? faceExtrudeHandle;
   const straightSketchExtrude = floatingFeature?.kind === "extrude" && !floatingFeature.endSketchId && !floatingFeature.pathSketchId && selection?.shapeParameters?.shape !== "text" ? floatingFeature : null;

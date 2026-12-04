@@ -4,6 +4,7 @@ import { generatedPathPoints } from "@/lib/parametricPaths";
 import { parametricTransformMatrix } from "@/lib/parametricWorkplane";
 
 export const normalizeSweepProgress = (value: number | undefined) => Number.isFinite(value) ? Math.min(100, Math.max(0, value!)) : 100;
+export const snapSweepProgress = (value: number, snapping: boolean) => normalizeSweepProgress(snapping ? Math.round(value) : Math.round(value * 10) / 10);
 export type SweepPathPoint = ParametricVector3 & { pathDistance?: number };
 
 export function pointAtPathProgress(points: SweepPathPoint[], progress: number) {
