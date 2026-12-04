@@ -4,7 +4,8 @@ import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, us
 import * as THREE from "three";
 import { closestScreenHandleHit } from "@/lib/parameterHandlePicking";
 import { displayUnitLabel, formatDisplayLength, type ParametricDisplayUnit } from "@/lib/parametricUnits";
-import { AdvancedNumberInput } from "@/components/AdvancedNumberFields";
+import { parseParameterHandleValue, type ParameterHandleUnit } from "@/lib/parameterHandleValue";
+import { validateNumericExpression } from "@/lib/numericExpression";
 import { formatViewportDimension } from "@/lib/viewportGeometry";
 import "./parameterHandleLabels.css";
 
@@ -15,7 +16,7 @@ export type ParameterHandleLabel = {
   name: string;
   value: number;
   color: "x" | "y" | "z" | "other";
-  unit: "length" | "angle" | "count" | "scalar" | "pixels" | "percent";
+  unit: ParameterHandleUnit;
   min?: number;
   max?: number;
   onCommit: (value: number) => void;
@@ -30,21 +31,44 @@ type Props = {
   snap: number;
 };
 
-function ValueEditor({ label, displayUnit, snap, onEditing, onRefresh }: { label: ParameterHandleLabel; displayUnit: ParametricDisplayUnit; snap: number; onEditing: (active: boolean) => void; onRefresh: () => void }) {
+function ValueEditor({ label, displayUnit, onEditing, onRefresh }: { label: ParameterHandleLabel; displayUnit: ParametricDisplayUnit; onEditing: (active: boolean) => void; onRefresh: () => void }) {
   const formatted = label.unit === "length" ? formatDisplayLength(label.value, displayUnit) : formatViewportDimension(label.value);
   const unit = label.unit === "length" ? displayUnitLabel(displayUnit) : label.unit === "angle" ? "°" : label.unit === "scalar" ? "×" : label.unit === "percent" ? "%" : label.unit === "pixels" ? "px" : "";
   const [editing, setEditing] = useState(false);
+  const [expression, setExpression] = useState(formatted);
+  const finalized = useRef(false);
   const root = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement | null>(null);
   useEffect(() => {
     if (!editing) return;
+    input.current?.focus(); input.current?.select();
     const outside = (event: PointerEvent) => { if (!root.current?.contains(event.target as Node)) input.current?.blur(); };
     document.addEventListener("pointerdown", outside, true);
     return () => document.removeEventListener("pointerdown", outside, true);
   }, [editing]);
-  return <div ref={root} className="kercad-handle-label-content" onClick={() => { if (!editing) { setEditing(true); onEditing(true); } }} onPointerDown={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
+  const finish = (cancel = false) => {
+    if (!editing || finalized.current) return;
+    const value = cancel ? label.value : parseParameterHandleValue(expression, label.unit, displayUnit, label.min, label.max);
+    if (!cancel && input.current && !validateNumericExpression(input.current, value)) { input.current.focus(); return; }
+    finalized.current = true;
+    setEditing(false); onEditing(false);
+    if (!cancel && value !== label.value) label.onCommit(value);
+    onRefresh();
+  };
+  return <div ref={root} className="kercad-handle-label-content" onClick={() => {
+    if (!editing) { finalized.current = false; setExpression(formatted); setEditing(true); onEditing(true); }
+  }} onPointerDown={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
     <span className="kercad-handle-label-name">{label.name}</span>
-    {editing ? <div className="kercad-handle-label-value"><AdvancedNumberInput ariaLabel={label.name} value={label.value} min={label.min} max={label.max} unit={label.unit === "length" ? "mm" : unit} displayUnit={displayUnit} step={label.unit === "length" ? Math.max(.001, snap / 2) : label.unit === "angle" || label.unit === "count" ? 1 : .1} round={label.unit === "count"} autoFocus inputRef={(node) => { input.current = node; }} onEditing={(active) => { if (!active) { setEditing(false); onEditing(false); onRefresh(); } }} onCommit={label.onCommit} /></div>
+    {editing ? <div className="kercad-handle-label-value">
+      <input ref={input} className="kercad-handle-label-input" type="text" inputMode="text" autoComplete="off" spellCheck={false} aria-label={label.name} value={expression} size={Math.max(3, expression.length)}
+        onChange={(event) => { setExpression(event.target.value); event.currentTarget.setCustomValidity(""); event.currentTarget.setAttribute("aria-invalid", "false"); }}
+        onBlur={() => finish()}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") { event.preventDefault(); finish(); }
+          else if (event.key === "Escape") { event.preventDefault(); finish(true); }
+        }} />
+      <span className="kercad-handle-label-unit">{unit}</span>
+    </div>
       : <button type="button" className="kercad-handle-label-value" aria-label={[label.name, formatted, unit].filter(Boolean).join(" ")}><span>{formatted}</span><span className="kercad-handle-label-unit">{unit}</span></button>}
   </div>;
 }
@@ -198,6 +222,6 @@ export const ParameterHandleLabels = forwardRef<ParameterHandleLabelsApi, Props>
   }, []);
   useLayoutEffect(() => { updateRef.current(); current.current.invalidate(); }, [rows, props.displayUnit]);
   return <div className="kercad-parameter-handle-labels">{rows.map((label) => <div key={label.key} style={{ visibility: "hidden" }} data-parameter-handle-label={label.key} className={`kercad-parameter-handle-label axis-${label.color}`} ref={(element) => { if (element) elements.current.set(label.key, element); else elements.current.delete(label.key); }} onPointerEnter={() => { cancelHide(); labelHover.current = label.key; }} onPointerLeave={() => { labelHover.current = null; updateRef.current(); }}>
-    <ValueEditor label={label} displayUnit={props.displayUnit} snap={props.snap} onEditing={(active) => { if (active) edited.current.add(label.key); else edited.current.delete(label.key); }} onRefresh={() => { updateRef.current(); current.current.invalidate(); }} />
+    <ValueEditor label={label} displayUnit={props.displayUnit} onEditing={(active) => { if (active) edited.current.add(label.key); else edited.current.delete(label.key); }} onRefresh={() => { updateRef.current(); current.current.invalidate(); }} />
   </div>)}</div>;
 });

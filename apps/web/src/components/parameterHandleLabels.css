@@ -15,6 +15,3 @@ html[data-theme="dark"] .kercad-parameter-handle-label { --handle-label-ink: #ff
 html[data-theme="dark"] .kercad-parameter-handle-label.axis-x { --handle-label-ink: #ffb5b5; --handle-label-bg: #4a252a; --handle-label-border: #ea7777; }
 html[data-theme="dark"] .kercad-parameter-handle-label.axis-y { --handle-label-ink: #aff0be; --handle-label-bg: #203d2c; --handle-label-border: #70c88c; }
 html[data-theme="dark"] .kercad-parameter-handle-label.axis-z { --handle-label-ink: #b9d8ff; --handle-label-bg: #21364f; --handle-label-border: #78adee; }
-
-.kercad-handle-label-value:has(.kercad-advanced-number-row) { width: 102px; height: auto; }
-.kercad-parameter-handle-label:has(.kercad-advanced-number-row) { height: calc(var(--handle-label-size) + 17px); }
