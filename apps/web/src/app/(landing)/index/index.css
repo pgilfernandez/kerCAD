@@ -21,7 +21,7 @@
 .about2-header .dashboard-header-actions { margin-left: 0; }
 
 .about2-hero { padding: 32px 0 21px; }
-.about2-hero-logo { display: block; width: clamp(168px, 20.8vw, 264px); height: auto; aspect-ratio: 3 / 2; margin: 0 auto 27px; }
+.about2-hero-logo { display: block; width: clamp(168px, 20.8vw, 264px); height: auto; aspect-ratio: 3 / 2; margin: 0 auto 27px; background: transparent; color-scheme: normal; }
 .about2-hero-logo > img { width: 100%; height: auto; }
 .about2-hero-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 42px; align-items: center; }
 .about2-hero-copy { text-align: right; color: var(--theme-link); }
