@@ -30,8 +30,11 @@ export function attachSweepProgressHandle(model: THREE.Group, camera: THREE.Came
     handle.updateWorldMatrix(true, false);
     const world = handle.getWorldPosition(new THREE.Vector3());
     const height = Math.max(1, canvas.clientHeight);
-    const diameter = camera instanceof THREE.OrthographicCamera ? (camera.top - camera.bottom) / camera.zoom * 25 / height
-      : camera instanceof THREE.PerspectiveCamera ? 2 * camera.position.distanceTo(world) * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * 25 / height : 1;
+    // The disc occupies 56/64 of its sprite. At 36 px its visible outline
+    // matches the other 28 px yellow handles and their 1.12x outline.
+    const diameterPixels = 36;
+    const diameter = camera instanceof THREE.OrthographicCamera ? (camera.top - camera.bottom) / camera.zoom * diameterPixels / height
+      : camera instanceof THREE.PerspectiveCamera ? 2 * camera.position.distanceTo(world) * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * diameterPixels / height : 1;
     handle.scale.setScalar(diameter);
     handle.updateWorldMatrix(true, false);
   };
