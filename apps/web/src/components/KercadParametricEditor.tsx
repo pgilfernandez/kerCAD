@@ -380,6 +380,12 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const shapeMenuTriggerRef = useRef<HTMLButtonElement>(null);
   const [modelSidebarMode, setModelSidebarMode] = useState<ModelSidebarMode | "hidden">("normal");
   const sidebarModeBeforeSketchRef = useRef<ModelSidebarMode | "hidden">("normal");
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 720px), (max-width: 980px) and (pointer: coarse)").matches) {
+      setModelSidebarMode("simplified");
+      sidebarModeBeforeSketchRef.current = "simplified";
+    }
+  }, []);
   const [compactSketchToolbar, setCompactSketchToolbar] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
