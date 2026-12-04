@@ -14,6 +14,8 @@ export function attachSweepProgressHandle(model: THREE.Group, camera: THREE.Came
   const texture = new THREE.CanvasTexture(icon); texture.colorSpace = THREE.SRGBColorSpace;
   const material = new THREE.SpriteMaterial({ map: texture, depthTest: false, depthWrite: false });
   const handle = new THREE.Sprite(material); handle.renderOrder = PARAMETER_HANDLE_RENDER_ORDER;
+  const diameterPixels = 36;
+  handle.userData.yellowManipulatorDiameterPixels = diameterPixels * 56 / 64;
   layer.add(handle);
   const geometry = new THREE.BufferGeometry().setFromPoints(points.map((point) => new THREE.Vector3(point.x, point.y, point.z)));
   const guideMaterial = new THREE.LineBasicMaterial({ color: "#d6a600", transparent: true, opacity: .6, depthTest: false, depthWrite: false });
@@ -32,7 +34,6 @@ export function attachSweepProgressHandle(model: THREE.Group, camera: THREE.Came
     const height = Math.max(1, canvas.clientHeight);
     // The disc occupies 56/64 of its sprite. At 36 px its visible outline
     // matches the other 28 px yellow handles and their 1.12x outline.
-    const diameterPixels = 36;
     const diameter = camera instanceof THREE.OrthographicCamera ? (camera.top - camera.bottom) / camera.zoom * diameterPixels / height
       : camera instanceof THREE.PerspectiveCamera ? 2 * camera.position.distanceTo(world) * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * diameterPixels / height : 1;
     handle.scale.setScalar(diameter);
