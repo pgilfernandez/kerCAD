@@ -18,7 +18,7 @@
 @media (prefers-reduced-motion: reduce) { .about2-header > nav a { transition: none; } }
 .about2-header .dashboard-header-actions { margin-left: 0; }
 
-.about2-hero { padding: 32px 0 42px; }
+.about2-hero { padding: 32px 0 21px; }
 .about2-hero-logo { display: block; width: clamp(168px, 20.8vw, 264px); height: auto; aspect-ratio: 3 / 2; margin: 0 auto 27px; }
 .about2-hero-logo > img { width: 100%; height: auto; }
 .about2-hero-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 42px; align-items: center; }
@@ -56,7 +56,7 @@
 .about2-intro article:first-child p { text-align: right; }
 .about2-intro article:last-child p { text-align: left; }
 .about2-section { padding-block: 34px 66px; }
-.about2-demo { margin-block: 36px; }
+.about2-demo { margin-block: 18px 36px; }
 .about2-page .about2-demo h2 { color: var(--theme-link); text-align: center; margin-bottom: 24px; }
 .about2-example-video { border: 1px solid #808080; border-radius: 16px; overflow: hidden; }
 .about2-example-video video { display: block; width: 100%; height: auto; }
