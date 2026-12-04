@@ -64,7 +64,7 @@
 .about2-page h3 { margin: 0 0 20px; font-size: clamp(25px, 2.8vw, 36px); line-height: 1.2; letter-spacing: -.02em; font-weight: 500; }
 .about2-section-title { text-align: center; color: #bd54a3; }
 #about2-flavors > .about2-section-title { color: #94bf42; }
-.about2-flavors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; }
+.about2-flavors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
 .about2-card { position: relative; display: block; padding: 30px; border: 1px solid var(--theme-border); border-radius: 14px; background: var(--theme-page); text-decoration: none; transition: transform 180ms ease, box-shadow 180ms ease; }
 .about2-page button.about2-card { width: 100%; color: inherit; text-align: start; font: inherit; cursor: pointer; }
 .about2-card > svg:first-child { color: var(--accent-solid); margin-bottom: 30px; }
