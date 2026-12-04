@@ -1926,7 +1926,7 @@
         "items": [
           {
             "name": "FreeCAD",
-            "description": "Tu es donc déjà un **concepteur 3D avancé** et un autre outil plus avancé, lui aussi **basé sur les solides paramétriques**, te conviendrait peut-être mieux :",
+            "description": "Tu es donc déjà un **concepteur 3D avancé** et, en dehors de petites créations rapides avec kerCAD, un autre outil plus avancé, lui aussi **basé sur les solides paramétriques**, te conviendrait peut-être mieux :",
             "domain": "www.freecad.org",
             "href": "https://www.freecad.org/",
             "logo": "/assets/kercad/index/freecad_logo.svg"

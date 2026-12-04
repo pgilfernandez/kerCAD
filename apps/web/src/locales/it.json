@@ -1926,7 +1926,7 @@
         "items": [
           {
             "name": "FreeCAD",
-            "description": "Allora sei già un **progettista 3D avanzato** e forse ti sarebbe più adatto un altro strumento più avanzato **basato anch’esso su solidi parametrici**:",
+            "description": "Allora sei già un **progettista 3D avanzato** e, oltre ai piccoli progetti veloci con kerCAD, forse ti sarebbe più adatto un altro strumento più avanzato **basato anch’esso su solidi parametrici**:",
             "domain": "www.freecad.org",
             "href": "https://www.freecad.org/",
             "logo": "/assets/kercad/index/freecad_logo.svg"

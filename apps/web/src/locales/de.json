@@ -1926,7 +1926,7 @@
         "items": [
           {
             "name": "FreeCAD",
-            "description": "Dann bist du bereits ein **fortgeschrittener 3D-Designer** und ein anderes, leistungsfähigeres Werkzeug **auf Basis parametrischer Volumenkörper** passt vielleicht besser zu dir:",
+            "description": "Dann bist du bereits ein **fortgeschrittener 3D-Designer** und neben kleinen, schnellen Entwürfen mit kerCAD passt vielleicht ein anderes, leistungsfähigeres Werkzeug **auf Basis parametrischer Volumenkörper** besser zu dir:",
             "domain": "www.freecad.org",
             "href": "https://www.freecad.org/",
             "logo": "/assets/kercad/index/freecad_logo.svg"

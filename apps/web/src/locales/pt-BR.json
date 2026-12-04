@@ -1926,7 +1926,7 @@
         "items": [
           {
             "name": "FreeCAD",
-            "description": "Então você já é um **designer 3D avançado** e talvez prefira outra ferramenta mais avançada, também **baseada em sólidos paramétricos**:",
+            "description": "Então você já é um **designer 3D avançado** e, além de pequenos projetos rápidos com kerCAD, talvez prefira outra ferramenta mais avançada, também **baseada em sólidos paramétricos**:",
             "domain": "www.freecad.org",
             "href": "https://www.freecad.org/",
             "logo": "/assets/kercad/index/freecad_logo.svg"

@@ -1926,7 +1926,7 @@
         "items": [
           {
             "name": "FreeCAD",
-            "description": "Then you are already an **advanced 3D designer** and might prefer another, more advanced tool **also based on parametric solids**:",
+            "description": "Then you are already an **advanced 3D designer** and, apart from fast little designs with kerCAD, you might prefer another, more advanced tool **also based on parametric solids**:",
             "domain": "www.freecad.org",
             "href": "https://www.freecad.org/",
             "logo": "/assets/kercad/index/freecad_logo.svg"
