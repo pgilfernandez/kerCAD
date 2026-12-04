@@ -4,6 +4,7 @@ import Image from "next/image";
 import Markdown from "markdown-to-jsx";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowUp, ArrowUpRight, BadgeDollarSign, CodeXml, Globe, GraduationCap, HardDriveDownload, LockKeyhole, Presentation, ShieldCheck, UserRoundX } from "lucide-react";
+import { HeaderToolbarIcon } from "@/components/icons";
 import { DashboardBrandLogo } from "@/components/DashboardBrandLogo";
 import { EditorHeaderActions } from "@/components/EditorHeaderActions";
 import { About2HeroCarousel } from "@/components/About2HeroCarousel";
@@ -31,6 +32,9 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
   const text = getLocaleContent(locale, "about2");
   const [headerVisible, setHeaderVisible] = useState(false);
   const [headerHovered, setHeaderHovered] = useState(false);
+  const [appearanceOpen, setAppearanceOpen] = useState(false);
+  const [appearanceRequested, setAppearanceRequested] = useState(false);
+  const headerExpanded = headerVisible || headerHovered || appearanceOpen || appearanceRequested;
   const [showBackToTop, setShowBackToTop] = useState(false);
   const scroller = useRef<HTMLElement>(null);
   const hero = useRef<HTMLElement>(null);
@@ -69,11 +73,36 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
       rows.forEach((row) => { delete row.dataset.reveal; });
     };
   }, []);
+  useEffect(() => {
+    if (!appearanceRequested) return;
+    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 240;
+    const timer = window.setTimeout(() => { setAppearanceOpen(true); setAppearanceRequested(false); }, delay);
+    return () => window.clearTimeout(timer);
+  }, [appearanceRequested]);
+  useEffect(() => {
+    const root = scroller.current;
+    const header = root?.querySelector<HTMLElement>(".about2-header");
+    const trigger = header?.querySelector<HTMLElement>('[data-tutorial="appearance-language"]');
+    if (!root || !header || !trigger) return;
+    const update = () => {
+      const button = trigger.getBoundingClientRect(), bar = header.getBoundingClientRect();
+      root.style.setProperty("--about2-appearance-top", String(button.top - bar.top) + "px");
+      root.style.setProperty("--about2-appearance-right", String(window.innerWidth - button.right) + "px");
+      root.style.setProperty("--about2-appearance-width", String(button.width) + "px");
+      root.style.setProperty("--about2-appearance-height", String(button.height) + "px");
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(header); observer.observe(trigger);
+    window.addEventListener("resize", update);
+    return () => { observer.disconnect(); window.removeEventListener("resize", update); };
+  }, []);
   return <main ref={scroller} className="about2-page">
+    {!headerExpanded && <button className="about2-appearance-shortcut" type="button" aria-label={uiText("settings.appearanceLanguage", {}, locale)} title={uiText("settings.appearanceLanguage", {}, locale)} aria-controls="kercad-header-language-menu" aria-expanded={false} onClick={() => setAppearanceRequested(true)}><HeaderToolbarIcon file="theme-language" /></button>}
     {!headerVisible && <div className="about2-header-reveal" aria-hidden="true" onPointerEnter={(event) => {
       if (event.pointerType === "mouse") setHeaderHovered(true);
     }} />}
-    <header className="about2-header kercad-dashboard-topbar" data-visible={headerVisible || headerHovered} inert={!headerVisible && !headerHovered}
+    <header className="about2-header kercad-dashboard-topbar" data-visible={headerExpanded} inert={!headerExpanded}
       onPointerLeave={() => setHeaderHovered(false)}
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeaderHovered(false); }}>
       <a className="about2-brand kercad-dashboard-brand" href="#about2-home" aria-label={text.brand} onClick={(event) => { event.preventDefault(); scrollToTop(); }}><DashboardBrandLogo /><span>{text.brand}</span></a>
@@ -81,7 +110,7 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
         <a href="#about2-home" onClick={(event) => { event.preventDefault(); scrollToTop(); }}>{text.home}</a>
         {(["flavors", "features", "community", "stories"] as const).map((id) => <a key={id} href={`#about2-${id}`}>{text[id].title}</a>)}
       </nav>
-      <EditorHeaderActions locale={locale} onLocaleChange={setLocale} onShowLanding={() => { window.location.href = "/app"; }} showDocumentation={false} startDesigning compactInformation />
+      <EditorHeaderActions locale={locale} onLocaleChange={setLocale} onShowLanding={() => { window.location.href = "/app"; }} showDocumentation={false} startDesigning compactInformation appearanceOpen={appearanceOpen} onAppearanceOpenChange={(open) => { setAppearanceRequested(false); setAppearanceOpen(open); }} />
     </header>
 
     <section id="about2-home" ref={hero} className="about2-hero" tabIndex={-1}>

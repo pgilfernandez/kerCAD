@@ -14,12 +14,22 @@ import { uiText, getLanguageName } from "@/lib/kercadI18n";
 
 const GITHUB_URL = "https://github.com/pgilfernandez/SketchForge-3D-App/";
 
-export function EditorHeaderActions({ locale, onLocaleChange, onShowLanding, onLaunchTutorial, showDocumentation = true, startDesigning = false, startDesigningAfterDonation = false, showDonation = false, compactInformation = false }: { locale: KercadLocale; onLocaleChange: (locale: KercadLocale) => void; onShowLanding?: () => void; onLaunchTutorial?: () => void; showDocumentation?: boolean; startDesigning?: boolean; startDesigningAfterDonation?: boolean; showDonation?: boolean; compactInformation?: boolean }) {
+export function EditorHeaderActions({ locale, onLocaleChange, onShowLanding, onLaunchTutorial, showDocumentation = true, startDesigning = false, startDesigningAfterDonation = false, showDonation = false, compactInformation = false, appearanceOpen, onAppearanceOpenChange }: { locale: KercadLocale; onLocaleChange: (locale: KercadLocale) => void; onShowLanding?: () => void; onLaunchTutorial?: () => void; showDocumentation?: boolean; startDesigning?: boolean; startDesigningAfterDonation?: boolean; showDonation?: boolean; compactInformation?: boolean; appearanceOpen?: boolean; onAppearanceOpenChange?: (open: boolean) => void }) {
   const t = (key: KercadTranslationKey) => kercadTranslate(locale, key);
   const donation = useDonationPopup();
   const startDesigningButton = <button type="button" className="kercad-header-start-designing" aria-label={t("about.startDesigning")} title={t("about.startDesigning")} onClick={onShowLanding}><HeaderToolbarIcon file="square-pen" /><span>{t("about.startDesigning")}</span></button>;
   const { theme, setTheme } = useAppTheme();
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = appearanceOpen ?? internalOpen;
+  const setOpen = (next: boolean | ((current: boolean) => boolean)) => {
+    const value = typeof next === "function" ? next(open) : next;
+    if (appearanceOpen === undefined) setInternalOpen(value);
+    onAppearanceOpenChange?.(value);
+  };
+  const appearanceTriggerRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (appearanceOpen) appearanceTriggerRef.current?.focus({ preventScroll: true });
+  }, [appearanceOpen]);
   const [infoOpen, setInfoOpen] = useState(false);
   const infoRef = useRef<HTMLElement>(null);
   const infoTriggerRef = useRef<HTMLButtonElement>(null);
@@ -68,7 +78,7 @@ export function EditorHeaderActions({ locale, onLocaleChange, onShowLanding, onL
       {showDocumentation && <a data-tutorial="documentation" href={`/documentation?lang=${locale}`} target="_blank" rel="noopener noreferrer" title={t("about.documentation")}><HeaderToolbarIcon file="documentation" /><span>{uiText("ui.page.documentation.9e9cf3", {}, locale)}</span></a>}
     </>}
     <button ref={infoTriggerRef} type="button" aria-label={t("about.label")} title={t("about.title")} aria-expanded={infoOpen} aria-controls="kercad-about-panel" onClick={() => { setOpen(false); setInfoOpen((value) => !value); }}><HeaderToolbarIcon file="information" />{onShowLanding && !compactInformation && <span>{t("about.title")}</span>}</button>
-    <button data-tutorial="appearance-language" type="button" aria-label={t("settings.appearanceLanguage")} title={t("settings.appearanceLanguage")} aria-expanded={open} aria-controls="kercad-header-language-menu" onClick={() => { setInfoOpen(false); setOpen((value) => !value); }}><HeaderToolbarIcon file="theme-language" /></button>
+    <button ref={appearanceTriggerRef} data-tutorial="appearance-language" type="button" aria-label={t("settings.appearanceLanguage")} title={t("settings.appearanceLanguage")} aria-expanded={open} aria-controls="kercad-header-language-menu" onClick={() => { setInfoOpen(false); setOpen((value) => !value); }}><HeaderToolbarIcon file="theme-language" /></button>
     <PopupPointer open={infoOpen} panel="#kercad-about-panel" trigger='button[aria-controls="kercad-about-panel"]' />
     <PopupPointer open={open} panel="#kercad-header-language-menu" trigger='button[aria-controls="kercad-header-language-menu"]' />
     {infoOpen ? createPortal(
