@@ -3,7 +3,7 @@
 .about2-page *, .about2-page *::before, .about2-page *::after { box-sizing: border-box; }
 .about2-page a { color: inherit; }
 .about2-page section[id] { scroll-margin-top: 110px; }
-.about2-learning-band { scroll-margin-top: 110px; background: rgb(0 0 0 / .2); padding-block: 32px; }
+.about2-learning-band { scroll-margin-top: 110px; background: rgb(0 0 0 / .1); padding-block: 32px; }
 .about2-container { width: min(768px, calc(100% - 96px)); margin-inline: auto; }
 .about2-header.kercad-dashboard-topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; min-height: 76px; height: auto; padding: 14px 28px; background: var(--accent-solid); transform: translateY(-100%); visibility: hidden; transition: transform 240ms ease, visibility 240ms; }
 .about2-header.kercad-dashboard-topbar[data-visible="true"] { transform: translateY(0); visibility: visible; }
