@@ -95,6 +95,11 @@
 .about2-feature-copy { color: color-mix(in srgb, var(--feature-color) 76%, black); }
 .about2-feature-copy p { margin: 0; font-size: 18px; line-height: 1.5; }
 .about2-feature-copy h3 { font-weight: 500; }
+.about2-extra-features { padding-block: 32px; }
+.about2-extra-features h3 { text-align: center; }
+.about2-extra-features ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 12px 36px; margin: 0; padding-left: 22px; font-size: 18px; line-height: 1.5; }
+.about2-extra-features li { padding-left: 3px; }
+@media (max-width: 720px) { .about2-extra-features ul { column-gap: 24px; font-size: 16px; } }
 .about2-feature.reverse h3 { text-align: right; }
 .about2-feature.reverse .about2-feature-copy p { text-align: right; }
 html[data-theme="dark"] .about2-feature-copy { color: color-mix(in srgb, var(--feature-color) 75%, white); }

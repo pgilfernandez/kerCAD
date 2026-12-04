@@ -1975,7 +1975,20 @@
       },
       "home": "Início",
       "keychainVideo": "Exemplo: criar um chaveiro no kerCAD",
-      "quickDemo": "demonstração rápida"
+      "quickDemo": "demonstração rápida",
+      "extraFeatures": {
+        "title": "e muito mais...",
+        "items": [
+          "projetos compartilhados (modo servidor privado)",
+          "vista de aramado",
+          "grade configurável",
+          "posicionar objeto/operação na grade",
+          "campos de valores inteligentes",
+          "ferramenta de medição",
+          "adaptado a celulares e tablets",
+          "..."
+        ]
+      }
     },
     "tutorial": {
       "close": "Feche e não apareça novamente",

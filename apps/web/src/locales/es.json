@@ -1975,7 +1975,20 @@
       },
       "home": "Inicio",
       "keychainVideo": "Ejemplo: diseño de un llavero en kerCAD",
-      "quickDemo": "demo rápida"
+      "quickDemo": "demo rápida",
+      "extraFeatures": {
+        "title": "y mucho más...",
+        "items": [
+          "proyectos compartidos (modo servidor privado)",
+          "vista alámbrica",
+          "rejilla configurable",
+          "llevar objeto/operación a la rejilla",
+          "campos de valores inteligentes",
+          "herramienta de medición",
+          "adaptado a móviles y tabletas",
+          "..."
+        ]
+      }
     },
     "tutorial": {
       "close": "Cerrar y no volver a mostrar",

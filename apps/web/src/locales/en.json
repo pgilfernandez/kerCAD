@@ -1975,7 +1975,20 @@
       },
       "home": "Home",
       "keychainVideo": "Example: designing a keychain in kerCAD",
-      "quickDemo": "quick demo"
+      "quickDemo": "quick demo",
+      "extraFeatures": {
+        "title": "and many more...",
+        "items": [
+          "shared projects (private server mode)",
+          "wireframe view",
+          "configurable grid",
+          "drop object/operation to grid",
+          "smart value fields",
+          "measure tool",
+          "mobile / tablet friendly",
+          "..."
+        ]
+      }
     },
     "tutorial": {
       "close": "Close and do not show again",

@@ -1975,7 +1975,20 @@
       },
       "home": "Startseite",
       "keychainVideo": "Beispiel: Einen Schlüsselanhänger in kerCAD gestalten",
-      "quickDemo": "kurze Demo"
+      "quickDemo": "kurze Demo",
+      "extraFeatures": {
+        "title": "und vieles mehr...",
+        "items": [
+          "gemeinsam genutzte Projekte (privater Servermodus)",
+          "Drahtgitteransicht",
+          "konfigurierbares Raster",
+          "Objekt/Operation auf dem Raster ablegen",
+          "intelligente Wertefelder",
+          "Messwerkzeug",
+          "für Smartphones und Tablets geeignet",
+          "..."
+        ]
+      }
     },
     "tutorial": {
       "close": "Schließen und nicht mehr anzeigen",

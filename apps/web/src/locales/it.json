@@ -1975,7 +1975,20 @@
       },
       "home": "Home",
       "keychainVideo": "Esempio: progettare un portachiavi in kerCAD",
-      "quickDemo": "demo rapida"
+      "quickDemo": "demo rapida",
+      "extraFeatures": {
+        "title": "e molto altro...",
+        "items": [
+          "progetti condivisi (modalità server privato)",
+          "vista wireframe",
+          "griglia configurabile",
+          "porta oggetto/operazione sulla griglia",
+          "campi di valori intelligenti",
+          "strumento di misura",
+          "adatto a dispositivi mobili e tablet",
+          "..."
+        ]
+      }
     },
     "tutorial": {
       "close": "Chiudi e non mostrare più",

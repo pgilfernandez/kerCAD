@@ -1975,7 +1975,20 @@
       },
       "home": "Accueil",
       "keychainVideo": "Exemple : concevoir un porte-clés dans kerCAD",
-      "quickDemo": "démo rapide"
+      "quickDemo": "démo rapide",
+      "extraFeatures": {
+        "title": "et bien plus encore...",
+        "items": [
+          "projets partagés (mode serveur privé)",
+          "vue filaire",
+          "grille configurable",
+          "poser un objet/une opération sur la grille",
+          "champs de valeurs intelligents",
+          "outil de mesure",
+          "adapté aux mobiles et tablettes",
+          "..."
+        ]
+      }
     },
     "tutorial": {
       "close": "Fermer et ne plus afficher",

@@ -150,6 +150,12 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
           <div className="about2-feature-copy"><h3>{feature.title}</h3>{feature.description && <p><Markdown options={markdownOptions}>{feature.description}</Markdown></p>}</div>
         </div>
       </article>)}
+      <article className="about2-feature-band tinted" style={{ "--feature-color": featureColors[text.features.items.length % featureColors.length] } as CSSProperties}>
+        <div className="about2-container about2-feature-copy about2-extra-features">
+          <h3>{text.extraFeatures.title}</h3>
+          <ul>{text.extraFeatures.items.map((item, index) => <li key={index}>{item}</li>)}</ul>
+        </div>
+      </article>
     </section>
 
     <section className="about2-container about2-section about2-more">
