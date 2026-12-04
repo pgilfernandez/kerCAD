@@ -105,6 +105,12 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
         })}</ul>
       </div>
     </section>
+    <section className="about2-container about2-demo" aria-labelledby="about2-demo-title">
+      <h2 id="about2-demo-title">{text.quickDemo}</h2>
+      <div className="about2-example-video">
+        <video src="/assets/kercad/videos/example_keychain.mp4" aria-label={text.keychainVideo} width={1280} height={720} autoPlay muted loop playsInline controls preload="metadata" />
+      </div>
+    </section>
     <div id="about2-learning" className="about2-learning-band">
       <div className="about2-container about2-intro">
       {text.intro.map((paragraph, index) => <article key={paragraph}>
@@ -113,12 +119,6 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
       </article>)}
       </div>
     </div>
-    <section className="about2-container about2-demo" aria-labelledby="about2-demo-title">
-      <h2 id="about2-demo-title">{text.quickDemo}</h2>
-      <div className="about2-example-video">
-        <video src="/assets/kercad/videos/example_keychain.mp4" aria-label={text.keychainVideo} width={1280} height={720} autoPlay muted loop playsInline controls preload="metadata" />
-      </div>
-    </section>
     <section id="about2-flavors" className="about2-container about2-section">
       <h2 className="about2-section-title"><Markdown options={markdownOptions}>{text.flavorsHeading}</Markdown></h2>
       <div className="about2-flavors">
