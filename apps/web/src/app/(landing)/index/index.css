@@ -28,7 +28,7 @@
 .about2-page h1 span, .about2-page h1 strong { display: block; }
 .about2-hero-copy h1 span { font-size: .95em; }
 .about2-page h1 strong { font-weight: 850; }
-.about2-hero-carousel { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #808080; border-radius: 16px; transform: perspective(500px) rotateY(-32deg); transform-origin: center; box-shadow: -8px 10px 24px #00000012; transition: transform 350ms ease; }
+.about2-hero-carousel { position: relative; width: 115%; margin-left: -10%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #808080; border-radius: 16px; transform: perspective(500px) rotateY(-32deg); transform-origin: center; box-shadow: -8px 10px 24px #00000012; transition: transform 350ms ease; }
 @media (hover: hover) { .about2-hero-carousel:hover { transform: perspective(900px) rotateY(-12deg); } }
 @media (prefers-reduced-motion: reduce) { .about2-hero-carousel { transition: none; } }
 .about2-hero-slide { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -134,6 +134,7 @@ html[data-theme="dark"] .about2-alternative { padding: 10px 16px; background: wh
   .about2-section { padding-block: 56px; }
   .about2-feature, .about2-feature.reverse { grid-template-columns: 1fr; gap: 12px; padding-block: 22.5px; }
   .about2-hero-row { grid-template-columns: 1fr; gap: 32px; }
+  .about2-hero-carousel { width: 100%; margin-left: 0; }
   .about2-hero-copy { text-align: center; }
   .about2-hero-actions { justify-content: center; }
   .about2-hero-logo { margin-bottom: 18px; }
