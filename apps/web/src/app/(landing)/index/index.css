@@ -9,7 +9,7 @@
 .about2-header.kercad-dashboard-topbar[data-visible="true"] { transform: translateY(0); visibility: visible; }
 .about2-header-reveal { position: fixed; top: 0; left: 0; right: 0; height: 10px; z-index: 39; }
 .about2-appearance-shortcut { position: fixed; z-index: 40; top: var(--about2-appearance-top, 19px); right: var(--about2-appearance-right, 28px); width: var(--about2-appearance-width, 42px); height: var(--about2-appearance-height, 38px); display: grid; place-items: center; padding: 7px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: rgb(128 128 128 / .3); cursor: pointer; }
-.about2-appearance-shortcut:is(:hover, :focus-visible) { background: rgb(128 128 128 / .1); }
+.about2-appearance-shortcut:is(:hover, :focus-visible) { background: rgb(128 128 128 / .1); color: rgb(128 128 128 / .8); }
 .about2-page .about2-back-to-top { position: fixed; color: var(--theme-text); z-index: 41; }
 .about2-hero:focus { outline: none; }
 .about2-brand { display: flex; align-items: center; gap: 12px; color: white; text-decoration: none; font-weight: 750; }
