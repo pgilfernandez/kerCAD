@@ -1626,7 +1626,8 @@
     "bitmapTrace.complex": "El dibujo tiene demasiado detalle. Ajusta el umbral o usa una imagen más sencilla.",
     "bitmapTrace.invalidProfile": "No se pudo crear un perfil válido. Prueba otro umbral.",
     "challenge.saveProgress": "Guardar progreso",
-    "challenge.saveProgressFailed": "No se ha podido guardar el progreso del reto. Inténtalo de nuevo."
+    "challenge.saveProgressFailed": "No se ha podido guardar el progreso del reto. Inténtalo de nuevo.",
+    "sweep.progress": "Recorrido del camino"
   },
   "content": {
     "about2": {

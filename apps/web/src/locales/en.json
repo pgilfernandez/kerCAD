@@ -1626,7 +1626,8 @@
     "bitmapTrace.complex": "The drawing has too much detail. Adjust the threshold or use a simpler image.",
     "bitmapTrace.invalidProfile": "Could not create a valid profile. Try a different threshold.",
     "challenge.saveProgress": "Save progress",
-    "challenge.saveProgressFailed": "Could not save challenge progress. Please try again."
+    "challenge.saveProgressFailed": "Could not save challenge progress. Please try again.",
+    "sweep.progress": "Path progress"
   },
   "content": {
     "about2": {

@@ -1,4 +1,6 @@
 import { loadBrepWithOcct, type Brep, type BrepSolid } from "@/lib/brepKernel";
+import { sweepWireProgress } from "@/lib/sweepWireProgress";
+import { normalizeSweepProgress } from "@/lib/sweepProgress";
 import type { ParametricBuildProgress } from "@/lib/parametricBuildProgress";
 import { uiText } from "@/lib/kercadI18n";
 import * as THREE from "three";
@@ -247,7 +249,8 @@ function solidFromSketch(brep: Brep, sketch: SketchFeature, feature: ExtrudeFeat
   if (feature.pathSketchId) {
     const path = document.features.find((item): item is SketchFeature => item.kind === "sketch" && item.id === feature.pathSketchId);
     if (!path || path.suppressed) throw new Error(uiText("sweep.missingPath"));
-    const spine = profileInOperationSpace(brep, sweepPathWire(brep, path), path.objectId, feature.objectId, document);
+    const fullSpine = profileInOperationSpace(brep, sweepPathWire(brep, path), path.objectId, feature.objectId, document);
+    const spine = sweepWireProgress(brep, fullSpine, normalizeSweepProgress(feature.pathProgress));
     let faces: Face[];
     if (feature.profileFaceReferenceId) {
       const stored = document.topologyReferences.find((item) => item.id === feature.profileFaceReferenceId);
@@ -1139,6 +1142,18 @@ async function buildParametricModelInternal(document: ParametricDocument, contex
         const objectId = feature.objectId ?? "legacy";
         lastObjectId = objectId;
         const current = solids.get(objectId) ?? null;
+        if (feature.kind === "extrude" && feature.pathSketchId && normalizeSweepProgress(feature.pathProgress) === 0) {
+          if (current) {
+            operationStates.set(feature.id, { before: current, after: current, added: null, removed: null });
+            recordFeatureSolid(feature.id, objectId, current);
+          }
+          markFeatureCompleted(feature.id);
+          if (feature.id === contextFeatureId) {
+            operationContext = current ? { featureId: feature.id, objectId, color: objects.get(objectId)?.color ?? "#d41721", mesh: meshShape(brep, applyObjectTransform(brep, current, objects.get(objectId))) } : null;
+            if (stopAtContext) return { mesh: null, objectRecords: [], operationContext, completedFeatureIds, failedFeatureId: null, warning: null };
+          }
+          continue;
+        }
         const tool = feature.kind === "primitive" ? solidFromPrimitive(brep, feature) : solidFromSketch(brep, sketch!, feature, document, current);
         const result = applyBooleanOperation(brep, current, tool, feature);
         solids.set(objectId, result);
@@ -1400,7 +1415,7 @@ export async function exportParametricStep(document: ParametricDocument, objectI
   const operationStates = new Map<string, OperationSolidState>();
   let lastObjectId = "legacy";
   for (const feature of topologicallySortedParametricFeatures(document)) {
-    if (feature.suppressed || isEmptyTorus(feature)) continue;
+    if (feature.suppressed || isEmptyTorus(feature) || feature.kind === "extrude" && feature.pathSketchId && normalizeSweepProgress(feature.pathProgress) === 0) continue;
     if (feature.kind === "sketch") {
       sketches.set(feature.id, feature);
       continue;

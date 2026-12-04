@@ -11,6 +11,7 @@ import { ToolbarSweepIcon } from "@/components/icons";
 import { ThemedToolbarImage } from "@/components/ThemedToolbarImage";
 import { appendBitmapTrace, defaultBitmapTraceDetails, sampleTraceImage, type traceBitmap, type BitmapTraceDetails } from "@/lib/bitmapTrace";
 import { sketchOverlayPositions } from "@/lib/sketchOverlayGeometry";
+import { normalizeSweepProgress, sweepWorldPath } from "@/lib/sweepProgress";
 import { adjacentSweepSketchPair } from "@/lib/sweepInputSelection";
 import { setSphereEllipsoidal, setTorusElliptical, setTubeElliptical } from "@/lib/parametricObjects";
 import { PlatonicTypeButtons } from "@/components/PlatonicTypeButtons";
@@ -2671,6 +2672,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
       const feature = createExtrudeFeature(profile?.id ?? path.id, draft.features.filter((item) => item.kind === "extrude").length + 1, false);
       feature.objectId = objectId;
       feature.pathSketchId = path.id;
+      feature.pathProgress = 100;
       feature.name = `${t("operation.sweep")} ${draft.features.filter((item) => item.kind === "extrude" && item.pathSketchId).length + 1}`;
       feature.dependencies = [{ type: "feature", id: path.id }, { type: "feature", id: profile?.id ?? face!.sourceFeatureId }];
       if (face) {
@@ -2892,6 +2894,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     ? document.features.find((feature) => feature.id === selectedExtrudeProfileId)
     : null;
   const isBoxOrCylinder = selectedExtrudeProfile?.kind === "sketch"
+    && selectedFeature?.kind === "extrude" && !selectedFeature.pathSketchId && !selectedFeature.endSketchId
     && selectedExtrudeProfile.purpose !== "user"
     && (selectedExtrudeProfile.profile.shape === "rectangle" || selectedExtrudeProfile.profile.shape === "circle");
   const viewportFloatingFeature = !sketchSession && !pendingEdgeTreatment && !pendingFaceExtrude && !pendingShell && !pendingRevolve && !editingMirrorPlaneId && modelSelection.length === 1 && selectedFeature && selectedObjectVisible && (
@@ -2906,6 +2909,8 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     || selectedFeature.kind === "linearPattern"
     || selectedFeature.kind === "polarPattern"
   ) ? selectedFeature : null;
+  const viewportSweepPath = useMemo(() => viewportFloatingFeature?.kind === "extrude" && viewportFloatingFeature.pathSketchId
+    ? sweepWorldPath(document, viewportFloatingFeature) : [], [document, viewportFloatingFeature]);
   const patternSources = viewportFloatingFeature?.kind === "polarPattern"
     ? document.features.slice(0, document.features.findIndex((feature) => feature.id === viewportFloatingFeature.id)).filter((feature) => feature.objectId === viewportFloatingFeature.objectId && feature.kind !== "sketch")
     : [];
@@ -4644,6 +4649,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
           }}
           onDistanceParameterCancel={cancelTransaction}
           floatingFeature={alignOpen ? null : viewportFloatingFeature}
+          sweepPath={viewportSweepPath}
           booleanObjects={document.objects}
           patternSources={patternSources}
           booleanAddOnly={viewportFloatingFeature?.kind === "objectBoolean" && !hasPreviousSolidOperation(document, viewportFloatingFeature.id)}
@@ -4684,6 +4690,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
                 feature.dependencies = [{ type: "object", id: update.sourceObjectId }];
               }
             }
+            if (feature.kind === "extrude" && feature.pathSketchId && update.pathProgress !== undefined) feature.pathProgress = normalizeSweepProgress(update.pathProgress);
             if (feature.kind === "extrude" && update.distance !== undefined && Math.abs(update.distance) >= 0.01) feature.distance = update.distance;
             if (feature.kind === "faceExtrude" && update.distance !== undefined) feature.distance = Math.max(0.01, update.distance);
             if (feature.kind === "revolve" && update.angle !== undefined) feature.angle = Math.min(360, Math.max(-360, update.angle));

@@ -15,7 +15,7 @@ export type ParameterHandleLabel = {
   name: string;
   value: number;
   color: "x" | "y" | "z" | "other";
-  unit: "length" | "angle" | "count" | "scalar" | "pixels";
+  unit: "length" | "angle" | "count" | "scalar" | "pixels" | "percent";
   min?: number;
   max?: number;
   onCommit: (value: number) => void;
@@ -32,7 +32,7 @@ type Props = {
 
 function ValueEditor({ label, displayUnit, snap, onEditing, onRefresh }: { label: ParameterHandleLabel; displayUnit: ParametricDisplayUnit; snap: number; onEditing: (active: boolean) => void; onRefresh: () => void }) {
   const formatted = label.unit === "length" ? formatDisplayLength(label.value, displayUnit) : formatViewportDimension(label.value);
-  const unit = label.unit === "length" ? displayUnitLabel(displayUnit) : label.unit === "angle" ? "°" : label.unit === "scalar" ? "×" : label.unit === "pixels" ? "px" : "";
+  const unit = label.unit === "length" ? displayUnitLabel(displayUnit) : label.unit === "angle" ? "°" : label.unit === "scalar" ? "×" : label.unit === "percent" ? "%" : label.unit === "pixels" ? "px" : "";
   const [editing, setEditing] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement | null>(null);

@@ -1626,7 +1626,8 @@
     "bitmapTrace.complex": "Le dessin contient trop de détails. Ajustez le seuil ou utilisez une image plus simple.",
     "bitmapTrace.invalidProfile": "Impossible de créer un profil valide. Essayez un autre seuil.",
     "challenge.saveProgress": "Enregistrer la progression",
-    "challenge.saveProgressFailed": "Impossible d’enregistrer la progression du défi. Réessaie."
+    "challenge.saveProgressFailed": "Impossible d’enregistrer la progression du défi. Réessaie.",
+    "sweep.progress": "Progression du parcours"
   },
   "content": {
     "about2": {

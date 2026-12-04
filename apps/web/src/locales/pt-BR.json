@@ -1626,7 +1626,8 @@
     "bitmapTrace.complex": "O desenho tem detalhes demais. Ajuste o limiar ou use uma imagem mais simples.",
     "bitmapTrace.invalidProfile": "Não foi possível criar um perfil válido. Tente outro limiar.",
     "challenge.saveProgress": "Salvar progresso",
-    "challenge.saveProgressFailed": "Não foi possível salvar o progresso do desafio. Tente novamente."
+    "challenge.saveProgressFailed": "Não foi possível salvar o progresso do desafio. Tente novamente.",
+    "sweep.progress": "Progresso do caminho"
   },
   "content": {
     "about2": {

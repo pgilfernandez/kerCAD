@@ -1626,7 +1626,8 @@
     "bitmapTrace.complex": "Il disegno contiene troppi dettagli. Regola la soglia o usa un’immagine più semplice.",
     "bitmapTrace.invalidProfile": "Impossibile creare un profilo valido. Prova un’altra soglia.",
     "challenge.saveProgress": "Salva progressi",
-    "challenge.saveProgressFailed": "Impossibile salvare i progressi della sfida. Riprova."
+    "challenge.saveProgressFailed": "Impossibile salvare i progressi della sfida. Riprova.",
+    "sweep.progress": "Avanzamento del percorso"
   },
   "content": {
     "about2": {

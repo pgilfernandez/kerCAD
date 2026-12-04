@@ -1,3 +1,4 @@
+import { normalizeSweepProgress } from "@/lib/sweepProgress";
 import { normalizeDisplayUnit } from "@/lib/parametricUnits";
 import { normalizeGeneratedPath } from "@/lib/parametricPaths";
 import { platonicTypes } from "@/lib/platonicSolids";
@@ -466,6 +467,7 @@ export function normalizeParametricDocument(document: ParametricDocument): Param
   }
 
   for (const feature of next.features) {
+    if (feature.kind === "extrude" && feature.pathSketchId) feature.pathProgress = normalizeSweepProgress(feature.pathProgress);
     if (feature.kind === "sketch") {
       if (feature.generatedPath) {
         feature.generatedPath = normalizeGeneratedPath(feature.generatedPath);

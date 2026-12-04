@@ -668,6 +668,7 @@ function ParametricFeatureInspector({
           </div>
           <ShapeParametersSection>
             {feature.pathSketchId ? <>
+              <BoundedNumberField label={t("sweep.progress")} value={feature.pathProgress ?? 100} min={0} max={100} unit="%" onChange={(value) => onUpdate((draft) => { if (draft.kind === "extrude") draft.pathProgress = value; })} />
               <ReadOnlyField label={t("sweep.path")} value={document.features.find((item) => item.id === feature.pathSketchId)?.name ?? "—"} />
               <ReadOnlyField label={t("sweep.profile")} value={feature.profileFaceReferenceId ? document.topologyReferences.find((item) => item.id === feature.profileFaceReferenceId)?.name ?? "—" : primitiveSketch?.name ?? "—"} />
             </> : feature.endSketchId ? <>

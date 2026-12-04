@@ -1,5 +1,6 @@
 "use client";
 
+import { attachSweepProgressHandle } from "@/lib/sweepProgressHandle";
 import { referenceImageMaterial } from "@/lib/referenceImageMaterial";
 import { closestScreenHandleHit } from "@/lib/parameterHandlePicking";
 import { sketchOverlayPositions } from "@/lib/sketchOverlayGeometry";
@@ -319,6 +320,7 @@ type Props = {
   onShellCancel?: () => void;
   shellCanAccept?: boolean;
   floatingFeature?: ParametricFeature | null;
+  sweepPath?: Array<{ x: number; y: number; z: number }>;
   booleanObjects?: Array<{ id: string; name: string }>;
   patternSources?: Array<{ id: string; name: string }>;
   booleanAddOnly?: boolean;
@@ -332,7 +334,7 @@ type Props = {
   onEditRevolveFace?: (featureId: string) => void;
   onEditRevolveAxis?: (featureId: string) => void;
   onEditMirrorPlane?: (featureId: string) => void;
-  onFloatingFeatureChange?: (featureId: string, update: Partial<{ distance: number; angle: number; taperAngle: number; thickness: number; cornerType: "rounded" | "sharp"; duplicate: boolean; operation: "add" | "cut" | "intersect"; sourceObjectId: string; count: number; axis: "x" | "y" | "z"; sourceFeatureId: string }>) => void;
+  onFloatingFeatureChange?: (featureId: string, update: Partial<{ pathProgress: number; distance: number; angle: number; taperAngle: number; thickness: number; cornerType: "rounded" | "sharp"; duplicate: boolean; operation: "add" | "cut" | "intersect"; sourceObjectId: string; count: number; axis: "x" | "y" | "z"; sourceFeatureId: string }>) => void;
   projectName?: string;
   onProjectRename?: () => void;
   onThumbnail?: (dataUrl: string) => void;
@@ -646,7 +648,7 @@ function objectOriginMarker(targetId: string, editable: boolean, targetKind: "ob
   return marker;
 }
 
-export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = null, referenceImageSelection = null, onReferenceImageScale, onSectionPlaneSelect, captureFrameActive = false, onCaptureFrame, onCancelCaptureFrame, visualSection = null, onUpdateAnnotation, onCircleAnnotationRadius, onAnnotationSelect, annotationsVisible = true, onMoveAnnotationEndpoint, selectedAnnotationEndpoint = null, onSelectAnnotationEndpoint, annotationTool = null, editingAnnotationId = null, onPlaceAnnotation, onFinishAnnotation, onEditAnnotation, onCancelAnnotationTool, annotations, selectedAnnotationId = null, onProjectRename, mesh, objectRecords = [], objectColors, objectOrigins = [], operationOrigins = [], sketchOverlays = [], editableOriginId = null, selectedObjectOriginId = null, selectedOperationOriginId = null, selectedObjectIds = [], operationContext = null, isolatedHistoryObjectId = null, color, workplane = { width: 200, depth: 200, gridStep: 5, snapSpacing: 1, snapToGrid: true, gridVisible: true, origin: { x: 0, y: 0, z: 0 }, xAxis: { x: 1, y: 0, z: 0 }, yAxis: { x: 0, y: 1, z: 0 }, normal: { x: 0, y: 0, z: 1 } }, view, projection = "orthographic", renderQuality = "normal", displayMode = "solid", shadingMode = "shadows", displayUnit = "mm", locale = "en", parameterHandlesVisible = true, scaleTarget = null, onParametricScale, selection = null, snap = 1, onShapeParameterChange, onOperationModeChange, onObjectOriginMove, onObjectAxisMove, onObjectRotate, onOperationAxisMove, onOperationRotate, onCameraOrientation, onObjectSelect, onObjectsSelect, onEmptySelect, workplaneFaceSelection = false, onWorkplaneFaceSelect, topologyFaceSelection = false, onTopologyFaceSelect, topologyEdgeSelection = false, onTopologyEdgeSelect, topologySelections = [], topologyMultiSelection = true, historicalTopologySelections = [], historicalTopologyRecords = [], faceExtrudeHandle = null, onFaceExtrudeDistanceChange, onFaceExtrudeTaperChange, faceExtrudeDraft = null, onFaceExtrudeAccept, onFaceExtrudeCancel, faceExtrudeCanAccept = true, edgeTreatmentHandle = null, onEdgeTreatmentRadiusChange, onEdgeTreatmentTypeChange, onEdgeTreatmentAccept, onEdgeTreatmentCancel, edgeTreatmentCanAccept = true, revolveHandle = null, onRevolveAngleDragStart, onRevolveAnglePreview, onRevolveAngleChange, onRevolveAngleCancel, revolveDraft = null, onRevolveDraftChange, onRevolveAccept, onRevolveCancel, revolveCanAccept = true, distanceHandle = null, onDistanceParameterDragStart, onDistanceParameterPreview, onDistanceParameterChange, onDistanceParameterCancel, shellDraft = null, onShellDraftChange, onShellCornerTypeChange, onShellAccept, onShellCancel, shellCanAccept = true, floatingFeature = null, booleanObjects = [], patternSources = [], booleanAddOnly = false, operationModesVisible = true, contextToolbarVisible, manipulatorControls, onEditSketch, onEditEdgeTreatmentSelection, onEditFaceExtrudeSelection, onEditShellSelection, onEditRevolveFace, onEditRevolveAxis, onEditMirrorPlane, onFloatingFeatureChange, projectName = uiText("ui.parametricviewport.untitled.design.13ef08", {}, locale), onThumbnail, thumbnailRequestToken = 0, thumbnailRequestOptions, alignmentActive = false, alignmentBusy = false, alignmentTargets = [], alignmentReference = null, onAlignmentSelect, onAlign }: Props) {
+export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = null, referenceImageSelection = null, onReferenceImageScale, onSectionPlaneSelect, captureFrameActive = false, onCaptureFrame, onCancelCaptureFrame, visualSection = null, onUpdateAnnotation, onCircleAnnotationRadius, onAnnotationSelect, annotationsVisible = true, onMoveAnnotationEndpoint, selectedAnnotationEndpoint = null, onSelectAnnotationEndpoint, annotationTool = null, editingAnnotationId = null, onPlaceAnnotation, onFinishAnnotation, onEditAnnotation, onCancelAnnotationTool, annotations, selectedAnnotationId = null, onProjectRename, mesh, objectRecords = [], objectColors, objectOrigins = [], operationOrigins = [], sketchOverlays = [], editableOriginId = null, selectedObjectOriginId = null, selectedOperationOriginId = null, selectedObjectIds = [], operationContext = null, isolatedHistoryObjectId = null, color, workplane = { width: 200, depth: 200, gridStep: 5, snapSpacing: 1, snapToGrid: true, gridVisible: true, origin: { x: 0, y: 0, z: 0 }, xAxis: { x: 1, y: 0, z: 0 }, yAxis: { x: 0, y: 1, z: 0 }, normal: { x: 0, y: 0, z: 1 } }, view, projection = "orthographic", renderQuality = "normal", displayMode = "solid", shadingMode = "shadows", displayUnit = "mm", locale = "en", parameterHandlesVisible = true, scaleTarget = null, onParametricScale, selection = null, snap = 1, onShapeParameterChange, onOperationModeChange, onObjectOriginMove, onObjectAxisMove, onObjectRotate, onOperationAxisMove, onOperationRotate, onCameraOrientation, onObjectSelect, onObjectsSelect, onEmptySelect, workplaneFaceSelection = false, onWorkplaneFaceSelect, topologyFaceSelection = false, onTopologyFaceSelect, topologyEdgeSelection = false, onTopologyEdgeSelect, topologySelections = [], topologyMultiSelection = true, historicalTopologySelections = [], historicalTopologyRecords = [], faceExtrudeHandle = null, onFaceExtrudeDistanceChange, onFaceExtrudeTaperChange, faceExtrudeDraft = null, onFaceExtrudeAccept, onFaceExtrudeCancel, faceExtrudeCanAccept = true, edgeTreatmentHandle = null, onEdgeTreatmentRadiusChange, onEdgeTreatmentTypeChange, onEdgeTreatmentAccept, onEdgeTreatmentCancel, edgeTreatmentCanAccept = true, revolveHandle = null, onRevolveAngleDragStart, onRevolveAnglePreview, onRevolveAngleChange, onRevolveAngleCancel, revolveDraft = null, onRevolveDraftChange, onRevolveAccept, onRevolveCancel, revolveCanAccept = true, distanceHandle = null, onDistanceParameterDragStart, onDistanceParameterPreview, onDistanceParameterChange, onDistanceParameterCancel, shellDraft = null, onShellDraftChange, onShellCornerTypeChange, onShellAccept, onShellCancel, shellCanAccept = true, floatingFeature = null, sweepPath = [], booleanObjects = [], patternSources = [], booleanAddOnly = false, operationModesVisible = true, contextToolbarVisible, manipulatorControls, onEditSketch, onEditEdgeTreatmentSelection, onEditFaceExtrudeSelection, onEditShellSelection, onEditRevolveFace, onEditRevolveAxis, onEditMirrorPlane, onFloatingFeatureChange, projectName = uiText("ui.parametricviewport.untitled.design.13ef08", {}, locale), onThumbnail, thumbnailRequestToken = 0, thumbnailRequestOptions, alignmentActive = false, alignmentBusy = false, alignmentTargets = [], alignmentReference = null, onAlignmentSelect, onAlign }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const annotationSnapRef = useRef<(event: PointerEvent) => THREE.Vector3 | null>(() => null);
   const sectionPlaneSelectRef = useRef(onSectionPlaneSelect);
@@ -696,6 +698,10 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
   const projectionChangeRef = useRef<((projection: CameraProjection) => void) | null>(null);
   const cameraTransitionRef = useRef<number | null>(null);
   const referenceImageHandleRef = useRef<ReturnType<typeof attachReferenceImageHandle> | null>(null);
+  const sweepProgressHandleRef = useRef<ReturnType<typeof attachSweepProgressHandle> | null>(null);
+  const [sweepProgressPreview, setSweepProgressPreview] = useState<number | null>(null);
+  const sweepProgressCommitRef = useRef(onFloatingFeatureChange);
+  sweepProgressCommitRef.current = onFloatingFeatureChange;
   const taperHandleRef = useRef<THREE.Group | null>(null);
   const [taperPreview, setTaperPreview] = useState<number | null>(null);
   const scaleManipulatorRef = useRef<ReturnType<typeof attachScaleManipulator> | null>(null);
@@ -979,6 +985,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
       updateRoot(distanceHandleRef.current);
       updateRoot(annotationLayerRef.current);
       referenceImageHandleRef.current?.update();
+      sweepProgressHandleRef.current?.update();
     };
     const originWorldPosition = new THREE.Vector3();
     const render = (now: number) => {
@@ -1045,6 +1052,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
           faceHighlightRef.current,
           edgeHighlightRef.current,
           referenceImageHandleRef.current?.group ?? null,
+          sweepProgressHandleRef.current?.group ?? null,
           scaleManipulatorRef.current?.group ?? null,
         ];
         const thumbnailOverlays = captureOptions?.includeOverlays ? [] : thumbnailOverlayCandidates.filter((item): item is THREE.Object3D => item !== null);
@@ -4632,6 +4640,17 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
     };
   }, [scaleTarget, workplane.snapToGrid, workplane.snapSpacing, projection, renderQuality, shadingMode, theme]);
 
+  const sweepFeature = floatingFeature?.kind === "extrude" && floatingFeature.pathSketchId ? floatingFeature : null;
+  useEffect(() => {
+    const model = modelRef.current, camera = cameraRef.current, controls = controlsRef.current, canvas = rendererRef.current?.domElement;
+    if (!sweepFeature || !parameterHandlesVisible || sweepPath.length < 2 || !model || !camera || !controls || !canvas) return;
+    const handle = attachSweepProgressHandle(model, camera, canvas, controls, sweepPath, sweepFeature.pathProgress ?? 100,
+      () => invalidateRef.current(), setSweepProgressPreview,
+      (pathProgress) => sweepProgressCommitRef.current?.(sweepFeature.id, { pathProgress }));
+    sweepProgressHandleRef.current = handle;
+    return () => { if (sweepProgressHandleRef.current === handle) sweepProgressHandleRef.current = null; handle.dispose(); };
+  }, [sweepFeature, sweepPath, parameterHandlesVisible, projection, renderQuality, shadingMode]);
+
   const faceExtrudeControls = faceExtrudeDraft ?? faceExtrudeHandle;
   const straightSketchExtrude = floatingFeature?.kind === "extrude" && !floatingFeature.endSketchId && !floatingFeature.pathSketchId && selection?.shapeParameters?.shape !== "text" ? floatingFeature : null;
   const savedFaceExtrude = floatingFeature?.kind === "faceExtrude" ? floatingFeature : null;
@@ -4779,6 +4798,8 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
       for (let parent: THREE.Object3D | null = node; parent; parent = parent.parent) if (!parent.visible) return false;
       return true;
     };
+    const sweepHandle = sweepProgressHandleRef.current;
+    if (sweepHandle && sweepFeature) labels.push({ key: `sweep:${sweepFeature.id}`, anchor: sweepHandle.handle, name: uiText("sweep.progress", {}, locale), value: sweepHandle.progress(), unit: "percent", color: "other", min: 0, max: 100, onCommit: (pathProgress) => onFloatingFeatureChange?.(sweepFeature.id, { pathProgress }) });
     const axisColor = (direction?: { x: number; y: number; z: number }): ParameterHandleLabel["color"] => {
       if (!direction) return "other";
       const length = Math.hypot(direction.x, direction.y, direction.z);
@@ -5025,6 +5046,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
         {floatingBoolean ? <select className="kercad-context-object-select" aria-label={uiText("sidebar.object", {}, locale)} value={floatingBoolean.sourceObjectId} onChange={(event) => onFloatingFeatureChange?.(floatingBoolean.id, { sourceObjectId: event.target.value })}>{booleanObjects.filter((object) => object.id !== floatingBoolean.objectId).map((object) => <option key={object.id} value={object.id}>{object.name}</option>)}</select> : null}
         {floatingFeature?.kind === "sketch" && !floatingFeature.generatedPath ? <button type="button" aria-label={uiText("operation.editSketch", {}, locale)} title={uiText("operation.editSketch", {}, locale)} onClick={() => onEditSketch?.(floatingFeature.id)}><ToolbarEditOperationIcon /></button> : null}
         {floatingFeature?.kind === "faceExtrude" ? <button type="button" aria-label={uiText("operation.editFace", {}, locale)} title={uiText("operation.editFace", {}, locale)} onClick={() => onEditFaceExtrudeSelection?.(floatingFeature.id)}><ToolbarEditOperationIcon /></button> : null}
+        {sweepFeature ? <ViewportFloatingNumberInput locale={locale} value={sweepProgressPreview ?? sweepFeature.pathProgress ?? 100} unit="percent" displayUnit={displayUnit} snap={1} label={uiText("sweep.progress", {}, locale)} min={0} max={100} onCommit={(pathProgress) => onFloatingFeatureChange?.(sweepFeature.id, { pathProgress })} /> : null}
         {floatingFeature?.kind === "extrude" && !floatingFeature.endSketchId && !floatingFeature.pathSketchId ? <ViewportFloatingNumberInput locale={locale} value={floatingFeature.distance} unit="length" displayUnit={displayUnit} snap={snap} label={uiText("sidebar.depth", {}, locale)} min={-200} max={200} onCommit={(distance) => onFloatingFeatureChange?.(floatingFeature.id, { distance })} /> : null}
         {showTaper && !faceExtrudeControls ? <ViewportFloatingNumberInput locale={locale} value={taperPreview ?? taperValue} unit="angle" displayUnit={displayUnit} snap={snap} label={uiText("extrude.taperAngle", {}, locale)} min={-89} max={89} onCommit={(angle) => taperCommit.current(angle)} /> : null}
         {floatingFeature?.kind === "revolve" ? <><button type="button" aria-label={uiText("operation.editFace", {}, locale)} title={uiText("operation.editFace", {}, locale)} onClick={() => onEditRevolveFace?.(floatingFeature.id)}><ToolbarEditOperationIcon /><small>F</small></button><button type="button" aria-label={uiText("operation.editAxis", {}, locale)} title={uiText("operation.editAxis", {}, locale)} onClick={() => onEditRevolveAxis?.(floatingFeature.id)}><ToolbarEditOperationIcon /><small>A</small></button><ViewportFloatingNumberInput locale={locale} value={revolveAnglePreview ?? floatingFeature.angle} unit="angle" displayUnit={displayUnit} snap={snap} label={uiText("sketch.angle", {}, locale)} min={-360} max={360} onCommit={(angle) => onFloatingFeatureChange?.(floatingFeature.id, { angle: Math.abs(angle) < 1 ? (angle < 0 ? -1 : 1) : angle })} /></> : null}

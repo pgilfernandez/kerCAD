@@ -103,6 +103,8 @@ export type ExtrudeFeature = BaseFeature & {
   endSketchId?: string;
   /** Sweep profile (sketchId, or selected face) along this sketch. */
   pathSketchId?: string;
+  /** Percentage of the spine's arc length, from its start. Missing means 100%. */
+  pathProgress?: number;
   profileFaceReferenceId?: string;
   distance: number;
   symmetric: boolean;
