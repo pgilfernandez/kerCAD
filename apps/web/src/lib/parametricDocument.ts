@@ -451,6 +451,7 @@ export function normalizeParametricDocument(document: ParametricDocument): Param
     object.visible ??= true;
     object.locked ??= false;
     object.expanded ??= true;
+    if (object.originRotation && ![object.originRotation.x, object.originRotation.y, object.originRotation.z].every(Number.isFinite)) delete object.originRotation;
     if (object.referenceMesh) {
       const image = object.referenceMesh.image;
       if (image && (!/^data:image\/(?:png|jpeg|webp);base64,/i.test(image.dataUrl) || image.dataUrl.length > 15 * 1024 * 1024 || !Number.isFinite(image.width) || !Number.isFinite(image.height) || image.width <= 0 || image.height <= 0)) throw new Error(`${object.name}: reference image is invalid.`);

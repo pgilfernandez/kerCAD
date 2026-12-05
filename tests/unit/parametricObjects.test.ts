@@ -20,6 +20,9 @@ import {
   duplicateParametricSelection,
   lastOperationForObject,
   moveParametricObjectOrigin,
+  parametricObjectOriginRotation,
+  rotateParametricObjectOrigin,
+  rotateParametricObjectAroundLocalAxis,
   objectIdForFeature,
   parametricObjectTree,
   renameParametricSelection,
@@ -34,9 +37,48 @@ import {
   updateParametricTreeSelection,
   updateParametricShapeParameter,
 } from "@/lib/parametricObjects";
-import { createFilletFeature, createLinearPatternFeature, createPrimitiveFeature, createStarterDocument } from "@/lib/parametricDocument";
+import { createFilletFeature, createLinearPatternFeature, createPrimitiveFeature, createStarterDocument, normalizeParametricDocument } from "@/lib/parametricDocument";
+import { parametricGeometryFingerprint } from "@/lib/parametricBuildState";
 
 describe("parametric object workflow", () => {
+  it("reorients and persists the origin without changing geometry, even with nonuniform scale", () => {
+    const document = createStarterDocument(123);
+    const object = document.objects[0];
+    object.transform.rotation = { x: 20, y: 30, z: 40 };
+    object.transform.scale = { x: 2, y: 3, z: .5 };
+    const geometry = parametricGeometryFingerprint(document);
+    const features = structuredClone(document.features);
+    rotateParametricObjectOrigin(document, object.id, "z", 90);
+    expect(object.originRotation).toEqual({ x: 0, y: 0, z: 90 });
+    expect(parametricObjectOriginRotation(object)).not.toEqual(object.transform.rotation);
+    expect(document.features).toEqual(features);
+    expect(parametricGeometryFingerprint(document)).toBe(geometry);
+    const restored = normalizeParametricDocument(JSON.parse(JSON.stringify(document)));
+    expect(restored.objects[0].originRotation).toEqual(object.originRotation);
+    rotateParametricObjectOrigin(document, object.id, "z", -90);
+    expect(parametricObjectOriginRotation(object)).toEqual(object.transform.rotation);
+  });
+
+  it("uses the edited origin axes for subsequent object rotations", () => {
+    const document = createStarterDocument(123);
+    const object = document.objects[0];
+    rotateParametricObjectOrigin(document, object.id, "z", 90);
+    rotateParametricObjectAroundLocalAxis(document, object.id, "x", 45);
+    expect(object.transform.rotation).toEqual({ x: 0, y: 45, z: 0 });
+    expect(object.originRotation).toEqual({ x: 0, y: 0, z: 90 });
+  });
+
+  it("rejects invalid origin rotations and preserves locked origins", () => {
+    const document = createStarterDocument(123);
+    const object = document.objects[0];
+    rotateParametricObjectOrigin(document, object.id, "x", NaN);
+    expect(object.originRotation).toBeUndefined();
+    object.locked = true;
+    rotateParametricObjectOrigin(document, object.id, "x", 30);
+    expect(object.originRotation).toBeUndefined();
+    object.originRotation = { x: Infinity, y: 0, z: 0 };
+    expect(normalizeParametricDocument(document).objects[0].originRotation).toBeUndefined();
+  });
   it("adds a simple shape as a real sketch and extrusion", () => {
     const document = createStarterDocument(123);
     const objectId = document.objects[0].id;

@@ -1632,8 +1632,8 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
       const hits = raycaster.intersectObject(marker, true);
       const snapHit = !editableId ? hits.find((candidate) => candidate.object.userData.snapDragHandle) : null;
       const translationHit = hits.find((candidate) => candidate.object.userData.originDragHandle);
-      const rotationHit = !editableId && !snapHit && !translationHit ? hits.find((candidate) => candidate.object.userData.rotationAxis) : null;
-      const hit = editableId ? hits[0] : snapHit ?? translationHit ?? rotationHit;
+      const rotationHit = !snapHit && !translationHit ? hits.find((candidate) => candidate.object.userData.rotationAxis) : null;
+      const hit = snapHit ?? translationHit ?? rotationHit ?? (editableId ? hits.find((candidate) => candidate.object.userData.originCenter) : null);
       return hit ? { editable: Boolean(editableId), snap: Boolean(snapHit), hit, marker, targetId: targetId!, targetKind, rotationAxis: rotationHit?.object.userData.rotationAxis as "x" | "y" | "z" | undefined, handleGroup: hit.object.userData.handleGroup as string | undefined } : null;
     };
     annotationPositionHandleRef.current = (event) => {
@@ -2269,7 +2269,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
       const originHandle = interaction ? null : originHandleAtPointer();
       setOriginHandleHover(originHandle);
       if (originHandle) {
-        sketchPreviewRoot = sketchTransformRootForFeature(originHandle.targetId);
+        sketchPreviewRoot = originHandle.editable ? null : sketchTransformRootForFeature(originHandle.targetId);
         sketchPreviewStartWorldPosition = sketchPreviewRoot?.getWorldPosition(new THREE.Vector3()) ?? null;
         sketchPreviewStartWorldQuaternion = sketchPreviewRoot?.getWorldQuaternion(new THREE.Quaternion()) ?? null;
         const worldOrigin = originHandle.marker.getWorldPosition(new THREE.Vector3());
@@ -2298,7 +2298,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
             const guide = rotationGuideAt(worldOrigin, worldRotationAxis, rotationGuideReferenceVector, rotationGuideScale);
             rotationGuide = guide.group;
             rotationGuideHighlight = guide.highlight;
-            rotationPreview = referenceDragPreview ? null : rotationWireframePreviewAt(originHandle.targetId, originHandle.targetKind, worldOrigin);
+            rotationPreview = originHandle.editable || referenceDragPreview ? null : rotationWireframePreviewAt(originHandle.targetId, originHandle.targetKind, worldOrigin);
           } else {
             interaction = originHandle.editable ? "origin" : originHandle.snap ? "snapMove" : "axisMove";
             const hitAxis = originHandle.hit.object.userData.originAxis;
@@ -3540,7 +3540,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
     clearObjectOriginLayer(layer);
     for (const origin of objectOrigins) {
       if (!origin.visible) continue;
-      const marker = objectOriginMarker(origin.objectId, origin.objectId === editableOriginId, "object", origin.positionVisible !== false, origin.rotationEditable && origin.objectId !== editableOriginId, visualSection?.inverted !== false ? 1 : -1);
+      const marker = objectOriginMarker(origin.objectId, origin.objectId === editableOriginId, "object", origin.positionVisible !== false, origin.rotationEditable, visualSection?.inverted !== false ? 1 : -1);
       if (annotationStateRef.current.annotations?.some((annotation) => annotation.id === origin.objectId)) {
         // Include nested groups (ArrowHelper) so Three.js sorts the entire triad
         // above annotation strokes, labels and endpoint handles.

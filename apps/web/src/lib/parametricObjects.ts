@@ -1004,6 +1004,11 @@ export function applyParametricSelectionWorldDelta(
   }
 }
 
+const rotationMatrix = (rotation: { x: number; y: number; z: number }) => parametricTransformMatrix({
+  position: { x: 0, y: 0, z: 0 },
+  rotation,
+});
+
 export function applyParametricSelectionWorkplaneRotation(
   document: ParametricDocument,
   id: string,
@@ -1015,10 +1020,6 @@ export function applyParametricSelectionWorkplaneRotation(
   const axisVector = new THREE.Vector3(axis.x, axis.y, axis.z);
   if (axisVector.lengthSq() < 1e-10) return;
   const delta = new THREE.Matrix4().makeRotationAxis(axisVector.normalize(), THREE.MathUtils.degToRad(deltaDegrees));
-  const rotationMatrix = (rotation: { x: number; y: number; z: number }) => parametricTransformMatrix({
-    position: { x: 0, y: 0, z: 0 },
-    rotation,
-  });
   if (kind === "object") {
     const object = document.objects.find((candidate) => candidate.id === id);
     if (object) {
@@ -1039,6 +1040,20 @@ export function applyParametricSelectionWorkplaneRotation(
   else feature.transform.rotation = parametricRotationFromMatrix(nextLocal);
 }
 
+/** Orientation of the origin axes in the document, without changing geometry placement. */
+export function parametricObjectOriginRotation(object: ParametricObject) {
+  return parametricRotationFromMatrix(rotationMatrix(object.transform.rotation).multiply(rotationMatrix(object.originRotation ?? { x: 0, y: 0, z: 0 })));
+}
+
+export function rotateParametricObjectOrigin(document: ParametricDocument, id: string, axis: "x" | "y" | "z", deltaDegrees: number) {
+  const object = document.objects.find((candidate) => candidate.id === id);
+  if (!object || object.locked || !Number.isFinite(deltaDegrees)) return;
+  const direction = axis === "x" ? new THREE.Vector3(1, 0, 0) : axis === "y" ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
+  const orientation = rotationMatrix(object.originRotation ?? { x: 0, y: 0, z: 0 });
+  orientation.multiply(new THREE.Matrix4().makeRotationAxis(direction, THREE.MathUtils.degToRad(deltaDegrees)));
+  object.originRotation = parametricRotationFromMatrix(orientation);
+}
+
 export function rotateParametricObjectAroundLocalAxis(
   document: ParametricDocument,
   id: string,
@@ -1056,6 +1071,7 @@ export function rotateParametricObjectAroundLocalAxis(
     "ZYX",
   ));
   const direction = axis === "x" ? new THREE.Vector3(1, 0, 0) : axis === "y" ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
+  if (object.originRotation) direction.transformDirection(rotationMatrix(object.originRotation));
   current.multiply(new THREE.Quaternion().setFromAxisAngle(direction, THREE.MathUtils.degToRad(deltaDegrees)));
   object.transform.rotation = parametricRotationFromMatrix(new THREE.Matrix4().makeRotationFromQuaternion(current));
   transformParametricObjectTopologyHints(document, id, previousTransform);

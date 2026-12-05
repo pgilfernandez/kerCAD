@@ -249,6 +249,8 @@ export type ParametricObject = {
   visible: boolean;
   locked: boolean;
   expanded: boolean;
+  /** Local orientation of the editable origin frame, independent of geometry placement. */
+  originRotation?: ParametricVector3;
   transform: {
     position: ParametricVector3;
     rotation: ParametricVector3;

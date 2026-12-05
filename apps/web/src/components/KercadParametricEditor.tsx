@@ -143,6 +143,8 @@ import {
   duplicateParametricSelection,
   lastOperationForObject,
   moveParametricObjectOrigin,
+  parametricObjectOriginRotation,
+  rotateParametricObjectOrigin,
   objectIdForFeature,
   canReorderParametricSelection,
   canReorderAnnotation,
@@ -1274,9 +1276,9 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     objectId: object.id,
     visible: object.visible !== false && object.id === selectedOriginObjectId && (showPositionTriad || showRotationTriad || object.id === originEditObjectId),
     position: object.transform.position,
-    rotation: object.transform.rotation,
+    rotation: parametricObjectOriginRotation(object),
     positionVisible: showPositionTriad || object.id === originEditObjectId,
-    rotationEditable: object.id === selectedOriginObjectId && showRotationTriad,
+    rotationEditable: object.id === originEditObjectId || (object.id === selectedOriginObjectId && showRotationTriad),
   })), ...(selectedAnnotation && selectedAnnotationPoint ? [{
     objectId: selectedAnnotation.id,
     visible: selectedAnnotation.visible && document.annotationGroup?.visible !== false && (showPositionTriad || (selectedAnnotation.kind === "circle" || selectedAnnotation.kind === "rectangle") && selectedAnnotation.mode === "planar" && showRotationTriad),
@@ -4509,6 +4511,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
             mutate((draft) => {
             const annotation = draft.annotations?.find((item) => item.id === objectId);
             if ((annotation?.kind === "circle" || annotation?.kind === "rectangle")) annotation.rotation = rotatedCircleAnnotation(annotation.rotation, localAxis, deltaDegrees);
+            else if (objectId === originEditObjectId) rotateParametricObjectOrigin(draft, objectId, localAxis, deltaDegrees);
             else rotateParametricObjectAroundLocalAxis(draft, objectId, localAxis, deltaDegrees);
             });
           }}
