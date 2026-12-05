@@ -5152,10 +5152,13 @@ function ViewCube({ orientation, onDirection }: { orientation: CameraOrientation
     className="view-cube"
     aria-label={uiText("ui.kercadparametriceditor.cubo.de.vistas.interactivo.48a94b")}
     onPointerDown={(event) => {
-      if (event.button !== 0) return;
+      if (event.button !== 0 || !event.isPrimary) return;
+      event.preventDefault();
+      event.stopPropagation();
       setHoveredSurfaceId(surfaceAt(event.clientX, event.clientY, event.currentTarget)?.id ?? null);
       dragRef.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, azimuth: orientation.azimuth, polar: orientation.polar };
       draggedRef.current = false;
+      event.currentTarget.setPointerCapture(event.pointerId);
     }}
     onPointerMove={(event) => {
       const drag = dragRef.current;
@@ -5165,7 +5168,7 @@ function ViewCube({ orientation, onDirection }: { orientation: CameraOrientation
       }
       const dx = event.clientX - drag.x;
       const dy = event.clientY - drag.y;
-      if (Math.abs(dx) + Math.abs(dy) < 3) return;
+      if (Math.hypot(dx, dy) < (event.pointerType === "mouse" ? 3 : 8)) return;
       draggedRef.current = true;
       setHoveredSurfaceId(null);
       if (!event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.setPointerCapture(event.pointerId);
@@ -5174,18 +5177,23 @@ function ViewCube({ orientation, onDirection }: { orientation: CameraOrientation
       onDirection([Math.sin(polar) * Math.sin(azimuth), Math.cos(polar), Math.sin(polar) * Math.cos(azimuth)], false);
     }}
     onPointerUp={(event) => {
-      if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+      const drag = dragRef.current;
+      if (!drag || drag.pointerId !== event.pointerId) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const moved = draggedRef.current || Math.hypot(event.clientX - drag.x, event.clientY - drag.y) >= (event.pointerType === "mouse" ? 3 : 8);
+      const surface = moved ? null : surfaceAt(event.clientX, event.clientY, event.currentTarget);
       dragRef.current = null;
-      window.setTimeout(() => { draggedRef.current = false; }, 0);
+      draggedRef.current = false;
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+      if (event.pointerType !== "mouse") setHoveredSurfaceId(null);
+      if (surface) onDirection(surface.direction, true);
     }}
     onPointerCancel={() => { dragRef.current = null; draggedRef.current = false; setHoveredSurfaceId(null); }}
+    onLostPointerCapture={(event) => { if (dragRef.current?.pointerId === event.pointerId) { dragRef.current = null; draggedRef.current = false; setHoveredSurfaceId(null); } }}
     onPointerLeave={() => { if (!dragRef.current) setHoveredSurfaceId(null); }}
-    onClick={() => {
-      const surface = projected.find((candidate) => candidate.id === hoveredSurfaceId);
-      if (surface) chooseDirection(surface.direction);
-    }}
   ><svg className="kercad-navicube" viewBox="0 0 82 82" role="group" aria-label={uiText("ui.kercadparametriceditor.view.directions.7bb8d1")}>
-    {projected.map((surface) => <g key={surface.id} className={`kercad-navicube-surface ${surface.kind} ${hoveredSurfaceId === surface.id ? "hovered" : ""}`} pointerEvents="none" role="button" tabIndex={0} aria-label={surface.label ? uiText("ui.kercadparametriceditor.view.81bf77", { value0: surface.label }) : uiText("ui.kercadparametriceditor.view.b4f03d", { value0: surface.kind, value1: surface.direction.join(", ") })} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); chooseDirection(surface.direction); } }}>
+    {projected.map((surface) => <g key={surface.id} className={`kercad-navicube-surface ${surface.kind} ${hoveredSurfaceId === surface.id ? "hovered" : ""}`} pointerEvents="none" role="button" tabIndex={0} aria-label={surface.label ? uiText("ui.kercadparametriceditor.view.81bf77", { value0: surface.label }) : uiText("ui.kercadparametriceditor.view.b4f03d", { value0: surface.kind, value1: surface.direction.join(", ") })} onClick={(event) => { if (event.detail === 0) chooseDirection(surface.direction); }} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); chooseDirection(surface.direction); } }}>
       <polygon points={surface.points.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ")} />
       {surface.label && surface.textTransform ? <text x={0} y={0} transform={surface.textTransform}>{surface.label}</text> : null}
     </g>)}
