@@ -279,7 +279,7 @@ function SketchRadialLeader({ center, label, radius, screenUnit }: { center: { x
   </g>;
 }
 
-function SketchDimensionInput({ id, label, indicator, value: storedValue, millimetersPerUnit = 1, accuracy, screenUnit, locale, align = "center", allowSigned = false, onCommit: commitStoredValue, onDelete }: { id: string; label: string; indicator: string; value: number; millimetersPerUnit?: number; accuracy: 1 | 2 | 3; screenUnit: number; locale: KercadLocale; align?: "center" | "start"; allowSigned?: boolean; onCommit?: (id: string, value: number) => void; onDelete?: (id: string) => void }) {
+function SketchDimensionInput({ id, label, indicator, value: storedValue, millimetersPerUnit = 1, nudgeStep = 0, accuracy, screenUnit, locale, align = "center", allowSigned = false, onCommit: commitStoredValue, onDelete }: { id: string; label: string; indicator: string; value: number; millimetersPerUnit?: number; nudgeStep?: number; accuracy: 1 | 2 | 3; screenUnit: number; locale: KercadLocale; align?: "center" | "start"; allowSigned?: boolean; onCommit?: (id: string, value: number) => void; onDelete?: (id: string) => void }) {
   const value = storedValue / millimetersPerUnit;
   const onCommit = commitStoredValue ? (key: string, next: number) => commitStoredValue(key, next * millimetersPerUnit) : undefined;
   const formatted = formatDimension(value, accuracy + Math.max(0, Math.ceil(Math.log10(millimetersPerUnit))));
@@ -304,7 +304,7 @@ function SketchDimensionInput({ id, label, indicator, value: storedValue, millim
     <rect className="sketch-dimension-editor-background" x={x} y={-pill.height / 2} width={pill.width} height={pill.height} rx={pill.radius} />
     {editing ? <foreignObject className="sketch-dimension-editor" x={0} y={0} width={(pill.width - controlsWidth) / screenUnit} height={26} transform={`translate(${x + indicatorWidth} ${-13 * screenUnit}) scale(${screenUnit})`}>
       <div className="sketch-dimension-editor-content" onPointerDown={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
-        <AdvancedNumberInput ariaLabel={label} caption={indicator} value={value} min={allowSigned ? undefined : 0.000001} unit={indicator === "A" ? "°" : ""} expressionUnit={indicator === "A" ? "deg" : millimetersPerUnit} displayUnit="mm" step={10 ** -accuracy} locale={locale} autoFocus inputRef={(input) => { inputRef.current = input; }} format={() => formatted} onEditing={(active) => { if (!active) setEditing(false); }} onCommit={(next) => onCommit?.(id, next)} />
+        <AdvancedNumberInput ariaLabel={label} caption={indicator} value={value} min={allowSigned ? undefined : 0.000001} unit={indicator === "A" ? "°" : ""} expressionUnit={indicator === "A" ? "deg" : millimetersPerUnit} displayUnit="mm" step={nudgeStep > 0 ? nudgeStep / millimetersPerUnit : 10 ** -accuracy} locale={locale} autoFocus inputRef={(input) => { inputRef.current = input; }} format={() => formatted} onEditing={(active) => { if (!active) setEditing(false); }} onCommit={(next) => onCommit?.(id, next)} />
       </div>
     </foreignObject> : null}
     <text className="sketch-dimension-editor-value" pointerEvents="none" x={x + indicatorWidth + (pill.width - controlsWidth) / 2} y={5 * screenUnit} fontSize={13 * screenUnit}>{editing ? "" : formatted}</text>
@@ -705,6 +705,7 @@ export function SketchWorkspace({
   const formatLength = (value: number, accuracy: 1 | 2 | 3) => formatDimension(value / millimetersPerUnit, accuracy + Math.max(0, Math.ceil(Math.log10(millimetersPerUnit))));
   const [snap, setSnap] = useState<GridSize>(() => normalizeSnapGrid(initialSnap, DEFAULT_SNAP_GRID));
   const [snapOpen, setSnapOpen] = useState(false);
+  const dimensionNudgeStep = (exactSnapStep ?? snapStep(snap)) / 2;
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, z: 0 });
   const [showDimensionLabels, setShowDimensionLabels] = useState(tool !== "freehand" && tool !== "freehandSmooth");
@@ -1803,7 +1804,7 @@ export function SketchWorkspace({
               const dimensionStart = pointById.get(segment.startId), dimensionEnd = pointById.get(segment.endId);
               if (constraints.length) return showConstraintLabels && dimensionStart && dimensionEnd ? constraints.map((constraint, index) => (
                 <SketchFixedLengthDimension key={`dimension-${constraint.id}`} start={dimensionStart} end={dimensionEnd} contour={dimensionContours.get(segment.id)} axis={constraint.axis} screenUnit={screenUnit} index={index} labelWidth={dimensionPillSize(formatDimension(constraint.value / millimetersPerUnit, workspace.accuracy + Math.max(0, Math.ceil(Math.log10(millimetersPerUnit)))), screenUnit, 60).width}>
-                  <SketchDimensionInput millimetersPerUnit={millimetersPerUnit} id={constraint.id} label={(constraint.axis === "x" ? uiText("sketch.distanceX", {}, locale) : constraint.axis === "z" ? uiText("sketch.distanceY", {}, locale) : uiText("sketch.dimensionLength", {}, locale))} indicator={constraint.axis === "x" ? "H" : constraint.axis === "z" ? "V" : "D"} value={constraint.value} accuracy={workspace.accuracy} screenUnit={screenUnit} locale={locale} onCommit={onUpdateConstraintValue} onDelete={onDeleteConstraint} />
+                  <SketchDimensionInput nudgeStep={dimensionNudgeStep} millimetersPerUnit={millimetersPerUnit} id={constraint.id} label={(constraint.axis === "x" ? uiText("sketch.distanceX", {}, locale) : constraint.axis === "z" ? uiText("sketch.distanceY", {}, locale) : uiText("sketch.dimensionLength", {}, locale))} indicator={constraint.axis === "x" ? "H" : constraint.axis === "z" ? "V" : "D"} value={constraint.value} accuracy={workspace.accuracy} screenUnit={screenUnit} locale={locale} onCommit={onUpdateConstraintValue} onDelete={onDeleteConstraint} />
                 </SketchFixedLengthDimension>
               )) : null;
               if (!showDimensionLabels) return null;
@@ -1828,7 +1829,7 @@ export function SketchWorkspace({
               const x = dimensions.reduce((total, dimension) => total + dimension.midpoint.x, 0) / dimensions.length;
               const z = dimensions.reduce((total, dimension) => total + dimension.midpoint.z, 0) / dimensions.length + labelOffset + 30 * screenUnit;
               return <g key={`angle-${constraint.id}`} transform={`translate(${x} ${z})`}>
-                <SketchDimensionInput id={constraint.id} label={uiText("sketch.angle", {}, locale)} indicator="A" value={constraint.value} accuracy={workspace.accuracy} screenUnit={screenUnit} locale={locale} allowSigned onCommit={onUpdateConstraintValue} onDelete={onDeleteConstraint} />
+                <SketchDimensionInput nudgeStep={dimensionNudgeStep} id={constraint.id} label={uiText("sketch.angle", {}, locale)} indicator="A" value={constraint.value} accuracy={workspace.accuracy} screenUnit={screenUnit} locale={locale} allowSigned onCommit={onUpdateConstraintValue} onDelete={onDeleteConstraint} />
               </g>;
             })}
           </g> : null}
@@ -1946,7 +1947,7 @@ export function SketchWorkspace({
               if (constraint?.kind === "radius" || constraint?.kind === "diameter") return <g key={`radius-${constraint.id}`}>
                 {leader}
                 <g transform={`translate(${radialPosition.x} ${radialPosition.z})`}>
-                <SketchDimensionInput millimetersPerUnit={millimetersPerUnit} id={constraint.id} label={(constraint.kind === "diameter" ? uiText("sidebar.diameter", {}, locale) : uiText("sidebar.radius", {}, locale))} indicator={constraint.kind === "diameter" ? "Ø" : "R"} value={constraint.value} accuracy={workspace.accuracy} screenUnit={screenUnit} locale={locale} align="start" onCommit={onUpdateConstraintValue} onDelete={onDeleteConstraint} />
+                <SketchDimensionInput nudgeStep={dimensionNudgeStep} millimetersPerUnit={millimetersPerUnit} id={constraint.id} label={(constraint.kind === "diameter" ? uiText("sidebar.diameter", {}, locale) : uiText("sidebar.radius", {}, locale))} indicator={constraint.kind === "diameter" ? "Ø" : "R"} value={constraint.value} accuracy={workspace.accuracy} screenUnit={screenUnit} locale={locale} align="start" onCommit={onUpdateConstraintValue} onDelete={onDeleteConstraint} />
                 </g>
               </g>;
               return <g key={`radius-${circle.id}`} pointerEvents="none">
@@ -1978,13 +1979,13 @@ export function SketchWorkspace({
               return <g key={`arc-dimensions-${segment.id}`}>
                 {(radialConstraint ? showConstraintLabels : showDimensionLabels) && <SketchRadialLeader center={arc.center} label={{ x: radialPosition.x + radialLabelWidth / 2, z: radialPosition.z }} radius={arc.radius} screenUnit={screenUnit} />}
                 {radialConstraint ? showConstraintLabels ? <g transform={`translate(${radialPosition.x} ${radialPosition.z})`}>
-                  <SketchDimensionInput millimetersPerUnit={millimetersPerUnit} id={radialConstraint.id} label={(radialConstraint.kind === "arcDiameter" ? uiText("sidebar.diameter", {}, locale) : uiText("sidebar.radius", {}, locale))} indicator={radialConstraint.kind === "arcDiameter" ? "Ø" : "R"} value={radialConstraint.value} accuracy={workspace.accuracy} screenUnit={screenUnit} locale={locale} align="start" onCommit={onUpdateConstraintValue} onDelete={onDeleteConstraint} />
+                  <SketchDimensionInput nudgeStep={dimensionNudgeStep} millimetersPerUnit={millimetersPerUnit} id={radialConstraint.id} label={(radialConstraint.kind === "arcDiameter" ? uiText("sidebar.diameter", {}, locale) : uiText("sidebar.radius", {}, locale))} indicator={radialConstraint.kind === "arcDiameter" ? "Ø" : "R"} value={radialConstraint.value} accuracy={workspace.accuracy} screenUnit={screenUnit} locale={locale} align="start" onCommit={onUpdateConstraintValue} onDelete={onDeleteConstraint} />
                 </g> : null : showDimensionLabels ? <g pointerEvents="none" transform={`translate(${radialPosition.x} ${radialPosition.z})`}>
                   <rect x={0} y={-radialPill.height / 2} width={radialPill.width} height={radialPill.height} rx={radialPill.radius} />
                   <text x={radialPill.width / 2} y={5 * screenUnit} fontSize={13 * screenUnit}>{radialLabel}</text>
                 </g> : null}
                 {angleConstraint && showConstraintLabels ? <g transform={`translate(${anglePosition.x} ${anglePosition.z})`}>
-                  <SketchDimensionInput id={angleConstraint.id} label={uiText("ui.sketchworkspace.arc.angle.90ac83", {}, locale)} indicator="A" value={angleConstraint.value} accuracy={workspace.accuracy} screenUnit={screenUnit} locale={locale} onCommit={onUpdateConstraintValue} onDelete={onDeleteConstraint} />
+                  <SketchDimensionInput nudgeStep={dimensionNudgeStep} id={angleConstraint.id} label={uiText("ui.sketchworkspace.arc.angle.90ac83", {}, locale)} indicator="A" value={angleConstraint.value} accuracy={workspace.accuracy} screenUnit={screenUnit} locale={locale} onCommit={onUpdateConstraintValue} onDelete={onDeleteConstraint} />
                 </g> : null}
               </g>;
             })}

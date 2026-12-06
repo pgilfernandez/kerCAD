@@ -5,6 +5,7 @@ import { openProjectDashboard } from "../fixtures/editorBrowserSession";
 test("keeps linear dimension text upright while editing and accepts calculations", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const document = createEmptyDocument();
+  document.workplane.snapSpacing = 2;
   document.name = "Dimension orientation";
   const object = createParametricObject(1);
   const sketch = createDrawnSketchFeature(1, {
@@ -53,4 +54,16 @@ test("keeps linear dimension text upright while editing and accepts calculations
   await input.fill("2cm + 1in");
   await input.press("Enter");
   await expect(dimension.locator(".sketch-dimension-editor-value")).toHaveText(/45\.4/);
+  await dimension.click();
+  await input.hover();
+  await page.mouse.wheel(0, -100);
+  await expect(input).toHaveValue(/46\.4/);
+  await page.mouse.wheel(0, 100);
+  await expect(input).toHaveValue(/45\.4/);
+  await page.getByRole("button", { name: "Snap spacing", exact: true }).click();
+  await page.locator("#kercad-snap-spacing-options").getByRole("button", { name: "5 mm", exact: true }).click();
+  await dimension.click();
+  await input.hover();
+  await page.mouse.wheel(0, -100);
+  await expect(input).toHaveValue(/47\.9/);
 });
