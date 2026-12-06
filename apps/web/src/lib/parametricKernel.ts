@@ -1597,7 +1597,7 @@ export async function parametricDropToWorkplaneDeltas(document: ParametricDocume
   return deltas;
 }
 
-/** Flatten planar faces; coplanar faces retain their relative positions. */
+/** Project parallel faces onto one shared plane, preserving their in-plane positions at any height. */
 export async function exportParametricFacesSvg(document: ParametricDocument, references: ParametricTopologyReference[]): Promise<string> {
   const { brep, solids, objects } = await buildExportSolids(document);
   const faces = references.map((reference) => {
@@ -1611,12 +1611,12 @@ export async function exportParametricFacesSvg(document: ParametricDocument, ref
     return { face, matrix, center, normal, color: object.color };
   });
   if (!faces.length) throw new Error(uiText("notice.svgSelectProfile"));
-  const coplanar = faces.every((face) => Math.abs(face.normal.dot(faces[0].normal)) > 1 - 1e-7 && Math.abs(face.center.clone().sub(faces[0].center).dot(faces[0].normal)) < 1e-5);
+  const parallel = faces.every((face) => Math.abs(face.normal.dot(faces[0].normal)) > 1 - 1e-7);
   const layers: SvgFillLayer[] = [], bounds: SvgPoint[] = [];
   let nextX = 0;
   for (const entry of faces) {
     const { face, matrix } = entry;
-    const { normal, center } = coplanar ? faces[0] : entry;
+    const { normal, center } = parallel ? faces[0] : entry;
     const x = new THREE.Vector3(1, 0, 0);
     if (Math.abs(normal.dot(x)) > .95) x.set(0, 1, 0);
     x.addScaledVector(normal, -x.dot(normal)).normalize();
@@ -1626,11 +1626,11 @@ export async function exportParametricFacesSvg(document: ParametricDocument, ref
       return { x: p.dot(x), z: p.dot(y) };
     } }));
     let minX = Infinity, maxX = -Infinity;
-    if (!coplanar) for (const { pointAt } of projected) for (let i = 0; i <= 64; i++) {
+    if (!parallel) for (const { pointAt } of projected) for (let i = 0; i <= 64; i++) {
       const x = pointAt(i / 64).x; minX = Math.min(minX, x); maxX = Math.max(maxX, x);
     }
-    const offset = coplanar ? 0 : nextX - minX;
-    if (!coplanar) nextX += maxX - minX + 5;
+    const offset = parallel ? 0 : nextX - minX;
+    if (!parallel) nextX += maxX - minX + 5;
     const key = (p: SvgPoint) => `${Math.round(p.x * 1e5)}:${Math.round(p.z * 1e5)}`;
     const edges = projected.map(({ edge, pointAt: original }) => {
       const pointAt = (t: number) => { const p = original(t); return { x: p.x + offset, z: p.z }; };

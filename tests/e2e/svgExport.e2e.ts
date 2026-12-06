@@ -68,6 +68,22 @@ describe("SVG export with the real OCCT kernel", () => {
     expect(svg).toContain('fill="#cc4455" stroke="none"');
     expect(svg.match(/<path /g)).toHaveLength(2);
   });
+  it.each(["z", "x"] as const)("keeps parallel %s-normal faces in their relative positions at different heights", async (axis) => {
+    const document = createStarterDocument(1), other = createStarterDocument(2);
+    const normal: [number, number, number] = axis === "z" ? [0, 0, 1] : [1, 0, 0];
+    const firstCenter: [number, number, number] = axis === "z" ? [0, 0, 20] : [10, 0, 10];
+    other.objects[0].transform.position = axis === "z" ? { x: 40, y: 0, z: 30 } : { x: 30, y: 40, z: 0 };
+    const secondCenter: [number, number, number] = axis === "z" ? [40, 0, 50] : [40, 40, 10];
+    const references = [faceReference(document, normal, firstCenter, 400), faceReference(other, normal, secondCenter, 400)];
+    document.objects.push(...other.objects); document.features.push(...other.features);
+    const svg = await exportParametricFacesSvg(document, references);
+    expect(svg).toContain('width="60mm" height="20mm"');
+    expect(svg.match(/ Z/g)).toHaveLength(2);
+    // Moving only along the normal must not change the exported projection.
+    other.objects[0].transform.position[axis] += 25;
+    references[1].reference.hint.centroid![axis === "z" ? 2 : 0] += 25;
+    expect(await exportParametricFacesSvg(document, references)).toBe(svg);
+  });
   it("rejects curved faces instead of silently flattening them", async () => {
     const document = createStarterDocument(1);
     const hole = createHoleFeature(1); hole.objectId = document.objects[0].id;
