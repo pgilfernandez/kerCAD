@@ -6191,9 +6191,26 @@ circle.sketch-preview-line {
   -webkit-text-fill-color: var(--theme-text-0f2740);
 }
 
-.sketch-dimension-editor-group:focus-within .sketch-dimension-editor-frame {
-  stroke: #f08036 !important;
-  stroke-width: 1.5;
+.sketch-dimension-editor .kercad-advanced-number-row { margin: 0; }
+.sketch-dimension-editor .kercad-advanced-number-group,
+.sketch-dimension-editor .kercad-advanced-number-field,
+.sketch-dimension-editor .kercad-advanced-number-field.selected,
+.sketch-dimension-editor .kercad-advanced-number-field:hover {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.sketch-dimension-editor .kercad-advanced-number-group .kercad-advanced-number-field > button,
+.sketch-dimension-editor .kercad-advanced-caption,
+.sketch-dimension-editor .kercad-advanced-unit { display: none; }
+.sketch-dimension-editor .kercad-advanced-number-group .kercad-advanced-number-field input {
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-weight: 500;
 }
 
 .sketch-segment-dimensions text {

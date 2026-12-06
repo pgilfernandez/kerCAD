@@ -24,6 +24,12 @@ test("keeps linear dimension text upright while editing and accepts calculations
   await dimension.click();
   const input = dimension.getByRole("textbox", { name: "Length", exact: true });
   await expect(input).toBeFocused();
+  await expect(dimension.locator("foreignObject button:visible")).toHaveCount(0);
+  const fieldStyle = await dimension.locator(".kercad-advanced-number-group").evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { border: style.borderTopWidth, background: style.backgroundColor, shadow: style.boxShadow };
+  });
+  expect(fieldStyle).toEqual({ border: "0px", background: "rgba(0, 0, 0, 0)", shadow: "none" });
   const orientation = await input.evaluate((element) => {
     const foreignObject = element.closest("foreignObject") as SVGGraphicsElement;
     const svg = foreignObject.getScreenCTM()!;
@@ -43,4 +49,8 @@ test("keeps linear dimension text upright while editing and accepts calculations
   await input.fill("20+25");
   await input.press("Enter");
   await expect(dimension.locator(".sketch-dimension-editor-value")).toHaveText(/45/);
+  await dimension.click();
+  await input.fill("2cm + 1in");
+  await input.press("Enter");
+  await expect(dimension.locator(".sketch-dimension-editor-value")).toHaveText(/45\.4/);
 });

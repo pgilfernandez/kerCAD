@@ -297,18 +297,18 @@ function SketchDimensionInput({ id, label, indicator, value: storedValue, millim
   const removeWidth = 22 * screenUnit;
   const indicatorWidth = 20 * screenUnit;
   const controlsWidth = removeWidth + indicatorWidth;
-  const pill = dimensionPillSize(formatted, screenUnit, editing ? 120 : 60);
+  const pill = dimensionPillSize(formatted, screenUnit, 60);
   const x = align === "start" ? 0 : -pill.width / 2;
   const borderInset = 0.75 * screenUnit;
   return <g className={`sketch-dimension-editor-group ${editing ? "editing" : ""}`} onPointerDown={(event) => { if (!editing) { event.preventDefault(); event.stopPropagation(); setEditing(true); } }}>
     <rect className="sketch-dimension-editor-background" x={x} y={-pill.height / 2} width={pill.width} height={pill.height} rx={pill.radius} />
-    {editing ? <foreignObject className="sketch-dimension-editor" x={0} y={0} width={pill.width / screenUnit} height={32} transform={`translate(${x} ${-14 * screenUnit}) scale(${screenUnit})`}>
-      <div className="sketch-dimension-editor-content" style={{ marginRight: removeWidth / screenUnit, width: `calc(100% - ${removeWidth / screenUnit}px)` }} onPointerDown={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
+    {editing ? <foreignObject className="sketch-dimension-editor" x={0} y={0} width={(pill.width - controlsWidth) / screenUnit} height={26} transform={`translate(${x + indicatorWidth} ${-13 * screenUnit}) scale(${screenUnit})`}>
+      <div className="sketch-dimension-editor-content" onPointerDown={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
         <AdvancedNumberInput ariaLabel={label} caption={indicator} value={value} min={allowSigned ? undefined : 0.000001} unit={indicator === "A" ? "°" : ""} expressionUnit={indicator === "A" ? "deg" : millimetersPerUnit} displayUnit="mm" step={10 ** -accuracy} locale={locale} autoFocus inputRef={(input) => { inputRef.current = input; }} format={() => formatted} onEditing={(active) => { if (!active) setEditing(false); }} onCommit={(next) => onCommit?.(id, next)} />
       </div>
     </foreignObject> : null}
     <text className="sketch-dimension-editor-value" pointerEvents="none" x={x + indicatorWidth + (pill.width - controlsWidth) / 2} y={5 * screenUnit} fontSize={13 * screenUnit}>{editing ? "" : formatted}</text>
-    <text visibility={editing ? "hidden" : undefined} className="sketch-dimension-editor-indicator" pointerEvents="none" x={x + indicatorWidth / 2} y={5 * screenUnit} fontSize={11 * screenUnit}>{indicator}</text>
+    <text className="sketch-dimension-editor-indicator" pointerEvents="none" x={x + indicatorWidth / 2} y={5 * screenUnit} fontSize={11 * screenUnit}>{indicator}</text>
     <line className="sketch-constraint-remove-separator" pointerEvents="none" x1={x + indicatorWidth} y1={-pill.height / 2 + 4 * screenUnit} x2={x + indicatorWidth} y2={pill.height / 2 - 4 * screenUnit} />
     <line className="sketch-constraint-remove-separator" pointerEvents="none" x1={x + pill.width - removeWidth} y1={-pill.height / 2 + 4 * screenUnit} x2={x + pill.width - removeWidth} y2={pill.height / 2 - 4 * screenUnit} />
     <g className="sketch-constraint-remove" role="button" tabIndex={0} aria-label={`${uiText("ui.sketchworkspace.delete.constraint.0e1bde", {}, locale)} ${label}`} onPointerDown={(event) => { event.preventDefault(); event.stopPropagation(); onDelete?.(id); }} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); event.stopPropagation(); onDelete?.(id); } }}>
