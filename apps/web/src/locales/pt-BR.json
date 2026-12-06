@@ -1634,7 +1634,11 @@
     "notice.svgExported": "SVG exportado.",
     "notice.svgExportFailed": "Não foi possível exportar o SVG. Selecione um esboço com geometria ou faces planas.",
     "dialog.svgSelectFaces": "Selecionar faces",
-    "notice.svgSelectFaces": "Selecione faces planas. Clique novamente em uma face selecionada para desmarcá-la."
+    "notice.svgSelectFaces": "Selecione faces planas. Clique novamente em uma face selecionada para desmarcá-la.",
+    "about2.media.play": "Reproduzir {title}",
+    "about2.media.pause": "Pausar {title}",
+    "about2.media.expand": "Ampliar {title}",
+    "about2.media.instructions": "Clique para pausar ou reproduzir; clique duas vezes ou pressione F para ampliar."
   },
   "content": {
     "about2": {
@@ -1674,49 +1678,49 @@
             "title": "design 3D paramétrico",
             "description": "uma hierarquia de etapas cria sólidos com parâmetros editáveis em qualquer fase do projeto",
             "id": "parametric",
-            "image": "/assets/kercad/index/features_old/model.webp",
+            "image": "/assets/kercad/index/features/features_parametric_design.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "adicionar/furo/comum",
             "description": "crie projetos complexos a partir de formas básicas",
             "id": "solid-modes",
-            "image": "/assets/kercad/index/features_old/model.webp",
+            "image": "/assets/kercad/index/features/features_add_hole_common.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "manipulador de parâmetros",
             "description": "edite os principais parâmetros das operações sem abrir o painel lateral",
             "id": "parameters",
-            "image": "/assets/kercad/index/features_old/manipulator-parameters.webp",
+            "image": "/assets/kercad/index/features/features_parameter_manipulator.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "manipulador de deslocamento",
             "description": "faça ajustes precisos nos eixos de coordenadas relativos ao objeto",
             "id": "translation",
-            "image": "/assets/kercad/index/features_old/manipulator-position.webp",
+            "image": "/assets/kercad/index/features/features_manipulator_translate.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "manipulador de rotação",
             "description": "faça rotações precisas nos eixos de coordenadas relativos ao objeto",
             "id": "rotation",
-            "image": "/assets/kercad/index/features_old/manipulator-rotation.webp",
+            "image": "/assets/kercad/index/features/features_manipulator_rotate.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "manipulador de escala",
             "description": "mais liberdade para deformar o objeto ou a operação",
             "id": "scale",
-            "image": "/assets/kercad/index/features_old/manipulator-scale.webp",
+            "image": "/assets/kercad/index/features/features_manipulator_scale.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "peças paramétricas",
@@ -1730,169 +1734,169 @@
             "title": "chanfro/arredondamento",
             "description": "suavize as arestas vivas com um chanfro ou arredondamento",
             "id": "fillet",
-            "image": "/assets/kercad/index/features_old/fillet.webp",
+            "image": "/assets/kercad/index/features/features_chamfer-fillet.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "extrusão linear",
             "description": "extrude um esboço ou uma face de uma geometria existente e edite também o ângulo de extrusão",
             "id": "extrusion",
-            "image": "/assets/kercad/index/features_old/extrusion.webp",
+            "image": "/assets/kercad/index/features/features_extrusion_linear.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "extrusão de imagens bitmap",
             "description": "transforme sua imagem `jpg` ou `png` em um projeto 3D em uma única etapa",
             "id": "bitmap",
-            "image": "/assets/kercad/index/features_old/bitmap.webp",
+            "image": "/assets/kercad/index/features/features_extrude_bitmap.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "revolução",
             "description": "extrusão radial ao redor de um eixo personalizado",
             "id": "revolve",
-            "image": "/assets/kercad/index/features_old/revolve.webp",
+            "image": "/assets/kercad/index/features/features_revolve.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "extrusão seguindo um caminho",
             "description": "para formas complexas (tubos, cabos, molas, ...), use um esboço 2D para o caminho e uma face ou outro esboço para o perfil",
             "id": "sweep",
-            "image": "/assets/kercad/index/features_old/sweep.webp",
+            "image": "/assets/kercad/index/features/features_extrude_path.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "esvaziamento",
             "description": "crie cavidades de forma rápida e simples",
             "id": "shell",
-            "image": "/assets/kercad/index/features_old/shell.webp",
+            "image": "/assets/kercad/index/features/features_shell.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "simetria",
             "description": "copie ou espelhe seu projeto",
             "id": "mirror",
-            "image": "/assets/kercad/index/features_old/mirror.webp",
+            "image": "/assets/kercad/index/features/features_simetry.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "matrizes lineares/polares",
             "description": "crie cópias lineares ou radiais de uma operação ou objeto inteiro, escolhendo a quantidade",
             "id": "patterns",
-            "image": "/assets/kercad/index/features_old/patterns.webp",
+            "image": "/assets/kercad/index/features/features_matrix.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "booleanas",
             "description": "para ajustes e configurações complexas entre objetos diferentes",
             "id": "booleans",
-            "image": "/assets/kercad/index/features_old/shell.webp",
+            "image": "/assets/kercad/index/features/features_booleans.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "vista de seção",
             "description": "veja melhor o interior dos seus projetos sem alterá-los",
             "id": "section",
-            "image": "/assets/kercad/index/features_old/section.webp",
+            "image": "/assets/kercad/index/features/features_cut.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "planos de trabalho",
             "description": "adicione geometria mais rapidamente em posições e ângulos diferentes da origem",
             "id": "workplane",
-            "image": "/assets/kercad/index/features_old/workplane.webp",
+            "image": "/assets/kercad/index/features/features_workplane.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "alinhamento de peças",
             "description": "mova seus objetos com precisão em relação aos demais",
             "id": "alignment",
-            "image": "/assets/kercad/index/features_old/alignment.webp",
+            "image": "/assets/kercad/index/features/features_alignment.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "reposicionar a origem dos objetos",
             "description": "modifique a origem de coordenadas do objeto sem alterar todas as operações já criadas",
             "id": "origin",
-            "image": "/assets/kercad/index/features_old/origin.webp",
+            "image": "/assets/kercad/index/features/features_edit_origin.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "anotações",
             "description": "adicione indicações visuais no espaço 3D para professores ou alunos",
             "id": "annotations",
-            "image": "/assets/kercad/index/features_old/annotations.webp",
+            "image": "/assets/kercad/index/features/features_annotations.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "esboços 2D",
             "description": "desenhe em um ambiente vetorial bidimensional para criar formas ou caminhos e extrudar depois",
             "id": "sketch",
-            "image": "/assets/kercad/index/features_old/sketch.webp",
+            "image": "/assets/kercad/index/features/features_sketches.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "ferramentas para desenhar e editar traçados vetoriais e seus nós",
             "description": "",
             "id": "nodes",
-            "image": "/assets/kercad/index/features_old/nodes.webp",
+            "image": "/assets/kercad/index/features/features_2d_vector_edit.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "importação de imagens vetoriais SVG nos esboços 2D",
             "description": "",
             "id": "svg",
-            "image": "/assets/kercad/index/features_old/sketch.webp",
+            "image": "/assets/kercad/index/features/features_svg_import.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "restrições",
             "description": "adicione restrições aos esboços 2D para criar desenho técnico",
             "id": "constraints",
-            "image": "/assets/kercad/index/features_old/sketch.webp",
+            "image": "/assets/kercad/index/features/features_constraints.mp4",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "desafios / tutoriais",
             "description": "ideais para aprender passo a passo ou para professores que querem ensinar com seus próprios exercícios.",
             "id": "tutorials",
-            "image": "/assets/kercad/documentation/challenge-player.webp",
-            "width": 1150,
-            "height": 660
+            "image": "/assets/kercad/index/features/features_challenges.mp4",
+            "width": 1280,
+            "height": 720
           },
           {
             "title": "gestão de projetos",
             "description": "crie, edite, duplique ou exclua sua coleção de projetos de forma rápida e simples",
             "id": "projects",
-            "image": "/assets/kercad/documentation/projects.webp",
-            "width": 860,
-            "height": 465
+            "image": "/assets/kercad/index/features/features_projects.jpg",
+            "width": 1280,
+            "height": 720
           },
           {
             "title": "gestão de desafios",
             "description": "crie, edite, duplique, execute ou exclua sua coleção de desafios ou tutoriais",
             "id": "challenges",
-            "image": "/assets/kercad/documentation/challenge.webp",
-            "width": 1150,
-            "height": 792
+            "image": "/assets/kercad/index/features/features_challengess.jpg",
+            "width": 1280,
+            "height": 720
           },
           {
             "title": "importar",
@@ -1914,17 +1918,17 @@
             "title": "temas",
             "description": "escolha modo claro/escuro e uma cor de destaque personalizada para criar seu próprio tema",
             "id": "themes",
-            "image": "/assets/kercad/index/features_old/themes.webp",
+            "image": "/assets/kercad/index/features/features_themes.jpg",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "idioma",
             "description": "escolha entre os disponíveis ou proponha adicionar o seu preferido",
             "id": "language",
-            "image": "/assets/kercad/index/features_old/themes.webp",
+            "image": "/assets/kercad/index/features/features_languages.jpg",
             "width": 1280,
-            "height": 850
+            "height": 720
           }
         ]
       },

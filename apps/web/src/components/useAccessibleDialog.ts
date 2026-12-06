@@ -62,7 +62,7 @@ export function useAccessibleDialog<T extends HTMLElement = HTMLElement>(open: b
     return () => {
       window.cancelAnimationFrame(frame);
       document.removeEventListener("keydown", handleKeyDown, true);
-      if (activeRef.current && opener?.isConnected) window.requestAnimationFrame(() => opener.focus());
+      if (activeRef.current && opener?.isConnected) window.requestAnimationFrame(() => opener.focus({ preventScroll: true }));
     };
   }, [open]);
 

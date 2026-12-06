@@ -173,7 +173,7 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
     </section>
     <section id="about2-features" className="about2-features">
       <h2 className="about2-container about2-section-title">{text.features.title}</h2>
-      {text.features.items.map((feature, index) => <article className={`about2-feature-band ${index % 2 === 0 ? "tinted" : ""}`} key={feature.id} style={{ "--feature-color": featureColors[index % featureColors.length] } as CSSProperties}>
+      {text.features.items.map((feature, index) => <article className={`about2-feature-band ${index % 2 === 0 ? "tinted" : ""}`} key={feature.id} data-feature-id={feature.id} style={{ "--feature-color": featureColors[index % featureColors.length] } as CSSProperties}>
         <div className={`about2-container about2-feature ${index % 2 ? "reverse" : ""}`}>
           <figure><About2FeatureImage src={feature.image} alt={feature.title} width={feature.width} height={feature.height} /></figure>
           <div className="about2-feature-copy"><h3>{feature.title}</h3>{feature.description && <p><Markdown options={markdownOptions}>{feature.description}</Markdown></p>}</div>
