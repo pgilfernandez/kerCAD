@@ -331,8 +331,8 @@ type KercadParametricEditorProps = {
   onExitToProjects?: (document: ParametricDocument) => void;
   challenge?: KercadChallenge | null;
   challengeEditor?: KercadChallenge | null;
-  onSaveChallenge?: (challenge: KercadChallenge, document: ParametricDocument) => void;
-  onSaveChallengeProgress?: (challenge: KercadChallenge, document: ParametricDocument) => Promise<void>;
+  onSaveChallenge?: (challenge: KercadChallenge) => void;
+  onSaveChallengeProgress?: (challenge: KercadChallenge) => Promise<void>;
   onCancelChallengeEdit?: () => void;
 };
 
@@ -4795,8 +4795,8 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
           }}
           onCancel={() => onCancelChallengeEdit?.()}
           onCollapse={() => setChallengeOpen(false)}
-          onSaveProgress={onSaveChallengeProgress ? (edited) => onSaveChallengeProgress(edited, structuredClone(latestDocumentRef.current)) : undefined}
-          onSave={(edited) => onSaveChallenge?.(edited, structuredClone(latestDocumentRef.current))}
+          onSaveProgress={onSaveChallengeProgress ? (edited) => onSaveChallengeProgress(edited) : undefined}
+          onSave={(edited) => onSaveChallenge?.(edited)}
         /></div> : null}
         {challenge && !sketchSession ? <div style={{ display: challengeOpen ? "contents" : "none" }}><ChallengePlayer challenge={challenge} dock={challengeDock} onDockChange={setChallengeDock} onClose={() => setChallengeOpen(false)} /></div> : null}
         {(challenge || challengeEditor) && !challengeOpen && !sketchSession ? <button className="kercad-challenge-reopen" type="button" title={uiText("ui.challengeplayer.expand.challenge.7b0e39", {}, locale)} aria-label={uiText("ui.challengeplayer.expand.challenge.7b0e39", {}, locale)} onClick={() => setChallengeOpen(true)}><ChallengeIcon size={24} /></button> : null}

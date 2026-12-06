@@ -180,7 +180,7 @@ export default function Home() {
       challenge.steps[0].title = kercadTranslate(locale, "challenge.firstStep");
       challenge.steps[0].body = kercadTranslate(locale, "challenge.firstStepBody");
     }
-    const document = structuredClone(challenge.workspaceDocument ?? createEmptyDocument());
+    const document = createEmptyDocument();
     document.name = challenge.title;
     const now = Date.now();
     setActiveChallenge(null);
@@ -263,13 +263,13 @@ export default function Home() {
     setEditingChallenge(null);
     transientEditorRef.current = false;
   };
-  const saveChallengeProgress = async (challenge: KercadChallenge, workspaceDocument: ParametricDocument) => {
-    const saved = { ...challenge, title: challenge.title.trim(), workspaceDocument: structuredClone(workspaceDocument), installedAt: Date.now() };
+  const saveChallengeProgress = async (challenge: KercadChallenge) => {
+    const saved = { ...challenge, title: challenge.title.trim(), installedAt: Date.now() };
     await saveInstalledChallenge(saved);
     setChallenges(await listInstalledChallenges());
   };
-  const finishChallengeEdit = async (challenge: KercadChallenge, workspaceDocument: ParametricDocument) => {
-    await saveChallengeProgress(challenge, workspaceDocument);
+  const finishChallengeEdit = async (challenge: KercadChallenge) => {
+    await saveChallengeProgress(challenge);
     setDashboardSection("challenges");
     activeRef.current = null;
     pendingDocumentRef.current = null;
@@ -426,6 +426,6 @@ export default function Home() {
     } finally { setBusy(false); }
   };
 
-  if (active) return <KercadParametricEditor key={`${active.id}:${editorSession}`} initialProject={active.document} sharedFileName={active.sharedSource?.fileName} onSaveShared={sharedEnabled && !editingChallenge ? saveActiveShared : undefined} challenge={activeChallenge} challengeEditor={editingChallenge} onSaveChallenge={(challenge, document) => void finishChallengeEdit(challenge, document)} onSaveChallengeProgress={saveChallengeProgress} onCancelChallengeEdit={cancelChallengeEdit} onProjectChange={persistActive} onProjectThumbnail={persistThumbnail} onExitToProjects={(document) => void leaveEditor(document)} />;
+  if (active) return <KercadParametricEditor key={`${active.id}:${editorSession}`} initialProject={active.document} sharedFileName={active.sharedSource?.fileName} onSaveShared={sharedEnabled && !editingChallenge ? saveActiveShared : undefined} challenge={activeChallenge} challengeEditor={editingChallenge} onSaveChallenge={(challenge) => void finishChallengeEdit(challenge)} onSaveChallengeProgress={saveChallengeProgress} onCancelChallengeEdit={cancelChallengeEdit} onProjectChange={persistActive} onProjectThumbnail={persistThumbnail} onExitToProjects={(document) => void leaveEditor(document)} />;
   return <ProjectDashboard onDuplicate={(project) => void duplicateProject(project)} onExport={(project) => void downloadProject(project)} sharedEnabled={sharedEnabled} onSharedSaved={() => void refresh()} projects={projects} challenges={challenges} busy={busy} section={dashboardSection} onSectionChange={setDashboardSection} onShowLanding={() => { window.location.href = "/"; }} onCreate={() => void createProject()} onOpen={(project) => { setActiveChallenge(null); setEditingChallenge(null); void openStoredProject(project); }} onImport={(file) => void importProject(file)} onImportChallenge={(file) => void installChallenge(file)} onCreateChallenge={() => editChallenge()} onEditChallenge={editChallenge} onDuplicateChallenge={(challenge) => void duplicateInstalledChallenge(challenge)} onExportChallenge={downloadChallenge} onStartChallenge={(challenge) => void startChallenge(challenge)} onDeleteChallenge={(challenge) => void (async () => { await deleteInstalledChallenge(challenge.id); setChallenges(await listInstalledChallenges()); })()} onRename={(project, name, author) => void renameProject(project, name, author)} onDelete={(project) => void (async () => { await deleteLibraryProject(project.id); await refresh(); })()} />;
 }

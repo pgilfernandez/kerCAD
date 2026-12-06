@@ -1,7 +1,5 @@
 import { normalizeChallengeParameters, type ChallengeParameter } from "@/lib/challengeParameters";
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
-import { createEmptyDocument, normalizeParametricDocument, validateDocument } from "@/lib/parametricDocument";
-import type { ParametricDocument } from "@/types/parametric";
 import { isLegacyChallengeFormat } from "@/lib/legacyBrand";
 import { uiText } from "@/lib/kercadI18n";
 import { createBrandMigrationStore, migrateLegacyLibrary } from "@/lib/libraryBrandMigration";
@@ -25,10 +23,17 @@ export type KercadChallenge = {
   installedAt: number;
   cover?: string;
   steps: KercadChallengeStep[];
-  workspaceDocument?: ParametricDocument;
   /** Only untouched server-installed challenges may be replaced automatically. */
   bundledSource?: { name: string; revision: string };
 };
+
+/** Persist only tutorial content, excluding legacy authoring documents and extra payloads. */
+export function challengeTutorialOnly(challenge: KercadChallenge): KercadChallenge {
+  const { id, title, description, author, categories, version, installedAt, cover, bundledSource } = challenge;
+  return structuredClone({ id, title, description, author, categories, version, installedAt, cover, bundledSource,
+    steps: challenge.steps.map(({ id, label, title, body, image, values }) => ({ id, label, title, body, image, values })),
+  });
+}
 
 export function createEmptyChallenge(): KercadChallenge {
   return {
@@ -38,13 +43,12 @@ export function createEmptyChallenge(): KercadChallenge {
     categories: [],
     version: 1,
     installedAt: Date.now(),
-    workspaceDocument: createEmptyDocument(),
     steps: [{ id: "step-1", label: uiText("ui.challengeeditor.step.0a0a95", { value0: 1 }), title: "First step", body: "Describe what the learner should do in this step.", values: [] }],
   };
 }
 
 export function duplicateChallenge(challenge: KercadChallenge, existing: KercadChallenge[]): KercadChallenge {
-  const copy = structuredClone(challenge);
+  const copy = challengeTutorialOnly(challenge);
   copy.id = createEmptyChallenge().id;
   copy.installedAt = Date.now();
   delete copy.bundledSource;
@@ -72,6 +76,7 @@ type ChallengeManifest = {
     image?: string;
     values?: ChallengeParameter[];
   }>;
+  /** Ignored legacy authoring payload; never loaded or exported. */
   workspace?: string;
 };
 
@@ -156,14 +161,7 @@ export async function importChallengePackage(file: File): Promise<KercadChalleng
       values: normalizeChallengeParameters(step.values),
     };
   });
-  let workspaceDocument: ParametricDocument | undefined;
-  if (manifest.workspace) {
-    const normalizedPath = manifest.workspace.replace(/^\.\//, "");
-    if (normalizedPath.includes("..") || normalizedPath.startsWith("/") || !files[normalizedPath]) throw new Error("The challenge workspace could not be found.");
-    const parsed = JSON.parse(strFromU8(files[normalizedPath])) as unknown;
-    if (!validateDocument(parsed)) throw new Error("The challenge workspace is not a valid kerCAD document.");
-    workspaceDocument = normalizeParametricDocument(parsed);
-  }
+  // Legacy packages may contain authoring geometry. Never load it into a tutorial.
   return {
     id: challengeId(manifest),
     title: manifest.title.trim(),
@@ -175,7 +173,6 @@ export async function importChallengePackage(file: File): Promise<KercadChalleng
     // Older packages omitted the cover to use the first step image.
     cover: manifest.cover === null ? undefined : safeAsset(files, manifest.cover) ?? steps.find((step) => step.image)?.image,
     steps,
-    workspaceDocument,
   };
 }
 
@@ -208,8 +205,6 @@ export function exportChallengePackage(challenge: KercadChallenge) {
     image: imagePath(step.image, `step-${index + 1}`),
     values: step.values?.length ? step.values : undefined,
   }));
-  const workspace = challenge.workspaceDocument ? "workspace.json" : undefined;
-  if (workspace && challenge.workspaceDocument) files[workspace] = strToU8(JSON.stringify(normalizeParametricDocument(challenge.workspaceDocument)));
   const manifest: ChallengeManifest = {
     format: "kercad-challenge",
     version: 1,
@@ -220,7 +215,6 @@ export function exportChallengePackage(challenge: KercadChallenge) {
     categories: challenge.categories?.length ? challenge.categories : undefined,
     cover: imagePath(challenge.cover, "cover") ?? null,
     steps,
-    workspace,
   };
   files["challenge.json"] = strToU8(JSON.stringify(manifest, null, 2));
   return new Blob([zipSync(files, { level: 6 }) as Uint8Array<ArrayBuffer>], { type: "application/zip" });
@@ -230,9 +224,21 @@ export async function listInstalledChallenges() {
   const database = await openChallengeLibrary();
   try {
     return await new Promise<KercadChallenge[]>((resolve, reject) => {
-      const request = database.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).getAll();
+      // Also remove embedded solutions from challenges saved by older versions.
+      const transaction = database.transaction(STORE_NAME, "readwrite");
+      const store = transaction.objectStore(STORE_NAME);
+      let challenges: KercadChallenge[] = [];
+      const request = store.getAll();
       request.onerror = () => reject(request.error ?? new Error("Could not read installed challenges."));
-      request.onsuccess = () => resolve((request.result as KercadChallenge[]).sort((a, b) => b.installedAt - a.installedAt));
+      request.onsuccess = () => {
+        challenges = (request.result as KercadChallenge[]).map((stored) => {
+          const tutorial = challengeTutorialOnly(stored);
+          if (JSON.stringify(stored) !== JSON.stringify(tutorial)) store.put(tutorial);
+          return tutorial;
+        }).sort((a, b) => b.installedAt - a.installedAt);
+      };
+      transaction.oncomplete = () => resolve(challenges);
+      transaction.onabort = transaction.onerror = () => reject(transaction.error ?? new Error("Could not read installed challenges."));
     });
   } finally { database.close(); }
 }
@@ -242,7 +248,7 @@ export async function saveInstalledChallenge(challenge: KercadChallenge) {
   try {
     await new Promise<void>((resolve, reject) => {
       const transaction = database.transaction(STORE_NAME, "readwrite");
-      const local = { ...challenge };
+      const local = challengeTutorialOnly(challenge);
       delete local.bundledSource;
       transaction.objectStore(STORE_NAME).put(local);
       transaction.oncomplete = () => resolve();
@@ -286,7 +292,7 @@ async function installedChallengeIds() {
 }
 
 function challengeContent(challenge: KercadChallenge) {
-  const content: Partial<KercadChallenge> = { ...challenge };
+  const content: Partial<KercadChallenge> = challengeTutorialOnly(challenge);
   delete content.installedAt;
   delete content.bundledSource;
   return JSON.stringify(content);
@@ -305,7 +311,7 @@ async function installBundledChallenge(name: string, revision: string, challenge
       request.onsuccess = () => {
         const existing = request.result as KercadChallenge | undefined;
         if (!existing || existing.bundledSource?.name === name || challengeContent(existing) === challengeContent(challenge)) {
-          store.put({ ...challenge, bundledSource: { name, revision } });
+          store.put({ ...challengeTutorialOnly(challenge), bundledSource: { name, revision } });
           updated = true;
         }
         transaction.objectStore(BUNDLE_STORE_NAME).put({ name, revision, challengeId: challenge.id } satisfies InstalledBundle);
