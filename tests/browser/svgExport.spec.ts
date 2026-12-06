@@ -1,34 +1,55 @@
 import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
+import sharp from "sharp";
+import { createStarterDocument } from "../../apps/web/src/lib/parametricDocument";
 import { openProjectDashboard } from "../fixtures/editorBrowserSession";
 
 test("keeps SVG export open while toggling faces and clears them after downloading", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await openProjectDashboard(page);
-  await page.getByRole("button", { name: /Create new 3D design/ }).click({ timeout: 60_000 });
+  const document = createStarterDocument();
+  document.name = "SVG face selection";
+  document.objects[0].color = "#d41721";
+  await openProjectDashboard(page, document);
+  await page.locator(".card-open").filter({ hasText: document.name }).click();
   await expect(page.locator("main.kercad-reference-shell")).not.toHaveAttribute("inert", "", { timeout: 60_000 });
-  await page.getByRole("button", { name: "Add shape", exact: true }).click();
-  await page.getByRole("button", { name: "Box", exact: true }).click();
-  await expect(page.locator(".kercad-reference-toast")).toContainText(/Box created/);
   await page.getByRole("button", { name: "Home view", exact: true }).click();
-  // Wait for the home-camera animation before picking the top and right faces.
-  await page.waitForTimeout(600);
+  // Locate the actual body instead of assuming a particular camera zoom or fit.
+  const facePoints = async () => {
+    const sidebar = await page.locator(".kercad-model-sidebar").boundingBox();
+    const { data, info } = await sharp(await page.screenshot()).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const rows = new Uint32Array(info.height), columns = new Uint32Array(info.width);
+    for (let y = 200; y < info.height - 100; y++) for (let x = 120; x < (sidebar?.x ?? info.width) - 20; x++) {
+      const i = (y * info.width + x) * info.channels;
+      if (data[i] > 70 && data[i] > data[i + 1] * 2 && data[i] > data[i + 2] * 2) { rows[y]++; columns[x]++; }
+    }
+    const xs = Array.from(columns.keys()).filter((x) => columns[x] > 20), ys = Array.from(rows.keys()).filter((y) => rows[y] > 20);
+    expect(xs.length).toBeGreaterThan(40); expect(ys.length).toBeGreaterThan(40);
+    const left = xs[0], top = ys[0], width = xs.at(-1)! - left, height = ys.at(-1)! - top;
+    return { top: { x: left + width * .5, y: top + height * .23 }, right: { x: left + width * .75, y: top + height * .6 } };
+  };
+  let points: Awaited<ReturnType<typeof facePoints>>;
+  await expect(async () => {
+    const before = await facePoints();
+    await page.waitForTimeout(100);
+    points = await facePoints();
+    expect(Math.hypot(points.top.x - before.top.x, points.top.y - before.top.y, points.right.x - before.right.x, points.right.y - before.right.y)).toBeLessThan(1);
+  }).toPass({ timeout: 30_000 });
   await page.getByRole("button", { name: "Export", exact: true }).click();
   const card = page.getByRole("group", { name: "SVG", exact: true });
   const picker = card.getByRole("button", { name: /Select faces/ });
   await picker.click();
   await expect(card).toBeVisible();
-  await page.mouse.click(720, 440);
+  await page.mouse.click(points!.top.x, points!.top.y);
   await expect(picker).toHaveText("Select faces (1)");
-  await page.mouse.click(800, 550);
+  await page.mouse.click(points!.right.x, points!.right.y);
   await expect(picker).toHaveText("Select faces (2)");
-  await page.mouse.click(720, 440);
+  await page.mouse.click(points!.top.x, points!.top.y);
   await expect(picker).toHaveText("Select faces (1)");
-  await page.mouse.click(800, 550);
+  await page.mouse.click(points!.right.x, points!.right.y);
   await expect(picker).toHaveText("Select faces");
   await expect(card.getByRole("button", { name: "Export", exact: true })).toBeDisabled();
-  await page.mouse.click(720, 440);
-  await page.mouse.click(800, 550);
+  await page.mouse.click(points!.top.x, points!.top.y);
+  await page.mouse.click(points!.right.x, points!.right.y);
   await expect(picker).toHaveText("Select faces (2)");
   const download = page.waitForEvent("download");
   await card.getByRole("button", { name: "Export", exact: true }).click();
