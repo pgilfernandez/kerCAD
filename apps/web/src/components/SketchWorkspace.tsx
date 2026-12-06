@@ -303,7 +303,7 @@ function SketchDimensionInput({ id, label, indicator, value: storedValue, millim
   return <g className={`sketch-dimension-editor-group ${editing ? "editing" : ""}`} onPointerDown={(event) => { if (!editing) { event.preventDefault(); event.stopPropagation(); setEditing(true); } }}>
     <rect className="sketch-dimension-editor-background" x={x} y={-pill.height / 2} width={pill.width} height={pill.height} rx={pill.radius} />
     {editing ? <foreignObject className="sketch-dimension-editor" x={0} y={0} width={pill.width / screenUnit} height={32} transform={`translate(${x} ${-14 * screenUnit}) scale(${screenUnit})`}>
-      <div style={{ marginRight: removeWidth / screenUnit }} onPointerDown={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
+      <div className="sketch-dimension-editor-content" style={{ marginRight: removeWidth / screenUnit, width: `calc(100% - ${removeWidth / screenUnit}px)` }} onPointerDown={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
         <AdvancedNumberInput ariaLabel={label} caption={indicator} value={value} min={allowSigned ? undefined : 0.000001} unit={indicator === "A" ? "°" : ""} expressionUnit={indicator === "A" ? "deg" : millimetersPerUnit} displayUnit="mm" step={10 ** -accuracy} locale={locale} autoFocus inputRef={(input) => { inputRef.current = input; }} format={() => formatted} onEditing={(active) => { if (!active) setEditing(false); }} onCommit={(next) => onCommit?.(id, next)} />
       </div>
     </foreignObject> : null}
