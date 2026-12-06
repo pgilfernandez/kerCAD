@@ -6,8 +6,15 @@ export type SvgPoint = { x: number; z: number };
 export const svgNumber = (value: number) => String(Math.abs(value) < 1e-9 ? 0 : Number(value.toFixed(6)));
 export const svgPoint = (point: SvgPoint) => `${svgNumber(point.x)} ${svgNumber(-point.z)}`;
 
+export type SvgFillLayer = { paths: string[]; color: string };
+
+export function svgFromPaths(paths: string[], bounds: SvgPoint[], title: string, color = "#000000") {
+  return svgFromLayers([{ paths, color }], bounds, title);
+}
+
 /** Geometry stays in millimeters; the SVG y axis is opposite the sketch y axis. */
-export function svgFromPaths(paths: string[], bounds: SvgPoint[], title: string) {
+export function svgFromLayers(layers: SvgFillLayer[], bounds: SvgPoint[], title: string) {
+  const paths = layers.flatMap((layer) => layer.paths);
   if (!paths.length || !bounds.length || bounds.some((p) => !Number.isFinite(p.x) || !Number.isFinite(p.z))) throw new Error("Empty or invalid SVG geometry");
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
   for (const p of bounds) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, -p.z); maxY = Math.max(maxY, -p.z); }
@@ -16,7 +23,13 @@ export function svgFromPaths(paths: string[], bounds: SvgPoint[], title: string)
   if (maxY - minY < .1) { minY -= .05; maxY += .05; }
   const width = svgNumber(maxX - minX), height = svgNumber(maxY - minY);
   const escaped = title.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]!);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${width}mm" height="${height}mm" viewBox="${svgNumber(minX)} ${svgNumber(minY)} ${width} ${height}">\n<title>${escaped}</title>\n<g fill="none" stroke="black" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round">\n${paths.map((d) => `<path d="${d}"/>`).join("\n")}\n</g>\n</svg>`;
+  // A compound path preserves holes regardless of contour orientation. Keep
+  // faces separate so overlapping faces never cancel each other's fill.
+  const body = layers.filter((layer) => layer.paths.length).map((layer) => {
+    const color = /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(layer.color) ? layer.color : "#000000";
+    return `<path fill="${color}" stroke="none" fill-rule="evenodd" d="${layer.paths.join(" ")}"/>`;
+  }).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${width}mm" height="${height}mm" viewBox="${svgNumber(minX)} ${svgNumber(minY)} ${width} ${height}">\n<title>${escaped}</title>\n${body}\n</svg>`;
 }
 
 export type SvgContourEdge = {
@@ -53,7 +66,7 @@ export function svgContourPaths(edges: SvgContourEdge[]) {
   return paths;
 }
 
-export function sketchProfileSvg(profile: SketchProfile, title: string) {
+export function sketchProfileSvg(profile: SketchProfile, title: string, color = "#000000") {
   const points = new Map(profile.points.map((p) => [p.id, p]));
   const bounds: SvgPoint[] = [];
   const edges = profile.segments.filter((s) => !s.construction).map((segment): SvgContourEdge => {
@@ -86,24 +99,24 @@ export function sketchProfileSvg(profile: SketchProfile, title: string) {
     const r = svgNumber(c.radius);
     paths.push(`M ${svgPoint({ x: c.x - c.radius, z: c.z })} A ${r} ${r} 0 1 0 ${svgPoint({ x: c.x + c.radius, z: c.z })} A ${r} ${r} 0 1 0 ${svgPoint({ x: c.x - c.radius, z: c.z })} Z`);
   }
-  return svgFromPaths(paths, bounds, title);
+  return svgFromPaths(paths, bounds, title, color);
 }
 
-export function sketchFeatureSvg(sketch: SketchFeature) {
+export function sketchFeatureSvg(sketch: SketchFeature, color = "#000000") {
   if (sketch.generatedPath) {
     if (sketch.generatedPath.kind === "helix") throw new Error("SVG requires a planar sketch");
     const points = generatedPathPoints(sketch.generatedPath).map((p) => ({ x: p.x, z: p.y }));
-    return svgFromPaths([points.map((p, i) => `${i ? "L" : "M"} ${svgPoint(p)}`).join(" ")], points, sketch.name);
+    return svgFromPaths([points.map((p, i) => `${i ? "L" : "M"} ${svgPoint(p)}`).join(" ")], points, sketch.name, color);
   }
-  if (sketch.profile.shape === "drawn") return sketchProfileSvg(sketch.profile.geometry, sketch.name);
+  if (sketch.profile.shape === "drawn") return sketchProfileSvg(sketch.profile.geometry, sketch.name, color);
   const profile = sketch.profile;
   if (profile.shape === "rectangle") {
     const x = profile.width / 2, z = profile.depth / 2;
     const points = [{ x: -x, z: -z }, { x, z: -z }, { x, z }, { x: -x, z }];
-    return svgFromPaths([points.map((p, i) => `${i ? "L" : "M"} ${svgPoint(p)}`).join(" ") + " Z"], points, sketch.name);
+    return svgFromPaths([points.map((p, i) => `${i ? "L" : "M"} ${svgPoint(p)}`).join(" ") + " Z"], points, sketch.name, color);
   }
   const rx = profile.diameter / 2, ry = profile.elliptical ? profile.radius2 ?? rx : rx;
-  return svgFromPaths([`M ${svgNumber(-rx)} 0 A ${svgNumber(rx)} ${svgNumber(ry)} 0 1 0 ${svgNumber(rx)} 0 A ${svgNumber(rx)} ${svgNumber(ry)} 0 1 0 ${svgNumber(-rx)} 0 Z`], [{ x: -rx, z: -ry }, { x: rx, z: ry }], sketch.name);
+  return svgFromPaths([`M ${svgNumber(-rx)} 0 A ${svgNumber(rx)} ${svgNumber(ry)} 0 1 0 ${svgNumber(rx)} 0 A ${svgNumber(rx)} ${svgNumber(ry)} 0 1 0 ${svgNumber(-rx)} 0 Z`], [{ x: -rx, z: -ry }, { x: rx, z: ry }], sketch.name, color);
 }
 
 /** Fit smooth cubic spans to native CAD curves, independent of display tessellation. */

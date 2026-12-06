@@ -1,4 +1,4 @@
-import { svgFromPaths, svgCurvePath, svgPoint, svgContourPaths, type SvgPoint } from "@/lib/parametricSvgExport";
+import { svgFromLayers, type SvgFillLayer, svgCurvePath, svgPoint, svgContourPaths, type SvgPoint } from "@/lib/parametricSvgExport";
 import { loadBrepWithOcct, type Brep, type BrepSolid } from "@/lib/brepKernel";
 import { sweepWireProgress } from "@/lib/sweepWireProgress";
 import { normalizeSweepProgress } from "@/lib/sweepProgress";
@@ -1608,11 +1608,11 @@ export async function exportParametricFacesSvg(document: ParametricDocument, ref
     const matrix = parametricTransformMatrix(object.transform);
     const center = new THREE.Vector3(...brep.faceCenter(face)).applyMatrix4(matrix);
     const normal = new THREE.Vector3(...brep.normalAt(face)).applyNormalMatrix(new THREE.Matrix3().getNormalMatrix(matrix)).normalize();
-    return { face, matrix, center, normal };
+    return { face, matrix, center, normal, color: object.color };
   });
   if (!faces.length) throw new Error(uiText("notice.svgSelectProfile"));
   const coplanar = faces.every((face) => Math.abs(face.normal.dot(faces[0].normal)) > 1 - 1e-7 && Math.abs(face.center.clone().sub(faces[0].center).dot(faces[0].normal)) < 1e-5);
-  const paths: string[] = [], bounds: SvgPoint[] = [];
+  const layers: SvgFillLayer[] = [], bounds: SvgPoint[] = [];
   let nextX = 0;
   for (const entry of faces) {
     const { face, matrix } = entry;
@@ -1645,9 +1645,9 @@ export async function exportParametricFacesSvg(document: ParametricDocument, ref
         return curve.path.slice(curve.path.indexOf(" C ") + 1);
       } };
     });
-    paths.push(...svgContourPaths(edges));
+    layers.push({ paths: svgContourPaths(edges), color: entry.color });
   }
-  return svgFromPaths(paths, bounds, references.map((reference) => reference.name).join(" / "));
+  return svgFromLayers(layers, bounds, references.map((reference) => reference.name).join(" / "));
 }
 
 export async function exportParametricFaceSvg(document: ParametricDocument, reference: ParametricTopologyReference): Promise<string> {

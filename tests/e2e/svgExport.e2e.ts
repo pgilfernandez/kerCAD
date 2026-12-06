@@ -46,13 +46,27 @@ describe("SVG export with the real OCCT kernel", () => {
     const svg = await exportParametricFaceSvg(document, faceReference(document, [0, 0, 1], [0, 0, 20], 400 - Math.PI * 16));
     expect(svg).toContain('width="20mm" height="20mm"');
     expect(svg).toContain('C ');
-    expect(svg.match(/<path /g)).toHaveLength(2);
+    expect(svg.match(/<path /g)).toHaveLength(1);
+    expect(svg).toContain(`fill="${document.objects[0].color}" stroke="none" fill-rule="evenodd"`);
+    expect(svg.match(/ Z/g)).toHaveLength(2);
   });
   it("exports multiple faces as separate closed contours without overlaps", async () => {
     const document = createStarterDocument(1);
     const svg = await exportParametricFacesSvg(document, [faceReference(document, [1, 0, 0], [10, 0, 10], 400), faceReference(document, [0, 0, 1], [0, 0, 20], 400)]);
     expect(svg).toContain('width="45mm" height="20mm"');
     expect(svg.match(/ Z/g)).toHaveLength(2);
+  });
+  it("preserves each object's color when exporting faces from multiple objects", async () => {
+    const document = createStarterDocument(1), other = createStarterDocument(2);
+    document.objects[0].color = "#112233";
+    other.objects[0].color = "#cc4455";
+    other.objects[0].transform.position.x = 40;
+    const references = [faceReference(document, [0, 0, 1], [0, 0, 20], 400), faceReference(other, [0, 0, 1], [40, 0, 20], 400)];
+    document.objects.push(...other.objects); document.features.push(...other.features);
+    const svg = await exportParametricFacesSvg(document, references);
+    expect(svg).toContain('fill="#112233" stroke="none"');
+    expect(svg).toContain('fill="#cc4455" stroke="none"');
+    expect(svg.match(/<path /g)).toHaveLength(2);
   });
   it("rejects curved faces instead of silently flattening them", async () => {
     const document = createStarterDocument(1);

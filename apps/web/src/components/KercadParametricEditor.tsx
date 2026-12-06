@@ -3738,8 +3738,8 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     if (!canExportSvg || svgExporting) return;
     setSvgExporting(true);
     try {
-      const content = sketchSession ? sketchProfileSvg(sketchSession.profile, document.name)
-        : svgFaces.length ? await exportParametricFacesSvg(document, svgFaces) : sketchFeatureSvg(svgSketch!);
+      const content = sketchSession ? sketchProfileSvg(sketchSession.profile, document.name, document.objects.find((object) => object.id === sketchSession.objectId)?.color ?? document.color)
+        : svgFaces.length ? await exportParametricFacesSvg(document, svgFaces) : sketchFeatureSvg(svgSketch!, document.objects.find((object) => object.id === svgSketch?.objectId)?.color ?? document.color);
       downloadBlob(new Blob([content], { type: "image/svg+xml;charset=utf-8" }), `${fileName(sketchSession ? document.name : exportFileName)}.svg`);
       setNotice({ type: "ok", text: t("notice.svgExported") });
       if (svgSelectingFaces) { setSvgSelectingFaces(false); setSelectingTopologyFaces(false); }

@@ -9,8 +9,9 @@ describe("parametric SVG export", () => {
     sketch.rotation = { x: 90, y: 30, z: 45 };
     sketch.offset = 200;
     sketch.name = '<profile & "test">';
-    const svg = sketchFeatureSvg(sketch);
+    const svg = sketchFeatureSvg(sketch, "#12ab34");
     expect(svg).toContain('width="20mm" height="20mm"');
+    expect(svg).toContain('fill="#12ab34" stroke="none" fill-rule="evenodd"');
     expect(svg).toContain('viewBox="-10 -10 20 20"');
     expect(svg).toContain('&lt;profile &amp; &quot;test&quot;&gt;');
   });
@@ -28,7 +29,7 @@ describe("parametric SVG export", () => {
     expect(svg).toContain('C 0 -5 10 -5 10 0');
     expect(svg).toContain('A 10 10 0 1 1 0 -10');
     expect(svg).toContain('A 2 2');
-    expect(svg.match(/<path /g)).toHaveLength(2);
+    expect(svg.match(/<path /g)).toHaveLength(1);
     expect(svg).not.toContain('100');
   });
 
@@ -49,7 +50,7 @@ describe("parametric SVG export", () => {
       { id: "da", startId: "d", endId: "a", kind: "line" },
       { id: "ef", startId: "e", endId: "f", kind: "line" },
     ], constraints: [] }, "Mixed");
-    expect(svg.match(/<path /g)).toHaveLength(2);
+    expect(svg.match(/<path /g)).toHaveLength(1);
     expect(svg.match(/ Z/g)).toHaveLength(1);
     expect(svg).toContain('M 0 0 L 10 0 L 10 -10 L 0 -10 L 0 0 Z');
     expect(svg).toContain('M 20 0 L 30 0');

@@ -6,7 +6,7 @@ test("exports the current unsaved sketch and the selected saved sketch as SVG", 
   await openProjectDashboard(page);
   await page.evaluate(() => localStorage.setItem("kercad.sketch-getting-started.v1.dismissed", "true"));
   await page.getByRole("button", { name: /Create new 3D design/ }).click({ timeout: 60_000 });
-  await expect(page.locator("main.kercad-reference-shell")).not.toHaveAttribute("inert", "");
+  await expect(page.locator("main.kercad-reference-shell")).not.toHaveAttribute("inert", "", { timeout: 60_000 });
   await page.getByRole("button", { name: "Export", exact: true }).click();
   const card = page.getByRole("group", { name: "SVG", exact: true });
   await expect(card.locator("strong")).toHaveText("SVG");
@@ -38,5 +38,7 @@ test("exports the current unsaved sketch and the selected saved sketch as SVG", 
   const downloadSaved = page.waitForEvent("download");
   await card.getByRole("button", { name: "Export", exact: true }).click();
   const savedContent = await readFile((await (await downloadSaved).path())!, "utf8");
-  expect(savedContent.replace(/<title>.*?<\/title>/, "")).toBe(content.replace(/<title>.*?<\/title>/, ""));
+  const geometryOnly = (svg: string) => svg.replace(/<title>.*?<\/title>/, "").replace(/fill="#[0-9a-f]+"/gi, "");
+  expect(savedContent).toContain('stroke="none" fill-rule="evenodd"');
+  expect(geometryOnly(savedContent)).toBe(geometryOnly(content));
 });
