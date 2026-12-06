@@ -1674,7 +1674,7 @@
             "title": "diseño 3D paramétrico",
             "description": "basado en una jerarquía de pasos en los que se crean sólidos basados en parámetros que son editables en cualquier etapa del diseño",
             "id": "parametric",
-            "image": "/assets/kercad/index/model.webp",
+            "image": "/assets/kercad/index/features_old/model.webp",
             "width": 1280,
             "height": 850
           },
@@ -1682,7 +1682,7 @@
             "title": "añadir/hueco/común",
             "description": "crea diseños complejos basadas en formas básicas",
             "id": "solid-modes",
-            "image": "/assets/kercad/index/model.webp",
+            "image": "/assets/kercad/index/features_old/model.webp",
             "width": 1280,
             "height": 850
           },
@@ -1690,7 +1690,7 @@
             "title": "manipulador de parámetros",
             "description": "para editar parámetros principales de operaciones sin necesidad de acceder al panel lateral",
             "id": "parameters",
-            "image": "/assets/kercad/index/manipulator-parameters.webp",
+            "image": "/assets/kercad/index/features_old/manipulator-parameters.webp",
             "width": 1280,
             "height": 850
           },
@@ -1698,7 +1698,7 @@
             "title": "manipulador desplazamiento",
             "description": "para ajustes precisos en los ejes coordenados relativos al objeto",
             "id": "translation",
-            "image": "/assets/kercad/index/manipulator-position.webp",
+            "image": "/assets/kercad/index/features_old/manipulator-position.webp",
             "width": 1280,
             "height": 850
           },
@@ -1706,7 +1706,7 @@
             "title": "manipulador rotación",
             "description": "para giros precisos en los ejes coordenados relativos al objeto",
             "id": "rotation",
-            "image": "/assets/kercad/index/manipulator-rotation.webp",
+            "image": "/assets/kercad/index/features_old/manipulator-rotation.webp",
             "width": 1280,
             "height": 850
           },
@@ -1714,7 +1714,7 @@
             "title": "manipulador de escala",
             "description": "mayor libertad para deformar el objeto u operación",
             "id": "scale",
-            "image": "/assets/kercad/index/manipulator-scale.webp",
+            "image": "/assets/kercad/index/features_old/manipulator-scale.webp",
             "width": 1280,
             "height": 850
           },
@@ -1722,7 +1722,7 @@
             "title": "piezas paramétricas",
             "description": "desde un simple cubo, pasando por cuñas y tubos hasta sólidos platónicos o texto 3D",
             "id": "primitives",
-            "image": "/assets/kercad/index/primitives.webp",
+            "image": "/assets/kercad/index/features_old/primitives.webp",
             "width": 1280,
             "height": 850
           },
@@ -1730,7 +1730,7 @@
             "title": "biselado/redondeado",
             "description": "suaviza las aristas vivas con un chaflán o redondeo",
             "id": "fillet",
-            "image": "/assets/kercad/index/fillet.webp",
+            "image": "/assets/kercad/index/features_old/fillet.webp",
             "width": 1280,
             "height": 850
           },
@@ -1738,7 +1738,7 @@
             "title": "extrusión lineal",
             "description": "extruye un boceto o una cara de una geometría existente con la opción de editar también el ángulo de extrusión",
             "id": "extrusion",
-            "image": "/assets/kercad/index/extrusion.webp",
+            "image": "/assets/kercad/index/features_old/extrusion.webp",
             "width": 1280,
             "height": 850
           },
@@ -1746,7 +1746,7 @@
             "title": "extrusión de imágenes bitmap",
             "description": "transforma tu imagen `jpg` o `png` en un diseño 3D en un simple paso",
             "id": "bitmap",
-            "image": "/assets/kercad/index/bitmap.webp",
+            "image": "/assets/kercad/index/features_old/bitmap.webp",
             "width": 1280,
             "height": 850
           },
@@ -1754,7 +1754,7 @@
             "title": "revolución",
             "description": "extrusión radial alrededor de un eje personalizado",
             "id": "revolve",
-            "image": "/assets/kercad/index/revolve.webp",
+            "image": "/assets/kercad/index/features_old/revolve.webp",
             "width": 1280,
             "height": 850
           },
@@ -1762,7 +1762,7 @@
             "title": "extrusión siguiendo un camino",
             "description": "para formas complejas (tuberías, cables, muelles, ...), usa un boceto 2D para definir el camino y una cara u otro boceto para definir la forma de la extrusión",
             "id": "sweep",
-            "image": "/assets/kercad/index/sweep.webp",
+            "image": "/assets/kercad/index/features_old/sweep.webp",
             "width": 1280,
             "height": 850
           },
@@ -1770,7 +1770,7 @@
             "title": "vaciado",
             "description": "crea huecos de una forma muy rápida y sencilla",
             "id": "shell",
-            "image": "/assets/kercad/index/shell.webp",
+            "image": "/assets/kercad/index/features_old/shell.webp",
             "width": 1280,
             "height": 850
           },
@@ -1778,7 +1778,7 @@
             "title": "simetría",
             "description": "copia o voltea tu diseño",
             "id": "mirror",
-            "image": "/assets/kercad/index/mirror.webp",
+            "image": "/assets/kercad/index/features_old/mirror.webp",
             "width": 1280,
             "height": 850
           },
@@ -1786,7 +1786,7 @@
             "title": "matrices lineal/polar",
             "description": "crea copias de una operación u objeto completo lineal o radialmente seleccionando el número de copias deseada",
             "id": "patterns",
-            "image": "/assets/kercad/index/patterns.webp",
+            "image": "/assets/kercad/index/features_old/patterns.webp",
             "width": 1280,
             "height": 850
           },
@@ -1794,7 +1794,7 @@
             "title": "booleanas",
             "description": "para ajustes y configuraciones complejas entre diferentes objetos",
             "id": "booleans",
-            "image": "/assets/kercad/index/shell.webp",
+            "image": "/assets/kercad/index/features_old/shell.webp",
             "width": 1280,
             "height": 850
           },
@@ -1802,7 +1802,7 @@
             "title": "vista de sección",
             "description": "para ver mejor el interior de tus diseños de forma no destructiva",
             "id": "section",
-            "image": "/assets/kercad/index/section.webp",
+            "image": "/assets/kercad/index/features_old/section.webp",
             "width": 1280,
             "height": 850
           },
@@ -1810,7 +1810,7 @@
             "title": "planos de trabajo",
             "description": "para añadir geometría de forma más rápida en posiciones y ángulos distintos a los del origen de coordenadas",
             "id": "workplane",
-            "image": "/assets/kercad/index/workplane.webp",
+            "image": "/assets/kercad/index/features_old/workplane.webp",
             "width": 1280,
             "height": 850
           },
@@ -1818,7 +1818,7 @@
             "title": "alineación de piezas",
             "description": "para mover tus objetos de forma precisa en relación a otros",
             "id": "alignment",
-            "image": "/assets/kercad/index/alignment.webp",
+            "image": "/assets/kercad/index/features_old/alignment.webp",
             "width": 1280,
             "height": 850
           },
@@ -1826,7 +1826,7 @@
             "title": "reposicionar origen de objetos",
             "description": "para modificar el origen de coordenadas del propio objeto sin tener que cambiar todas las operaciones ya creadas",
             "id": "origin",
-            "image": "/assets/kercad/index/origin.webp",
+            "image": "/assets/kercad/index/features_old/origin.webp",
             "width": 1280,
             "height": 850
           },
@@ -1834,7 +1834,7 @@
             "title": "anotaciones",
             "description": "para añadir indicaciones visuales en el espacio 3D para tus profesores o alumnos",
             "id": "annotations",
-            "image": "/assets/kercad/index/annotations.webp",
+            "image": "/assets/kercad/index/features_old/annotations.webp",
             "width": 1280,
             "height": 850
           },
@@ -1842,7 +1842,7 @@
             "title": "bocetos 2D",
             "description": "diseña en un entorno bidimensional basado en vectores para crear tus formas o caminos para extruir en pasos posteriores",
             "id": "sketch",
-            "image": "/assets/kercad/index/sketch.webp",
+            "image": "/assets/kercad/index/features_old/sketch.webp",
             "width": 1280,
             "height": 850
           },
@@ -1850,7 +1850,7 @@
             "title": "herramientas para dibujo y edición de trazos vectoriales y sus nodos",
             "description": "",
             "id": "nodes",
-            "image": "/assets/kercad/index/nodes.webp",
+            "image": "/assets/kercad/index/features_old/nodes.webp",
             "width": 1280,
             "height": 850
           },
@@ -1858,7 +1858,7 @@
             "title": "importación de imágenes vectoriales SVG dentro de los bocetos 2D",
             "description": "",
             "id": "svg",
-            "image": "/assets/kercad/index/sketch.webp",
+            "image": "/assets/kercad/index/features_old/sketch.webp",
             "width": 1280,
             "height": 850
           },
@@ -1866,7 +1866,7 @@
             "title": "restricciones",
             "description": "posibilidad de añadir restricciones a los bocetos 2D y crear con ello dibujo técnico",
             "id": "constraints",
-            "image": "/assets/kercad/index/sketch.webp",
+            "image": "/assets/kercad/index/features_old/sketch.webp",
             "width": 1280,
             "height": 850
           },
@@ -1898,7 +1898,7 @@
             "title": "importar",
             "description": "un proyecto antiguo kerCAD, imagen, SVG, STEP o STL",
             "id": "import",
-            "image": "/assets/kercad/index/import.webp",
+            "image": "/assets/kercad/index/features_old/import.webp",
             "width": 1280,
             "height": 850
           },
@@ -1906,7 +1906,7 @@
             "title": "exportar",
             "description": "tu proyecto en formato kerCAD, STEP o STL con control de la resolución de exportación",
             "id": "export",
-            "image": "/assets/kercad/index/export.webp",
+            "image": "/assets/kercad/index/features_old/export.webp",
             "width": 1280,
             "height": 850
           },
@@ -1914,7 +1914,7 @@
             "title": "temas",
             "description": "selecciona modo claro/oscuro y color de acento personalizado para crear tu tema personalizado",
             "id": "themes",
-            "image": "/assets/kercad/index/themes.webp",
+            "image": "/assets/kercad/index/features_old/themes.webp",
             "width": 1280,
             "height": 850
           },
@@ -1922,7 +1922,7 @@
             "title": "idioma",
             "description": "elige entre los disponibles o propón añadir el tuyo preferido",
             "id": "language",
-            "image": "/assets/kercad/index/themes.webp",
+            "image": "/assets/kercad/index/features_old/themes.webp",
             "width": 1280,
             "height": 850
           }
