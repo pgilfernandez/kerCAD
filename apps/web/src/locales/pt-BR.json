@@ -1959,7 +1959,8 @@
           {
             "name": "IES Reino Aftasí",
             "location": "Badajoz, Espanha",
-            "logo": "/assets/kercad/index/schools/01_reino_aftasi.svg"
+            "logo": "/assets/kercad/index/schools/01_reino_aftasi.svg",
+            "href": "https://www.reinoaftasi.es"
           }
         ]
       },
