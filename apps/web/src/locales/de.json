@@ -1627,7 +1627,12 @@
     "bitmapTrace.invalidProfile": "Es konnte kein gültiges Profil erstellt werden. Versuche einen anderen Schwellenwert.",
     "challenge.saveProgress": "Fortschritt speichern",
     "challenge.saveProgressFailed": "Der Fortschritt der Aufgabe konnte nicht gespeichert werden. Bitte versuche es erneut.",
-    "sweep.progress": "Pfadfortschritt"
+    "sweep.progress": "Pfadfortschritt",
+    "sketch.exportSvg": "Skizze als SVG exportieren",
+    "dialog.svgFormat": "SVG · Skizze oder ebene Fläche",
+    "notice.svgSelectProfile": "Wähle eine Skizze oder eine ebene Fläche aus. Export in Originalgröße in Millimetern.",
+    "notice.svgExported": "SVG exportiert.",
+    "notice.svgExportFailed": "SVG konnte nicht exportiert werden. Wähle eine Skizze mit Geometrie oder eine ebene Fläche aus."
   },
   "content": {
     "about2": {

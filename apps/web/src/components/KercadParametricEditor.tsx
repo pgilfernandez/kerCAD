@@ -87,7 +87,8 @@ import { createLocalId } from "@/lib/localIds";
 import { assertValidParametricDependencies } from "@/lib/parametricDependencyGraph";
 import { assertValidParametricTopology, parametricTopologyEditingSourceFeature, parametricTopologySelectionsMatch, recoverParametricTopologyReferenceInRecords, transformParametricObjectTopologyHints } from "@/lib/parametricTopology";
 import { objectColorsFromFingerprint, parametricGeometryFingerprint, parametricObjectColorFingerprint, parametricObjectGeometryFingerprint } from "@/lib/parametricBuildState";
-import { buildParametricStlMeshes, exportParametricStep, type StlTessellationQuality } from "@/lib/parametricKernel";
+import { sketchFeatureSvg, sketchProfileSvg } from "@/lib/parametricSvgExport";
+import { buildParametricStlMeshes, exportParametricFaceSvg, exportParametricStep, type StlTessellationQuality } from "@/lib/parametricKernel";
 import { ParametricBuildWorkerClient } from "@/lib/parametricBuildWorker";
 import { binaryStlFromRenderMeshes } from "@/lib/stlExport";
 import { sketchProfileFromSvg } from "@/lib/svgImport";
@@ -397,6 +398,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const bitmapTraceRequestId = useRef(0);
   const [bitmapOutlineResult, setBitmapOutlineResult] = useState<{ request: object; outline: ReturnType<typeof traceBitmap> | { status: "invalid" } } | null>(null);
   const [bitmapPreview, setBitmapPreview] = useState<{ request: ParametricDocument; context: (NonNullable<BuildResult["operationContext"]> & { opacity: number }) | null } | null>(null);
+  const [svgExporting, setSvgExporting] = useState(false);
   const [exportFileName, setExportFileName] = useState(document.name);
   const [exportScope, setExportScope] = useState<"project" | "selection">("project");
   const [stlExportScope, setStlExportScope] = useState<"project" | "selection">("project");
@@ -3714,6 +3716,23 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     });
   };
 
+  const svgSketch = modelSelection.length === 1 && selectedFeature?.kind === "sketch" && selectedFeature.generatedPath?.kind !== "helix" ? selectedFeature : null;
+  const svgFace = selectedTopologyFaces.length === 1 && selectedTopologyFaces[0].reference.hint.entityType === "face" ? selectedTopologyFaces[0] : null;
+  const canExportSvg = Boolean(sketchSession || svgFace || svgSketch);
+  const exportSvg = async () => {
+    if (!canExportSvg || svgExporting) return;
+    setSvgExporting(true);
+    try {
+      const content = sketchSession ? sketchProfileSvg(sketchSession.profile, document.name)
+        : svgFace ? await exportParametricFaceSvg(document, svgFace) : sketchFeatureSvg(svgSketch!);
+      downloadBlob(new Blob([content], { type: "image/svg+xml;charset=utf-8" }), `${fileName(sketchSession ? document.name : exportFileName)}.svg`);
+      setNotice({ type: "ok", text: t("notice.svgExported") });
+      setExportOpen(false);
+    } catch {
+      setNotice({ type: "error", text: t("notice.svgExportFailed") });
+    } finally { setSvgExporting(false); }
+  };
+
   const exportProject = async () => {
     setProjectExporting(true);
     try {
@@ -3949,8 +3968,9 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
             {(["angle", "circle", "rectangle"] as const).map((kind) => <Tool key={kind} label={`${t("annotation.group")}: ${t(`annotation.${kind}`)}`} active={sketchAnnotationTool === kind} onClick={() => { chooseSketchTool("select"); setSketchAnnotationTool(sketchAnnotationTool === kind ? null : kind); }}><AnnotationIcon kind={kind} /></Tool>)}
             <Tool label={t("annotation.text")} active={sketchAnnotationTool === "text"} onClick={() => { chooseSketchTool("select"); setSketchAnnotationTool(sketchAnnotationTool === "text" ? null : "text"); }}><AnnotationIcon kind="text" /></Tool>
           </ToolbarSection>
-          <ToolbarSection label={t("sketch.import")} className="sketch-import-section">
+          <ToolbarSection label={t("toolbar.manage")} className="sketch-import-section">
             <Tool label={t("sketch.importSvg")} onClick={() => sketchSvgImportRef.current?.click()}><SketchToolbarIcon file="import-svg" /></Tool>
+            <Tool label={t("sketch.exportSvg")} enabled={!svgExporting} onClick={() => void exportSvg()}><SketchToolbarIcon file="export-svg" /></Tool>
           </ToolbarSection>
           <div className="toolbar-spacer" />
         </div> :
@@ -4920,6 +4940,10 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
                 <button type="button" aria-pressed={stlExportScope === "selection"} disabled={stlExporting || !exportSelectedObjectIds.length} onClick={() => setStlExportScope("selection")}>{uiText("ui.kercadparametriceditor.selection.only.66c1ae", {}, locale)} ({exportSelectedObjectIds.length})</button>
               </div>
               <label className="kercad-stl-quality"><span>{t("dialog.stlQuality")}: <strong>{t(stlQuality === "low" ? "dialog.qualityLow" : stlQuality === "medium" ? "dialog.qualityMedium" : stlQuality === "high" ? "dialog.qualityHigh" : "dialog.qualityVeryHigh")}</strong></span><input type="range" min={0} max={3} step={1} value={(["low", "medium", "high", "veryHigh"] as const).indexOf(stlQuality)} aria-valuetext={t(stlQuality === "low" ? "dialog.qualityLow" : stlQuality === "medium" ? "dialog.qualityMedium" : stlQuality === "high" ? "dialog.qualityHigh" : "dialog.qualityVeryHigh")} onChange={(event) => setStlQuality((["low", "medium", "high", "veryHigh"] as const)[Number(event.target.value)])} /><span className="kercad-stl-quality-labels" aria-hidden="true"><small>{t("dialog.qualityLow")}</small><small>{t("dialog.qualityMedium")}</small><small>{t("dialog.qualityHigh")}</small><small>{t("dialog.qualityVeryHigh")}</small></span></label>
+            </div>
+            <div className="kercad-export-option kercad-svg-export-option" role="group" aria-label={t("dialog.svgFormat")}>
+              <div className="kercad-export-option-header"><SketchToolbarIcon file="export-svg" /><strong>{t("dialog.svgFormat")}</strong><button type="button" onClick={() => void exportSvg()} disabled={svgExporting || !canExportSvg || (Boolean(svgFace) && kernelBusy)}>{svgExporting ? t("dialog.exporting") : t("toolbar.export")}</button></div>
+              <p>{t("notice.svgSelectProfile")}</p>
             </div>
           </div>
         </aside>

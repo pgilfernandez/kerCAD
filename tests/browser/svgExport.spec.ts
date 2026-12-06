@@ -1,0 +1,37 @@
+import { readFile } from "node:fs/promises";
+import { expect, test } from "@playwright/test";
+import { openProjectDashboard } from "../fixtures/editorBrowserSession";
+
+test("exports the current unsaved sketch and the selected saved sketch as SVG", async ({ page }) => {
+  await openProjectDashboard(page);
+  await page.evaluate(() => localStorage.setItem("kercad.sketch-getting-started.v1.dismissed", "true"));
+  await page.getByRole("button", { name: /Create new 3D design/ }).click({ timeout: 60_000 });
+  await expect(page.locator("main.kercad-reference-shell")).not.toHaveAttribute("inert", "");
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  const card = page.getByRole("group", { name: /^SVG/ });
+  await expect(card.getByRole("button", { name: "Export", exact: true })).toBeDisabled();
+  const stl = page.getByRole("group", { name: "STL model", exact: true });
+  expect((await card.boundingBox())!.y).toBeGreaterThan((await stl.boundingBox())!.y);
+  await page.locator(".kercad-export-panel").getByRole("button", { name: "Close", exact: true }).click();
+  await page.getByRole("button", { name: "Create sketch", exact: true }).click();
+  await expect(page.locator(".sketch-import-section")).toContainText("Manage");
+  await page.locator('input[accept=".svg,image/svg+xml"]').setInputFiles({
+    name: "profile.svg", mimeType: "image/svg+xml",
+    buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="20mm" height="10mm" viewBox="0 0 20 10"><rect width="20" height="10"/></svg>'),
+  });
+  await expect(page.locator(".kercad-reference-toast")).toContainText(/imported/i);
+  const downloadCurrent = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export sketch as SVG", exact: true }).click();
+  const current = await downloadCurrent;
+  expect(current.suggestedFilename()).toMatch(/\.svg$/);
+  const content = await readFile((await current.path())!, "utf8");
+  expect(content).toContain('width="20mm" height="10mm"');
+  await expect(page.getByRole("button", { name: "Save sketch", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Save sketch", exact: true }).click();
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  await expect(card.getByRole("button", { name: "Export", exact: true })).toBeEnabled();
+  const downloadSaved = page.waitForEvent("download");
+  await card.getByRole("button", { name: "Export", exact: true }).click();
+  const savedContent = await readFile((await (await downloadSaved).path())!, "utf8");
+  expect(savedContent.replace(/<title>.*?<\/title>/, "")).toBe(content.replace(/<title>.*?<\/title>/, ""));
+});

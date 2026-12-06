@@ -1627,7 +1627,12 @@
     "bitmapTrace.invalidProfile": "Could not create a valid profile. Try a different threshold.",
     "challenge.saveProgress": "Save progress",
     "challenge.saveProgressFailed": "Could not save challenge progress. Please try again.",
-    "sweep.progress": "Path progress"
+    "sweep.progress": "Path progress",
+    "sketch.exportSvg": "Export sketch as SVG",
+    "dialog.svgFormat": "SVG · Sketch or planar face",
+    "notice.svgSelectProfile": "Select one sketch or one planar face. Exported at actual size in millimeters.",
+    "notice.svgExported": "SVG exported.",
+    "notice.svgExportFailed": "Could not export SVG. Select a nonempty sketch or one planar face."
   },
   "content": {
     "about2": {

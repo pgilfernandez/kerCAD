@@ -1627,7 +1627,12 @@
     "bitmapTrace.invalidProfile": "Impossibile creare un profilo valido. Prova un’altra soglia.",
     "challenge.saveProgress": "Salva progressi",
     "challenge.saveProgressFailed": "Impossibile salvare i progressi della sfida. Riprova.",
-    "sweep.progress": "Avanzamento del percorso"
+    "sweep.progress": "Avanzamento del percorso",
+    "sketch.exportSvg": "Esporta schizzo come SVG",
+    "dialog.svgFormat": "SVG · Schizzo o faccia piana",
+    "notice.svgSelectProfile": "Seleziona uno schizzo o una faccia piana. Esportazione a dimensioni reali in millimetri.",
+    "notice.svgExported": "SVG esportato.",
+    "notice.svgExportFailed": "Impossibile esportare il file SVG. Seleziona uno schizzo con geometria o una faccia piana."
   },
   "content": {
     "about2": {

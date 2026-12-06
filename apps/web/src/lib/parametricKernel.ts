@@ -1,3 +1,4 @@
+import { svgFromPaths, svgCurvePath, svgPoint, type SvgPoint } from "@/lib/parametricSvgExport";
 import { loadBrepWithOcct, type Brep, type BrepSolid } from "@/lib/brepKernel";
 import { sweepWireProgress } from "@/lib/sweepWireProgress";
 import { normalizeSweepProgress } from "@/lib/sweepProgress";
@@ -1407,7 +1408,7 @@ function meshShape(brep: Brep, shape: RenderableShape, omittedEdgeDirections: Di
   };
 }
 
-export async function exportParametricStep(document: ParametricDocument, objectIds?: readonly string[]): Promise<Blob> {
+async function buildExportSolids(document: ParametricDocument) {
   const brep = await loadBrepWithOcct();
   const sketches = new Map<string, SketchFeature>();
   const objects = new Map(document.objects.map((object) => [object.id, object]));
@@ -1480,6 +1481,11 @@ export async function exportParametricStep(document: ParametricDocument, objectI
     solids.set(objectId, current);
     if (!operationStates.has(feature.id)) operationStates.set(feature.id, { before: previousSolid, after: current });
   }
+  return { brep, solids, objects };
+}
+
+export async function exportParametricStep(document: ParametricDocument, objectIds?: readonly string[]): Promise<Blob> {
+  const { brep, solids, objects } = await buildExportSolids(document);
   // Resolve the complete history before selecting output bodies, preserving
   // cross-object boolean dependencies and each body's world transform.
   const selected = objectIds === undefined ? null : new Set(objectIds);
@@ -1589,4 +1595,35 @@ export async function parametricDropToWorkplaneDeltas(document: ParametricDocume
     if (Math.abs(distance) > 1e-7) deltas.push({ ...item, delta: { x: -distance * normal.x, y: -distance * normal.y, z: -distance * normal.z } });
   }
   return deltas;
+}
+
+/** Flatten the selected planar B-Rep face, including every inner wire. */
+export async function exportParametricFaceSvg(document: ParametricDocument, reference: ParametricTopologyReference): Promise<string> {
+  const { brep, solids, objects } = await buildExportSolids(document);
+  const solid = solids.get(reference.objectId), object = objects.get(reference.objectId);
+  if (!solid || !object) throw new Error(uiText("notice.svgSelectProfile"));
+  const face = resolveStoredFace(brep, document, solid, reference, reference.name);
+  if (brep.faceGeomType(face) !== "PLANE") throw new Error(uiText("notice.svgSelectProfile"));
+  const matrix = parametricTransformMatrix(object.transform);
+  const center = new THREE.Vector3(...brep.faceCenter(face)).applyMatrix4(matrix);
+  const normal = new THREE.Vector3(...brep.normalAt(face)).applyNormalMatrix(new THREE.Matrix3().getNormalMatrix(matrix)).normalize();
+  const x = new THREE.Vector3(1, 0, 0);
+  if (Math.abs(normal.dot(x)) > .95) x.set(0, 1, 0);
+  x.addScaledVector(normal, -x.dot(normal)).normalize();
+  const y = new THREE.Vector3().crossVectors(normal, x).normalize();
+  const paths: string[] = [], bounds: SvgPoint[] = [];
+  for (const edge of brep.getEdges(face)) {
+    const pointAt = (t: number) => {
+      const p = new THREE.Vector3(...brep.curvePointAt(edge, t)).applyMatrix4(matrix).sub(center);
+      return { x: p.dot(x), z: p.dot(y) };
+    };
+    if (brep.getCurveType(edge) === "LINE") {
+      const a = pointAt(0), b = pointAt(1);
+      bounds.push(a, b); paths.push(`M ${svgPoint(a)} L ${svgPoint(b)}`);
+    } else {
+      const curve = svgCurvePath(pointAt);
+      paths.push(curve.path); bounds.push(...curve.bounds);
+    }
+  }
+  return svgFromPaths(paths, bounds, reference.name);
 }
