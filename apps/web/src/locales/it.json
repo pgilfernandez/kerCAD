@@ -1634,7 +1634,7 @@
     "notice.svgExported": "SVG esportato.",
     "notice.svgExportFailed": "Impossibile esportare il file SVG. Seleziona uno schizzo con geometria o facce piane.",
     "dialog.svgSelectFaces": "Seleziona facce",
-    "notice.svgSelectFaces": "Seleziona le facce piane, poi riapri Esporta."
+    "notice.svgSelectFaces": "Seleziona facce piane. Fai di nuovo clic su una faccia selezionata per deselezionarla."
   },
   "content": {
     "about2": {

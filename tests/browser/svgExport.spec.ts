@@ -2,6 +2,42 @@ import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import { openProjectDashboard } from "../fixtures/editorBrowserSession";
 
+test("keeps SVG export open while toggling faces and clears them after downloading", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openProjectDashboard(page);
+  await page.getByRole("button", { name: /Create new 3D design/ }).click({ timeout: 60_000 });
+  await expect(page.locator("main.kercad-reference-shell")).not.toHaveAttribute("inert", "", { timeout: 60_000 });
+  await page.getByRole("button", { name: "Add shape", exact: true }).click();
+  await page.getByRole("button", { name: "Box", exact: true }).click();
+  await expect(page.locator(".kercad-reference-toast")).toContainText(/Box created/);
+  await page.getByRole("button", { name: "Home view", exact: true }).click();
+  // Wait for the home-camera animation before picking the top and right faces.
+  await page.waitForTimeout(600);
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  const card = page.getByRole("group", { name: "SVG", exact: true });
+  const picker = card.getByRole("button", { name: /Select faces/ });
+  await picker.click();
+  await expect(card).toBeVisible();
+  await page.mouse.click(720, 440);
+  await expect(picker).toHaveText("Select faces (1)");
+  await page.mouse.click(800, 550);
+  await expect(picker).toHaveText("Select faces (2)");
+  await page.mouse.click(720, 440);
+  await expect(picker).toHaveText("Select faces (1)");
+  await page.mouse.click(800, 550);
+  await expect(picker).toHaveText("Select faces");
+  await expect(card.getByRole("button", { name: "Export", exact: true })).toBeDisabled();
+  await page.mouse.click(720, 440);
+  await page.mouse.click(800, 550);
+  await expect(picker).toHaveText("Select faces (2)");
+  const download = page.waitForEvent("download");
+  await card.getByRole("button", { name: "Export", exact: true }).click();
+  await download;
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  await expect(picker).toHaveText("Select faces");
+  await expect(card.getByRole("button", { name: "Export", exact: true })).toBeDisabled();
+});
+
 test("exports the current unsaved sketch and the selected saved sketch as SVG", async ({ page }) => {
   await openProjectDashboard(page);
   await page.evaluate(() => localStorage.setItem("kercad.sketch-getting-started.v1.dismissed", "true"));

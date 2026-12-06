@@ -1634,7 +1634,7 @@
     "notice.svgExported": "SVG exportado.",
     "notice.svgExportFailed": "Não foi possível exportar o SVG. Selecione um esboço com geometria ou faces planas.",
     "dialog.svgSelectFaces": "Selecionar faces",
-    "notice.svgSelectFaces": "Selecione as faces planas e abra Exportar novamente."
+    "notice.svgSelectFaces": "Selecione faces planas. Clique novamente em uma face selecionada para desmarcá-la."
   },
   "content": {
     "about2": {

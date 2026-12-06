@@ -1634,7 +1634,7 @@
     "notice.svgExported": "SVG exportiert.",
     "notice.svgExportFailed": "SVG konnte nicht exportiert werden. Wähle eine Skizze mit Geometrie oder ebene Flächen aus.",
     "dialog.svgSelectFaces": "Flächen auswählen",
-    "notice.svgSelectFaces": "Wähle ebene Flächen aus und öffne dann Export erneut."
+    "notice.svgSelectFaces": "Wähle ebene Flächen aus. Klicke erneut auf eine ausgewählte Fläche, um die Auswahl aufzuheben."
   },
   "content": {
     "about2": {

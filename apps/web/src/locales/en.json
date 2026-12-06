@@ -1634,7 +1634,7 @@
     "notice.svgExported": "SVG exported.",
     "notice.svgExportFailed": "Could not export SVG. Select a nonempty sketch or planar faces.",
     "dialog.svgSelectFaces": "Select faces",
-    "notice.svgSelectFaces": "Select planar faces, then open Export again."
+    "notice.svgSelectFaces": "Select planar faces. Click a selected face again to deselect it."
   },
   "content": {
     "about2": {

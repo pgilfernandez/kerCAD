@@ -1634,7 +1634,7 @@
     "notice.svgExported": "SVG exporté.",
     "notice.svgExportFailed": "Impossible d’exporter le SVG. Sélectionnez un croquis contenant une géométrie ou des faces planes.",
     "dialog.svgSelectFaces": "Sélectionner les faces",
-    "notice.svgSelectFaces": "Sélectionnez les faces planes, puis ouvrez à nouveau Exporter."
+    "notice.svgSelectFaces": "Sélectionnez des faces planes. Cliquez à nouveau sur une face sélectionnée pour la désélectionner."
   },
   "content": {
     "about2": {

@@ -631,12 +631,12 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
         if (activeElement instanceof HTMLInputElement && activeElement.closest('[data-kercad-popup="grid"]')) activeElement.blur();
         setWorkplaneOpen(false);
       }
-      if (popup !== "export") setExportOpen(false);
+      if (popup !== "export" && !(svgSelectingFaces && selectingTopologyFaces && target?.closest(".parametric-viewport"))) setExportOpen(false);
       if (popup !== "settings") setSettingsOpen(false);
     };
     window.document.addEventListener("pointerdown", closePopoversOutside);
     return () => window.document.removeEventListener("pointerdown", closePopoversOutside);
-  }, []);
+  }, [svgSelectingFaces, selectingTopologyFaces]);
 
   useEffect(() => {
     if (!shapesOpen) return;
@@ -3635,7 +3635,6 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   }, [selectingTopologyFaces, pendingSweepPathId, pendingFaceExtrude, pendingEdgeTreatment, pendingShell, pendingRevolve]);
 
   const selectTopologyFace = (face: TopologyFacePick) => {
-    if (svgSelectingFaces && selectingTopologyFaces) face = { ...face, additive: true };
     if ((pendingSweepPathId || pendingFaceExtrude || pendingRevolve || svgSelectingFaces && selectingTopologyFaces) && !face.planar) {
       setNotice({ type: "error", text: svgSelectingFaces ? t("notice.svgSelectProfile") : pendingRevolve ? t("notice.revolvePlanar") : t("notice.faceExtrudePlanar") });
       return;
@@ -3663,6 +3662,11 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
         },
       },
     };
+    if (svgSelectingFaces && selectingTopologyFaces) {
+      setSelectedTopologyFaces((current) => current.some((candidate) => parametricTopologySelectionsMatch(candidate, reference))
+        ? current.filter((candidate) => !parametricTopologySelectionsMatch(candidate, reference)) : [...current, reference]);
+      return;
+    }
     if (pendingSweepPathId) {
       const path = document.features.find((item): item is SketchFeature => item.kind === "sketch" && item.id === pendingSweepPathId);
       if (path) createSweep(path, undefined, reference);
@@ -3730,7 +3734,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     setEditingEdgeTreatmentId(null); setEditingFaceExtrudeId(null); setEditingShellId(null); setEditingRevolveId(null);
     setPlacingWorkplane(false); setEditingMirrorPlaneId(null); setOriginEditObjectId(null);
     setSelectingTopologyEdges(false); setSelectedTopologyEdges([]);
-    setSvgSelectingFaces(true); setSelectingTopologyFaces(true); setExportOpen(false);
+    setSvgSelectingFaces(true); setSelectingTopologyFaces(true);
     setNotice({ type: "info", text: t("notice.svgSelectFaces") });
   };
   const canExportSvg = Boolean(sketchSession || svgFaces.length || svgSketch);
@@ -3742,6 +3746,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
         : svgFaces.length ? await exportParametricFacesSvg(document, svgFaces) : sketchFeatureSvg(svgSketch!, document.objects.find((object) => object.id === svgSketch?.objectId)?.color ?? document.color);
       downloadBlob(new Blob([content], { type: "image/svg+xml;charset=utf-8" }), `${fileName(sketchSession ? document.name : exportFileName)}.svg`);
       setNotice({ type: "ok", text: t("notice.svgExported") });
+      setSelectedTopologyFaces([]);
       if (svgSelectingFaces) { setSvgSelectingFaces(false); setSelectingTopologyFaces(false); }
       setExportOpen(false);
     } catch {
