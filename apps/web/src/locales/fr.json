@@ -1629,10 +1629,12 @@
     "challenge.saveProgressFailed": "Impossible d’enregistrer la progression du défi. Réessaie.",
     "sweep.progress": "Progression du parcours",
     "sketch.exportSvg": "Exporter le croquis en SVG",
-    "dialog.svgFormat": "SVG · Croquis ou face plane",
-    "notice.svgSelectProfile": "Sélectionnez un croquis ou une face plane. Export à taille réelle en millimètres.",
+    "dialog.svgFormat": "SVG",
+    "notice.svgSelectProfile": "Sélectionnez un croquis ou des faces planes. Export à taille réelle en millimètres.",
     "notice.svgExported": "SVG exporté.",
-    "notice.svgExportFailed": "Impossible d’exporter le SVG. Sélectionnez un croquis contenant une géométrie ou une face plane."
+    "notice.svgExportFailed": "Impossible d’exporter le SVG. Sélectionnez un croquis contenant une géométrie ou des faces planes.",
+    "dialog.svgSelectFaces": "Sélectionner les faces",
+    "notice.svgSelectFaces": "Sélectionnez les faces planes, puis ouvrez à nouveau Exporter."
   },
   "content": {
     "about2": {

@@ -1629,10 +1629,12 @@
     "challenge.saveProgressFailed": "Der Fortschritt der Aufgabe konnte nicht gespeichert werden. Bitte versuche es erneut.",
     "sweep.progress": "Pfadfortschritt",
     "sketch.exportSvg": "Skizze als SVG exportieren",
-    "dialog.svgFormat": "SVG · Skizze oder ebene Fläche",
-    "notice.svgSelectProfile": "Wähle eine Skizze oder eine ebene Fläche aus. Export in Originalgröße in Millimetern.",
+    "dialog.svgFormat": "SVG",
+    "notice.svgSelectProfile": "Wähle eine Skizze oder ebene Flächen aus. Export in Originalgröße in Millimetern.",
     "notice.svgExported": "SVG exportiert.",
-    "notice.svgExportFailed": "SVG konnte nicht exportiert werden. Wähle eine Skizze mit Geometrie oder eine ebene Fläche aus."
+    "notice.svgExportFailed": "SVG konnte nicht exportiert werden. Wähle eine Skizze mit Geometrie oder ebene Flächen aus.",
+    "dialog.svgSelectFaces": "Flächen auswählen",
+    "notice.svgSelectFaces": "Wähle ebene Flächen aus und öffne dann Export erneut."
   },
   "content": {
     "about2": {

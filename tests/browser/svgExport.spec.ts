@@ -8,7 +8,10 @@ test("exports the current unsaved sketch and the selected saved sketch as SVG", 
   await page.getByRole("button", { name: /Create new 3D design/ }).click({ timeout: 60_000 });
   await expect(page.locator("main.kercad-reference-shell")).not.toHaveAttribute("inert", "");
   await page.getByRole("button", { name: "Export", exact: true }).click();
-  const card = page.getByRole("group", { name: /^SVG/ });
+  const card = page.getByRole("group", { name: "SVG", exact: true });
+  await expect(card.locator("strong")).toHaveText("SVG");
+  const picker = card.getByRole("button", { name: "Select faces", exact: true });
+  expect((await picker.boundingBox())!.x).toBeLessThan((await card.getByRole("button", { name: "Export", exact: true }).boundingBox())!.x);
   await expect(card.getByRole("button", { name: "Export", exact: true })).toBeDisabled();
   const stl = page.getByRole("group", { name: "STL model", exact: true });
   expect((await card.boundingBox())!.y).toBeGreaterThan((await stl.boundingBox())!.y);
@@ -26,6 +29,8 @@ test("exports the current unsaved sketch and the selected saved sketch as SVG", 
   expect(current.suggestedFilename()).toMatch(/\.svg$/);
   const content = await readFile((await current.path())!, "utf8");
   expect(content).toContain('width="20mm" height="10mm"');
+  expect(content.match(/<path /g)).toHaveLength(1);
+  expect(content).toContain(' Z"');
   await expect(page.getByRole("button", { name: "Save sketch", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Save sketch", exact: true }).click();
   await page.getByRole("button", { name: "Export", exact: true }).click();

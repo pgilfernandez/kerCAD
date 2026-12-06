@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createStarterDocument, createHoleFeature } from "@/lib/parametricDocument";
-import { exportParametricFaceSvg, exportParametricStep } from "@/lib/parametricKernel";
+import { exportParametricFaceSvg, exportParametricFacesSvg, exportParametricStep } from "@/lib/parametricKernel";
 import type { ParametricTopologyReference } from "@/types/parametric";
 
 vi.mock("@/lib/brepKernel", async () => {
@@ -33,7 +33,7 @@ describe("SVG export with the real OCCT kernel", () => {
     document.objects[0].transform.scale = { x: 2, y: 3, z: 4 };
     const svg = await exportParametricFaceSvg(document, faceReference(document, [1, 0, 0], [20, 0, 40], 4800));
     expect(svg).toContain('width="60mm" height="80mm"');
-    expect(svg.match(/<path /g)).toHaveLength(4);
+    expect(svg.match(/<path /g)).toHaveLength(1);
     expect(svg).not.toContain('NaN');
     // STEP still uses the shared history builder and exports scaled solids.
     const step = await exportParametricStep(document);
@@ -46,7 +46,13 @@ describe("SVG export with the real OCCT kernel", () => {
     const svg = await exportParametricFaceSvg(document, faceReference(document, [0, 0, 1], [0, 0, 20], 400 - Math.PI * 16));
     expect(svg).toContain('width="20mm" height="20mm"');
     expect(svg).toContain('C ');
-    expect(svg.match(/<path /g)).toHaveLength(5);
+    expect(svg.match(/<path /g)).toHaveLength(2);
+  });
+  it("exports multiple faces as separate closed contours without overlaps", async () => {
+    const document = createStarterDocument(1);
+    const svg = await exportParametricFacesSvg(document, [faceReference(document, [1, 0, 0], [10, 0, 10], 400), faceReference(document, [0, 0, 1], [0, 0, 20], 400)]);
+    expect(svg).toContain('width="45mm" height="20mm"');
+    expect(svg.match(/ Z/g)).toHaveLength(2);
   });
   it("rejects curved faces instead of silently flattening them", async () => {
     const document = createStarterDocument(1);

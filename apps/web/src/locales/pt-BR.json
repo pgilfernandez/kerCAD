@@ -1629,10 +1629,12 @@
     "challenge.saveProgressFailed": "Não foi possível salvar o progresso do desafio. Tente novamente.",
     "sweep.progress": "Progresso do caminho",
     "sketch.exportSvg": "Exportar esboço como SVG",
-    "dialog.svgFormat": "SVG · Esboço ou face plana",
-    "notice.svgSelectProfile": "Selecione um esboço ou uma face plana. Exportação em tamanho real em milímetros.",
+    "dialog.svgFormat": "SVG",
+    "notice.svgSelectProfile": "Selecione um esboço ou faces planas. Exportação em tamanho real em milímetros.",
     "notice.svgExported": "SVG exportado.",
-    "notice.svgExportFailed": "Não foi possível exportar o SVG. Selecione um esboço com geometria ou uma face plana."
+    "notice.svgExportFailed": "Não foi possível exportar o SVG. Selecione um esboço com geometria ou faces planas.",
+    "dialog.svgSelectFaces": "Selecionar faces",
+    "notice.svgSelectFaces": "Selecione as faces planas e abra Exportar novamente."
   },
   "content": {
     "about2": {

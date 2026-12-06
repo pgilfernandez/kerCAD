@@ -1672,6 +1672,8 @@ html[data-theme="dark"] .kercad-bitmap-trace-controls .toolbar-icon.kercad-bitma
 .kercad-export-options button { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 6px 10px; color: var(--theme-text); background: var(--theme-surface); border: 1px solid var(--theme-line-cfdae3); border-radius: 6px; cursor: pointer; font: inherit; font-size: 12px; }
 .kercad-export-option { overflow: hidden; background: var(--theme-surface); border: 1px solid var(--theme-line-cfdae3); border-radius: 8px; }
 .kercad-svg-export-option > p { margin: 0; padding: 0 12px 12px; color: var(--theme-text-muted); font-size: 11px; line-height: 1.5; }
+.kercad-svg-export-option .kercad-export-option-header { grid-template-columns: 32px minmax(0, 1fr) auto auto; column-gap: 8px; }
+.kercad-export-options .kercad-svg-export-option .kercad-export-option-header > button:last-child { grid-column: 4; }
 .kercad-export-option-header { border: 0; border-radius: 0; }
 .kercad-export-options .kercad-export-option-header > button { grid-column: 3; grid-row: 1; align-self: center; min-height: 32px; color: #fff; background: var(--accent-solid); border-color: var(--accent-solid); white-space: nowrap; }
 .kercad-export-options .kercad-export-option-header > button:disabled { opacity: .5; cursor: default; }

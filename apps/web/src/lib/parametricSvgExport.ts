@@ -19,29 +19,68 @@ export function svgFromPaths(paths: string[], bounds: SvgPoint[], title: string)
   return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${width}mm" height="${height}mm" viewBox="${svgNumber(minX)} ${svgNumber(minY)} ${width} ${height}">\n<title>${escaped}</title>\n<g fill="none" stroke="black" stroke-width="0.1" stroke-linecap="round" stroke-linejoin="round">\n${paths.map((d) => `<path d="${d}"/>`).join("\n")}\n</g>\n</svg>`;
 }
 
+export type SvgContourEdge = {
+  start: string; end: string; startPoint: SvgPoint; endPoint: SvgPoint;
+  command: (reversed: boolean) => string;
+};
+
+/** Join connected edges in traversal order; only genuine loops receive Z. */
+export function svgContourPaths(edges: SvgContourEdge[]) {
+  const unused = new Set(edges), paths: string[] = [];
+  const degree = new Map<string, number>(), adjacent = new Map<string, SvgContourEdge[]>();
+  for (const edge of edges) for (const id of [edge.start, edge.end]) {
+    degree.set(id, (degree.get(id) ?? 0) + 1);
+    const list = adjacent.get(id) ?? []; list.push(edge); adjacent.set(id, list);
+  }
+  const starts = edges.filter((edge) => degree.get(edge.start) === 1 || degree.get(edge.end) === 1).reverse();
+  while (unused.size) {
+    while (starts.length && !unused.has(starts.at(-1)!)) starts.pop();
+    const first = starts.pop() ?? unused.values().next().value!;
+    const reverse = degree.get(first.start) !== 1 && degree.get(first.end) === 1;
+    const start = reverse ? first.end : first.start;
+    let current = start, path = `M ${svgPoint(reverse ? first.endPoint : first.startPoint)}`;
+    while (true) {
+      const edge = adjacent.get(current)?.find((candidate) => unused.has(candidate));
+      if (!edge) break;
+      unused.delete(edge);
+      const reversed = edge.start !== current;
+      path += " " + edge.command(reversed);
+      current = reversed ? edge.start : edge.end;
+      if (current === start) { path += " Z"; break; }
+    }
+    paths.push(path);
+  }
+  return paths;
+}
+
 export function sketchProfileSvg(profile: SketchProfile, title: string) {
   const points = new Map(profile.points.map((p) => [p.id, p]));
-  const bounds: SvgPoint[] = [], paths: string[] = [];
-  for (const segment of profile.segments.filter((s) => !s.construction)) {
-    const a = points.get(segment.startId), b = points.get(segment.endId);
-    if (!a || !b) throw new Error("Incomplete SVG sketch references");
-    bounds.push(a, b);
-    let d = `M ${svgPoint(a)} `;
-    if (segment.kind === "arc" && segment.center) {
-      const c = segment.center, radius = Math.hypot(a.x - c.x, a.z - c.z);
-      const start = Math.atan2(a.z - c.z, a.x - c.x), end = Math.atan2(b.z - c.z, b.x - c.x);
-      const positive = segment.clockwise !== false;
-      let sweep = end - start;
-      if (positive) while (sweep <= 0) sweep += Math.PI * 2;
-      else while (sweep >= 0) sweep -= Math.PI * 2;
-      for (let i = 0; i <= 64; i++) { const angle = start + sweep * i / 64; bounds.push({ x: c.x + radius * Math.cos(angle), z: c.z + radius * Math.sin(angle) }); }
-      d += `A ${svgNumber(radius)} ${svgNumber(radius)} 0 ${Math.abs(sweep) > Math.PI ? 1 : 0} ${positive ? 0 : 1} ${svgPoint(b)}`;
-    } else if (segment.kind !== "line" && a.handleOut && b.handleIn) {
-      bounds.push(a.handleOut, b.handleIn);
-      d += `C ${svgPoint(a.handleOut)} ${svgPoint(b.handleIn)} ${svgPoint(b)}`;
-    } else d += `L ${svgPoint(b)}`;
-    paths.push(d);
-  }
+  const bounds: SvgPoint[] = [];
+  const edges = profile.segments.filter((s) => !s.construction).map((segment): SvgContourEdge => {
+    const from = points.get(segment.startId), to = points.get(segment.endId);
+    if (!from || !to) throw new Error("Incomplete SVG sketch references");
+    bounds.push(from, to);
+    return { start: from.id, end: to.id, startPoint: from, endPoint: to, command: (reversed) => {
+      const a = reversed ? to : from, b = reversed ? from : to;
+      if (segment.kind === "arc" && segment.center) {
+        const c = segment.center, radius = Math.hypot(a.x - c.x, a.z - c.z);
+        const start = Math.atan2(a.z - c.z, a.x - c.x), end = Math.atan2(b.z - c.z, b.x - c.x);
+        const positive = reversed ? segment.clockwise === false : segment.clockwise !== false;
+        let sweep = end - start;
+        if (positive) while (sweep <= 0) sweep += Math.PI * 2;
+        else while (sweep >= 0) sweep -= Math.PI * 2;
+        for (let i = 0; i <= 64; i++) { const angle = start + sweep * i / 64; bounds.push({ x: c.x + radius * Math.cos(angle), z: c.z + radius * Math.sin(angle) }); }
+        return `A ${svgNumber(radius)} ${svgNumber(radius)} 0 ${Math.abs(sweep) > Math.PI ? 1 : 0} ${positive ? 0 : 1} ${svgPoint(b)}`;
+      }
+      const h1 = reversed ? a.handleIn : a.handleOut, h2 = reversed ? b.handleOut : b.handleIn;
+      if (segment.kind !== "line" && h1 && h2) {
+        bounds.push(h1, h2);
+        return `C ${svgPoint(h1)} ${svgPoint(h2)} ${svgPoint(b)}`;
+      }
+      return `L ${svgPoint(b)}`;
+    } };
+  });
+  const paths = svgContourPaths(edges);
   for (const c of (profile.circles ?? []).filter((c) => !c.construction && c.radius > 0)) {
     bounds.push({ x: c.x - c.radius, z: c.z - c.radius }, { x: c.x + c.radius, z: c.z + c.radius });
     const r = svgNumber(c.radius);

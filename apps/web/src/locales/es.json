@@ -1629,10 +1629,12 @@
     "challenge.saveProgressFailed": "No se ha podido guardar el progreso del reto. Inténtalo de nuevo.",
     "sweep.progress": "Recorrido del camino",
     "sketch.exportSvg": "Exportar boceto como SVG",
-    "dialog.svgFormat": "SVG · Boceto o cara plana",
-    "notice.svgSelectProfile": "Selecciona un boceto o una cara plana. Se exporta a tamaño real en milímetros.",
+    "dialog.svgFormat": "SVG",
+    "notice.svgSelectProfile": "Selecciona un boceto o caras planas. Se exportan a tamaño real en milímetros.",
     "notice.svgExported": "SVG exportado.",
-    "notice.svgExportFailed": "No se pudo exportar el SVG. Selecciona un boceto con geometría o una cara plana."
+    "notice.svgExportFailed": "No se pudo exportar el SVG. Selecciona un boceto con geometría o caras planas.",
+    "dialog.svgSelectFaces": "Seleccionar caras",
+    "notice.svgSelectFaces": "Selecciona las caras planas y vuelve a abrir Exportar."
   },
   "content": {
     "about2": {

@@ -1,4 +1,4 @@
-import { svgFromPaths, svgCurvePath, svgPoint, type SvgPoint } from "@/lib/parametricSvgExport";
+import { svgFromPaths, svgCurvePath, svgPoint, svgContourPaths, type SvgPoint } from "@/lib/parametricSvgExport";
 import { loadBrepWithOcct, type Brep, type BrepSolid } from "@/lib/brepKernel";
 import { sweepWireProgress } from "@/lib/sweepWireProgress";
 import { normalizeSweepProgress } from "@/lib/sweepProgress";
@@ -1597,33 +1597,59 @@ export async function parametricDropToWorkplaneDeltas(document: ParametricDocume
   return deltas;
 }
 
-/** Flatten the selected planar B-Rep face, including every inner wire. */
-export async function exportParametricFaceSvg(document: ParametricDocument, reference: ParametricTopologyReference): Promise<string> {
+/** Flatten planar faces; coplanar faces retain their relative positions. */
+export async function exportParametricFacesSvg(document: ParametricDocument, references: ParametricTopologyReference[]): Promise<string> {
   const { brep, solids, objects } = await buildExportSolids(document);
-  const solid = solids.get(reference.objectId), object = objects.get(reference.objectId);
-  if (!solid || !object) throw new Error(uiText("notice.svgSelectProfile"));
-  const face = resolveStoredFace(brep, document, solid, reference, reference.name);
-  if (brep.faceGeomType(face) !== "PLANE") throw new Error(uiText("notice.svgSelectProfile"));
-  const matrix = parametricTransformMatrix(object.transform);
-  const center = new THREE.Vector3(...brep.faceCenter(face)).applyMatrix4(matrix);
-  const normal = new THREE.Vector3(...brep.normalAt(face)).applyNormalMatrix(new THREE.Matrix3().getNormalMatrix(matrix)).normalize();
-  const x = new THREE.Vector3(1, 0, 0);
-  if (Math.abs(normal.dot(x)) > .95) x.set(0, 1, 0);
-  x.addScaledVector(normal, -x.dot(normal)).normalize();
-  const y = new THREE.Vector3().crossVectors(normal, x).normalize();
+  const faces = references.map((reference) => {
+    const solid = solids.get(reference.objectId), object = objects.get(reference.objectId);
+    if (!solid || !object) throw new Error(uiText("notice.svgSelectProfile"));
+    const face = resolveStoredFace(brep, document, solid, reference, reference.name);
+    if (brep.faceGeomType(face) !== "PLANE") throw new Error(uiText("notice.svgSelectProfile"));
+    const matrix = parametricTransformMatrix(object.transform);
+    const center = new THREE.Vector3(...brep.faceCenter(face)).applyMatrix4(matrix);
+    const normal = new THREE.Vector3(...brep.normalAt(face)).applyNormalMatrix(new THREE.Matrix3().getNormalMatrix(matrix)).normalize();
+    return { face, matrix, center, normal };
+  });
+  if (!faces.length) throw new Error(uiText("notice.svgSelectProfile"));
+  const coplanar = faces.every((face) => Math.abs(face.normal.dot(faces[0].normal)) > 1 - 1e-7 && Math.abs(face.center.clone().sub(faces[0].center).dot(faces[0].normal)) < 1e-5);
   const paths: string[] = [], bounds: SvgPoint[] = [];
-  for (const edge of brep.getEdges(face)) {
-    const pointAt = (t: number) => {
+  let nextX = 0;
+  for (const entry of faces) {
+    const { face, matrix } = entry;
+    const { normal, center } = coplanar ? faces[0] : entry;
+    const x = new THREE.Vector3(1, 0, 0);
+    if (Math.abs(normal.dot(x)) > .95) x.set(0, 1, 0);
+    x.addScaledVector(normal, -x.dot(normal)).normalize();
+    const y = new THREE.Vector3().crossVectors(normal, x).normalize();
+    const projected = brep.getEdges(face).map((edge) => ({ edge, pointAt: (t: number) => {
       const p = new THREE.Vector3(...brep.curvePointAt(edge, t)).applyMatrix4(matrix).sub(center);
       return { x: p.dot(x), z: p.dot(y) };
-    };
-    if (brep.getCurveType(edge) === "LINE") {
-      const a = pointAt(0), b = pointAt(1);
-      bounds.push(a, b); paths.push(`M ${svgPoint(a)} L ${svgPoint(b)}`);
-    } else {
-      const curve = svgCurvePath(pointAt);
-      paths.push(curve.path); bounds.push(...curve.bounds);
+    } }));
+    let minX = Infinity, maxX = -Infinity;
+    if (!coplanar) for (const { pointAt } of projected) for (let i = 0; i <= 64; i++) {
+      const x = pointAt(i / 64).x; minX = Math.min(minX, x); maxX = Math.max(maxX, x);
     }
+    const offset = coplanar ? 0 : nextX - minX;
+    if (!coplanar) nextX += maxX - minX + 5;
+    const key = (p: SvgPoint) => `${Math.round(p.x * 1e5)}:${Math.round(p.z * 1e5)}`;
+    const edges = projected.map(({ edge, pointAt: original }) => {
+      const pointAt = (t: number) => { const p = original(t); return { x: p.x + offset, z: p.z }; };
+      const a = pointAt(0), b = pointAt(1);
+      return { start: key(a), end: key(b), startPoint: a, endPoint: b, command: (reversed: boolean) => {
+        if (brep.getCurveType(edge) === "LINE") {
+          bounds.push(a, b);
+          return `L ${svgPoint(reversed ? a : b)}`;
+        }
+        const curve = svgCurvePath((t) => pointAt(reversed ? 1 - t : t));
+        bounds.push(...curve.bounds);
+        return curve.path.slice(curve.path.indexOf(" C ") + 1);
+      } };
+    });
+    paths.push(...svgContourPaths(edges));
   }
-  return svgFromPaths(paths, bounds, reference.name);
+  return svgFromPaths(paths, bounds, references.map((reference) => reference.name).join(" / "));
+}
+
+export async function exportParametricFaceSvg(document: ParametricDocument, reference: ParametricTopologyReference): Promise<string> {
+  return exportParametricFacesSvg(document, [reference]);
 }

@@ -1629,10 +1629,12 @@
     "challenge.saveProgressFailed": "Impossibile salvare i progressi della sfida. Riprova.",
     "sweep.progress": "Avanzamento del percorso",
     "sketch.exportSvg": "Esporta schizzo come SVG",
-    "dialog.svgFormat": "SVG · Schizzo o faccia piana",
-    "notice.svgSelectProfile": "Seleziona uno schizzo o una faccia piana. Esportazione a dimensioni reali in millimetri.",
+    "dialog.svgFormat": "SVG",
+    "notice.svgSelectProfile": "Seleziona uno schizzo o facce piane. Esportazione a dimensioni reali in millimetri.",
     "notice.svgExported": "SVG esportato.",
-    "notice.svgExportFailed": "Impossibile esportare il file SVG. Seleziona uno schizzo con geometria o una faccia piana."
+    "notice.svgExportFailed": "Impossibile esportare il file SVG. Seleziona uno schizzo con geometria o facce piane.",
+    "dialog.svgSelectFaces": "Seleziona facce",
+    "notice.svgSelectFaces": "Seleziona le facce piane, poi riapri Esporta."
   },
   "content": {
     "about2": {

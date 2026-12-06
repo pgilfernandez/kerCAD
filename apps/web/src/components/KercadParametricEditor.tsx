@@ -88,7 +88,7 @@ import { assertValidParametricDependencies } from "@/lib/parametricDependencyGra
 import { assertValidParametricTopology, parametricTopologyEditingSourceFeature, parametricTopologySelectionsMatch, recoverParametricTopologyReferenceInRecords, transformParametricObjectTopologyHints } from "@/lib/parametricTopology";
 import { objectColorsFromFingerprint, parametricGeometryFingerprint, parametricObjectColorFingerprint, parametricObjectGeometryFingerprint } from "@/lib/parametricBuildState";
 import { sketchFeatureSvg, sketchProfileSvg } from "@/lib/parametricSvgExport";
-import { buildParametricStlMeshes, exportParametricFaceSvg, exportParametricStep, type StlTessellationQuality } from "@/lib/parametricKernel";
+import { buildParametricStlMeshes, exportParametricFacesSvg, exportParametricStep, type StlTessellationQuality } from "@/lib/parametricKernel";
 import { ParametricBuildWorkerClient } from "@/lib/parametricBuildWorker";
 import { binaryStlFromRenderMeshes } from "@/lib/stlExport";
 import { sketchProfileFromSvg } from "@/lib/svgImport";
@@ -398,6 +398,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const bitmapTraceRequestId = useRef(0);
   const [bitmapOutlineResult, setBitmapOutlineResult] = useState<{ request: object; outline: ReturnType<typeof traceBitmap> | { status: "invalid" } } | null>(null);
   const [bitmapPreview, setBitmapPreview] = useState<{ request: ParametricDocument; context: (NonNullable<BuildResult["operationContext"]> & { opacity: number }) | null } | null>(null);
+  const [svgSelectingFaces, setSvgSelectingFaces] = useState(false);
   const [svgExporting, setSvgExporting] = useState(false);
   const [exportFileName, setExportFileName] = useState(document.name);
   const [exportScope, setExportScope] = useState<"project" | "selection">("project");
@@ -662,6 +663,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     if (!placingWorkplane && !editingMirrorPlaneId && !selectingTopologyFaces && !selectingTopologyEdges) return;
     const cancel = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
+      setSvgSelectingFaces(false);
       setPlacingWorkplane(false);
       setEditingMirrorPlaneId(null);
       setSelectingTopologyFaces(false);
@@ -3628,9 +3630,14 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     setNotice({ type: "ok", text: `${t("operation.revolve")} ${t(editingRevolveId ? "notice.updatedFeminine" : "notice.addedFeminine")}` });
   };
 
+  useEffect(() => {
+    if (!selectingTopologyFaces || pendingSweepPathId || pendingFaceExtrude || pendingEdgeTreatment || pendingShell || pendingRevolve) setSvgSelectingFaces(false);
+  }, [selectingTopologyFaces, pendingSweepPathId, pendingFaceExtrude, pendingEdgeTreatment, pendingShell, pendingRevolve]);
+
   const selectTopologyFace = (face: TopologyFacePick) => {
-    if ((pendingSweepPathId || pendingFaceExtrude || pendingRevolve) && !face.planar) {
-      setNotice({ type: "error", text: pendingRevolve ? t("notice.revolvePlanar") : t("notice.faceExtrudePlanar") });
+    if (svgSelectingFaces && selectingTopologyFaces) face = { ...face, additive: true };
+    if ((pendingSweepPathId || pendingFaceExtrude || pendingRevolve || svgSelectingFaces && selectingTopologyFaces) && !face.planar) {
+      setNotice({ type: "error", text: svgSelectingFaces ? t("notice.svgSelectProfile") : pendingRevolve ? t("notice.revolvePlanar") : t("notice.faceExtrudePlanar") });
       return;
     }
     const objectOperations = document.features.filter((feature) => feature.objectId === face.objectId && feature.kind !== "sketch");
@@ -3717,16 +3724,25 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   };
 
   const svgSketch = modelSelection.length === 1 && selectedFeature?.kind === "sketch" && selectedFeature.generatedPath?.kind !== "helix" ? selectedFeature : null;
-  const svgFace = selectedTopologyFaces.length === 1 && selectedTopologyFaces[0].reference.hint.entityType === "face" ? selectedTopologyFaces[0] : null;
-  const canExportSvg = Boolean(sketchSession || svgFace || svgSketch);
+  const svgFaces = selectedTopologyFaces.filter((face) => face.reference.hint.entityType === "face");
+  const beginSvgFaceSelection = () => {
+    setPendingEdgeTreatment(null); setPendingFaceExtrude(null); setPendingShell(null); setPendingRevolve(null); setPendingSweepPathId(null);
+    setEditingEdgeTreatmentId(null); setEditingFaceExtrudeId(null); setEditingShellId(null); setEditingRevolveId(null);
+    setPlacingWorkplane(false); setEditingMirrorPlaneId(null); setOriginEditObjectId(null);
+    setSelectingTopologyEdges(false); setSelectedTopologyEdges([]);
+    setSvgSelectingFaces(true); setSelectingTopologyFaces(true); setExportOpen(false);
+    setNotice({ type: "info", text: t("notice.svgSelectFaces") });
+  };
+  const canExportSvg = Boolean(sketchSession || svgFaces.length || svgSketch);
   const exportSvg = async () => {
     if (!canExportSvg || svgExporting) return;
     setSvgExporting(true);
     try {
       const content = sketchSession ? sketchProfileSvg(sketchSession.profile, document.name)
-        : svgFace ? await exportParametricFaceSvg(document, svgFace) : sketchFeatureSvg(svgSketch!);
+        : svgFaces.length ? await exportParametricFacesSvg(document, svgFaces) : sketchFeatureSvg(svgSketch!);
       downloadBlob(new Blob([content], { type: "image/svg+xml;charset=utf-8" }), `${fileName(sketchSession ? document.name : exportFileName)}.svg`);
       setNotice({ type: "ok", text: t("notice.svgExported") });
+      if (svgSelectingFaces) { setSvgSelectingFaces(false); setSelectingTopologyFaces(false); }
       setExportOpen(false);
     } catch {
       setNotice({ type: "error", text: t("notice.svgExportFailed") });
@@ -4942,7 +4958,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
               <label className="kercad-stl-quality"><span>{t("dialog.stlQuality")}: <strong>{t(stlQuality === "low" ? "dialog.qualityLow" : stlQuality === "medium" ? "dialog.qualityMedium" : stlQuality === "high" ? "dialog.qualityHigh" : "dialog.qualityVeryHigh")}</strong></span><input type="range" min={0} max={3} step={1} value={(["low", "medium", "high", "veryHigh"] as const).indexOf(stlQuality)} aria-valuetext={t(stlQuality === "low" ? "dialog.qualityLow" : stlQuality === "medium" ? "dialog.qualityMedium" : stlQuality === "high" ? "dialog.qualityHigh" : "dialog.qualityVeryHigh")} onChange={(event) => setStlQuality((["low", "medium", "high", "veryHigh"] as const)[Number(event.target.value)])} /><span className="kercad-stl-quality-labels" aria-hidden="true"><small>{t("dialog.qualityLow")}</small><small>{t("dialog.qualityMedium")}</small><small>{t("dialog.qualityHigh")}</small><small>{t("dialog.qualityVeryHigh")}</small></span></label>
             </div>
             <div className="kercad-export-option kercad-svg-export-option" role="group" aria-label={t("dialog.svgFormat")}>
-              <div className="kercad-export-option-header"><SketchToolbarIcon file="export-svg" /><strong>{t("dialog.svgFormat")}</strong><button type="button" onClick={() => void exportSvg()} disabled={svgExporting || !canExportSvg || (Boolean(svgFace) && kernelBusy)}>{svgExporting ? t("dialog.exporting") : t("toolbar.export")}</button></div>
+              <div className="kercad-export-option-header"><SketchToolbarIcon file="export-svg" /><strong>{t("dialog.svgFormat")}</strong><button type="button" disabled={svgExporting || kernelBusy} onClick={beginSvgFaceSelection}>{t("dialog.svgSelectFaces")}{svgFaces.length ? ` (${svgFaces.length})` : ""}</button><button type="button" onClick={() => void exportSvg()} disabled={svgExporting || !canExportSvg || (svgFaces.length > 0 && kernelBusy)}>{svgExporting ? t("dialog.exporting") : t("toolbar.export")}</button></div>
               <p>{t("notice.svgSelectProfile")}</p>
             </div>
           </div>

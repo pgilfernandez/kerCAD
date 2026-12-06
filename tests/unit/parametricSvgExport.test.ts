@@ -28,7 +28,7 @@ describe("parametric SVG export", () => {
     expect(svg).toContain('C 0 -5 10 -5 10 0');
     expect(svg).toContain('A 10 10 0 1 1 0 -10');
     expect(svg).toContain('A 2 2');
-    expect(svg.match(/<path /g)).toHaveLength(3);
+    expect(svg.match(/<path /g)).toHaveLength(2);
     expect(svg).not.toContain('100');
   });
 
@@ -37,11 +37,38 @@ describe("parametric SVG export", () => {
     expect(() => sketchProfileSvg({ points: [], segments: [], constraints: [] }, "Empty")).toThrow();
   });
 
+  it("joins unordered and reversed edges into closed contours while keeping an open path open", () => {
+    const svg = sketchProfileSvg({ points: [
+      { id: "a", x: 0, z: 0 }, { id: "b", x: 10, z: 0 },
+      { id: "c", x: 10, z: 10 }, { id: "d", x: 0, z: 10 },
+      { id: "e", x: 20, z: 0 }, { id: "f", x: 30, z: 0 },
+    ], segments: [
+      { id: "ab", startId: "a", endId: "b", kind: "line" },
+      { id: "dc", startId: "d", endId: "c", kind: "line" },
+      { id: "cb", startId: "c", endId: "b", kind: "line" },
+      { id: "da", startId: "d", endId: "a", kind: "line" },
+      { id: "ef", startId: "e", endId: "f", kind: "line" },
+    ], constraints: [] }, "Mixed");
+    expect(svg.match(/<path /g)).toHaveLength(2);
+    expect(svg.match(/ Z/g)).toHaveLength(1);
+    expect(svg).toContain('M 0 0 L 10 0 L 10 -10 L 0 -10 L 0 0 Z');
+    expect(svg).toContain('M 20 0 L 30 0');
+  });
+
   it("fits smooth periodic curves without collapsing their closed endpoints", () => {
     const curve = svgCurvePath((t) => ({ x: 10 * Math.cos(t * 2 * Math.PI), z: 5 * Math.sin(t * 2 * Math.PI) }));
     expect(curve.path).toContain('M 10 0 C');
     expect(curve.path).not.toContain('NaN');
     expect(curve.bounds.some((p) => p.x <= -10)).toBe(true);
     expect(curve.bounds.some((p) => p.z >= 5)).toBe(true);
+  });
+
+  it("reverses bezier handles when closing a contour in the opposite direction", () => {
+    const svg = sketchProfileSvg({ points: [
+      { id: "a", x: 0, z: 0, handleOut: { x: 0, z: 5 } },
+      { id: "b", x: 10, z: 0, handleIn: { x: 10, z: 5 } },
+    ], segments: [{ id: "line", startId: "a", endId: "b", kind: "line" }, { id: "curve", startId: "a", endId: "b", kind: "bezier" }], constraints: [] }, "Closed curve");
+    expect(svg).toContain('M 0 0 L 10 0 C 10 -5 0 -5 0 0 Z');
+    expect(svg.match(/<path /g)).toHaveLength(1);
   });
 });
