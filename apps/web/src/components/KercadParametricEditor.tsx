@@ -4937,8 +4937,12 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
       {exportOpen && (
         <aside data-kercad-popup="export" className="top-action-panel export-action-panel kercad-export-panel">
           <header><div className="top-action-heading"><strong>{t("dialog.exportTitle")}</strong></div><button aria-label={t("common.close")} onClick={() => setExportOpen(false)}><X /></button></header>
-          <label className="kercad-export-name"><span>{t("dialog.fileName")}</span><input type="text" value={exportFileName} maxLength={120} placeholder={uiText("common.filenameModel", {}, locale)} onChange={(event) => setExportFileName(event.target.value)} /></label>
-          <label className="kercad-export-name"><span>{t("dialog.authorName")}</span><input type="text" value={sharedAuthor} maxLength={160} autoComplete="name" placeholder={t("dialog.authorName")} onChange={(event) => setSharedAuthor(event.target.value)} disabled={projectExporting || sharedSaving} /></label>
+          <div className="kercad-export-metadata">
+            <div className="kercad-export-fields">
+              <input type="text" aria-label={t("dialog.fileName")} placeholder={t("dialog.fileName")} value={exportFileName} maxLength={120} onChange={(event) => setExportFileName(event.target.value)} />
+              <input type="text" aria-label={t("dialog.authorName")} placeholder={t("dialog.authorName")} value={sharedAuthor} maxLength={160} autoComplete="name" onChange={(event) => setSharedAuthor(event.target.value)} disabled={projectExporting || sharedSaving} />
+            </div>
+          </div>
           {onSaveShared ? <>
             <button type="button" onClick={() => setSharedSaveOpen(current => !current)} aria-expanded={sharedSaveOpen}>{uiText("dashboard.save.to.shared.5476e1", {}, locale)}</button>
             {sharedSaveOpen ? <form className="kercad-editor-share-form" onSubmit={event => { event.preventDefault(); void publishShared(); }}>

@@ -1645,12 +1645,13 @@ html[data-theme="dark"] .kercad-bitmap-trace-controls .toolbar-icon.kercad-bitma
 .kercad-import-formats span { font-size: 11px; color: var(--theme-link); }
 .kercad-import-formats p { margin: 5px 0 0; font-size: 12px; line-height: 1.5; color: var(--theme-text-muted); }
 .kercad-import-dialog > .kercad-import-error { padding-top: 0; color: var(--theme-text-c62828); }
-.kercad-export-name { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; gap: 10px; padding: 12px 14px; color: var(--theme-text-muted); background: var(--theme-surface); border-bottom: 1px solid var(--theme-line-edf1f4); font-size: 12px; font-weight: 500; }
-.kercad-export-name input { box-sizing: border-box; width: 100%; min-width: 0; height: 36px; padding: 0 10px; color: var(--theme-text-314c60); background: var(--theme-bg-ffffff-a950); border: 1px solid var(--theme-line-c5d6df); border-radius: 8px; font: inherit; font-size: 13px; font-weight: 400; }
-.kercad-export-name input:hover:not(:disabled) { border-color: var(--theme-line-83c5d9); }
-.kercad-export-name input:focus-visible { outline: 2px solid var(--kercad-primary-blue); outline-offset: 2px; }
-.kercad-export-name input:disabled { opacity: .55; cursor: not-allowed; }
-.kercad-export-name > span { text-align: right; }
+.kercad-export-metadata { padding: 10px 14px; background: var(--theme-surface); border-bottom: 1px solid var(--theme-line-edf1f4); }
+.kercad-export-fields { display: grid; overflow: hidden; border: 1px solid var(--theme-line-c5d6df); border-radius: 8px; background: var(--theme-bg-ffffff-a950); }
+.kercad-export-fields input { box-sizing: border-box; width: 100%; min-width: 0; height: 34px; padding: 0 10px; color: var(--theme-text-314c60); background: transparent; border: 0; border-radius: 0; font: inherit; font-size: 13px; font-weight: 400; }
+.kercad-export-fields input + input { border-top: 1px solid var(--theme-line-c5d6df); }
+.kercad-export-fields input:hover:not(:disabled) { background: var(--theme-surface); }
+.kercad-export-fields input:focus-visible { outline: 2px solid var(--kercad-primary-blue); outline-offset: -2px; }
+.kercad-export-fields input:disabled { opacity: .55; cursor: not-allowed; }
 
 .kercad-export-option-header {
   display: grid;
