@@ -76,6 +76,7 @@
 .about2-card:hover, .about2-card:focus-visible, .about2-card:focus-within { transform: scale(1.025); box-shadow: 0 12px 32px #00000012; }
 .about2-page :is(a, button):focus-visible { outline: 2px solid var(--accent-solid); outline-offset: 5px; }
 .about2-card.about2-flavor { display: flex; flex-direction: column; min-height: 210px; padding: 18px; border-color: var(--card-color); background: color-mix(in srgb, var(--card-color) 10%, transparent); }
+.about2-card.about2-flavor:first-child { border-width: 4px; padding: 15px; }
 .about2-card.about2-flavor:is(:hover, :focus-visible, :focus-within) { transform: none; box-shadow: none; }
 .about2-flavor h3 { color: color-mix(in srgb, var(--card-color) 75%, black); font-size: 25px; text-align: center; font-weight: 700; margin-bottom: 10px; padding: 0; }
 .about2-flavor p { font-size: 14px; color: var(--card-color); margin-bottom: 24px; }
