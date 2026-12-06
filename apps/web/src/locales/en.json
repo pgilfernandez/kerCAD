@@ -1726,9 +1726,9 @@
             "title": "parametric parts",
             "description": "from a simple cube through wedges and tubes to Platonic solids or 3D text",
             "id": "primitives",
-            "image": "/assets/kercad/index/features_old/primitives.webp",
+            "image": "/assets/kercad/index/features/features_parts.jpg",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "chamfer/fillet",

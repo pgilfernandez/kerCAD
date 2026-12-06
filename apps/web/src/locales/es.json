@@ -1726,9 +1726,9 @@
             "title": "piezas paramétricas",
             "description": "desde un simple cubo, pasando por cuñas y tubos hasta sólidos platónicos o texto 3D",
             "id": "primitives",
-            "image": "/assets/kercad/index/features_old/primitives.webp",
+            "image": "/assets/kercad/index/features/features_parts.jpg",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "biselado/redondeado",

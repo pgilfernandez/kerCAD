@@ -1726,9 +1726,9 @@
             "title": "parti parametriche",
             "description": "da un semplice cubo a cunei e tubi, fino ai solidi platonici o al testo 3D",
             "id": "primitives",
-            "image": "/assets/kercad/index/features_old/primitives.webp",
+            "image": "/assets/kercad/index/features/features_parts.jpg",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "smusso/raccordo",

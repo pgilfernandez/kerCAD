@@ -1726,9 +1726,9 @@
             "title": "pièces paramétriques",
             "description": "du simple cube aux coins et tubes, jusqu’aux solides de Platon ou au texte 3D",
             "id": "primitives",
-            "image": "/assets/kercad/index/features_old/primitives.webp",
+            "image": "/assets/kercad/index/features/features_parts.jpg",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "chanfrein/congé",

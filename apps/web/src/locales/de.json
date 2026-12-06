@@ -1726,9 +1726,9 @@
             "title": "parametrische Teile",
             "description": "vom einfachen Würfel über Keile und Rohre bis zu platonischen Körpern oder 3D-Text",
             "id": "primitives",
-            "image": "/assets/kercad/index/features_old/primitives.webp",
+            "image": "/assets/kercad/index/features/features_parts.jpg",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "Fase/Abrundung",
