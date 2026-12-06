@@ -1902,17 +1902,17 @@
             "title": "importar",
             "description": "um projeto kerCAD antigo, imagem, SVG, STEP ou STL",
             "id": "import",
-            "image": "/assets/kercad/index/features_old/import.webp",
+            "image": "/assets/kercad/index/features/features_import.jpg",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "exportar",
             "description": "seu projeto em formato kerCAD, STEP ou STL com controle da resolução de exportação",
             "id": "export",
-            "image": "/assets/kercad/index/features_old/export.webp",
+            "image": "/assets/kercad/index/features/features_export.jpg",
             "width": 1280,
-            "height": 850
+            "height": 720
           },
           {
             "title": "temas",
