@@ -1141,6 +1141,8 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const selectedId = primarySelection?.id ?? null;
   const selectionKind = primarySelection?.kind ?? "object";
   const selectedObjectId = objectIdForFeature(document, selectedId);
+  const canApplyPattern = Boolean(selectedObjectId && document.objects.some((object) => object.id === selectedObjectId && !object.locked && !object.referenceMesh)
+    && document.features.some((feature) => feature.objectId === selectedObjectId && feature.kind !== "sketch" && !feature.suppressed));
   const selectedFeature = selectionKind === "feature" ? document.features.find((feature) => feature.id === selectedId) ?? null : null;
   const selectedSketches = modelSelection.flatMap((item) => {
     const feature = item.kind === "feature" ? document.features.find((candidate) => candidate.id === item.id) : null;
@@ -2776,7 +2778,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     }
   };
   const addLinearPatternOperation = () => {
-    if (!selectedObjectId) return;
+    if (!canApplyPattern || !selectedObjectId) return;
     let featureId = "";
     const changed = mutate((draft) => {
       const hasResult = draft.features.some((feature) => feature.objectId === selectedObjectId && feature.kind !== "sketch" && !feature.suppressed);
@@ -2792,7 +2794,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     }
   };
   const addPolarPatternOperation = () => {
-    if (!selectedObjectId) return;
+    if (!canApplyPattern || !selectedObjectId) return;
     let featureId = "";
     const changed = mutate((draft) => {
       const hasResult = draft.features.some((feature) => feature.objectId === selectedObjectId && feature.kind !== "sketch" && !feature.suppressed);
@@ -4035,8 +4037,8 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
               <Tool label={t("toolbar.shell")} active={Boolean(pendingShell)} onClick={() => beginShell()}><ToolbarShellIcon /></Tool>
               <Tool label={t("toolbar.mirror")} enabled={Boolean(selectedObjectId)} onClick={addMirrorOperation}><ToolbarMirrorIcon /></Tool>
               <SketchToolMenu initialTool="linear" activeTool={null} options={[
-                { tool: "linear", label: t("toolbar.linearPattern"), icon: "linear", enabled: Boolean(selectedObjectId) },
-                { tool: "polar", label: t("toolbar.polarPattern"), icon: "polar", enabled: Boolean(selectedObjectId) },
+                { tool: "linear", label: t("toolbar.linearPattern"), icon: "linear", enabled: canApplyPattern },
+                { tool: "polar", label: t("toolbar.polarPattern"), icon: "polar", enabled: canApplyPattern },
               ]} renderIcon={({ tool }) => tool === "linear" ? <ToolbarLinearPatternIcon /> : <ToolbarPolarPatternIcon />} onChoose={(tool) => { if (tool === "linear") addLinearPatternOperation(); else addPolarPatternOperation(); }} />
               <Tool label={t("toolbar.objectBoolean")} enabled={Boolean(selectedObjectId && document.objects.some((object) => object.id !== selectedObjectId))} onClick={addObjectBooleanOperation}><ToolbarObjectBooleanIcon /></Tool>
             </ToolbarSection>

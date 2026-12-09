@@ -18,6 +18,7 @@ export function SketchToolMenu<T extends string>({ options, initialTool, activeT
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const id = useId();
+  const disabled = options.every((option) => option.enabled === false);
   const current = options.find((option) => option.tool === lastTool) ?? options[0];
 
   useEffect(() => {
@@ -44,7 +45,7 @@ export function SketchToolMenu<T extends string>({ options, initialTool, activeT
   }, [position]);
 
   return <>
-    <button ref={trigger} type="button" className={`toolbar-icon ${options.some((option) => option.tool === activeTool) ? "active" : ""}`} title={current.label} aria-label={current.label} disabled={options.every((option) => option.enabled === false)} aria-expanded={Boolean(position)} aria-controls={id} onClick={() => {
+    <button ref={trigger} type="button" className={`toolbar-icon ${disabled ? "disabled" : ""} ${options.some((option) => option.tool === activeTool) ? "active" : ""}`} title={current.label} aria-label={current.label} disabled={disabled} aria-expanded={Boolean(position)} aria-controls={id} onClick={() => {
       if (position) {
         setPosition(null);
         if (current.enabled !== false) onChoose(current.tool);
