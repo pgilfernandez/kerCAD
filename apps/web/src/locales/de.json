@@ -278,6 +278,7 @@
     "camera.rotationTriad": "Rotationsgriff",
     "camera.parameterHandles": "Parametergriff",
     "camera.wireframe": "Drahtgitteransicht",
+    "camera.hiddenEdges": "Verdeckte Kanten",
     "camera.perspective": "Perspektive",
     "camera.orthographic": "Orthografisch",
     "camera.home": "Standardansicht",

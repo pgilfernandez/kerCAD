@@ -278,6 +278,7 @@
     "camera.rotationTriad": "Manipolatore di rotazione",
     "camera.parameterHandles": "Manipolatore dei parametri",
     "camera.wireframe": "Vista a reticolo",
+    "camera.hiddenEdges": "Spigoli nascosti",
     "camera.perspective": "Prospettiva",
     "camera.orthographic": "Ortografica",
     "camera.home": "Vista iniziale",

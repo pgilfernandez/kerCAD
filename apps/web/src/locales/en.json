@@ -276,6 +276,7 @@
     "camera.rotationTriad": "Rotation manipulator",
     "camera.parameterHandles": "Parameters manipulator",
     "camera.wireframe": "Wireframe view",
+    "camera.hiddenEdges": "Hidden edges",
     "camera.perspective": "Perspective",
     "camera.orthographic": "Orthographic",
     "camera.home": "Home view",

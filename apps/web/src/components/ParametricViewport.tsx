@@ -233,6 +233,7 @@ type Props = {
   projection?: CameraProjection;
   renderQuality?: ViewportRenderQuality;
   displayMode?: ViewportDisplayMode;
+  hiddenEdgesVisible?: boolean;
   shadingMode?: ViewportShadingMode;
   visualSection?: VisualSection | null;
   onSectionPlaneSelect?: () => void;
@@ -350,6 +351,7 @@ type CachedObjectRender = {
   body: THREE.Mesh;
   edges: THREE.LineSegments;
   wireframeEdges: LineSegments2;
+  hiddenEdges: LineSegments2;
   referenceDisplayMode?: "solid" | "wireframe" | "solidEdges";
 };
 
@@ -442,7 +444,9 @@ function roundedBoxRadiusHandlePoints(width: number, depth: number, height: numb
 
 
 function disposeCachedObjectRender(group: THREE.Group | null, cached: CachedObjectRender) {
-  group?.remove(cached.body, cached.edges, cached.wireframeEdges);
+  group?.remove(cached.body, cached.edges, cached.wireframeEdges, cached.hiddenEdges);
+  cached.hiddenEdges.geometry.dispose();
+  cached.hiddenEdges.material.dispose();
   cached.body.geometry.dispose();
   cached.edges.geometry.dispose();
   cached.wireframeEdges.geometry.dispose();
@@ -648,7 +652,7 @@ function objectOriginMarker(targetId: string, editable: boolean, targetKind: "ob
   return marker;
 }
 
-export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = null, referenceImageSelection = null, onReferenceImageScale, onSectionPlaneSelect, captureFrameActive = false, onCaptureFrame, onCancelCaptureFrame, visualSection = null, onUpdateAnnotation, onCircleAnnotationRadius, onAnnotationSelect, annotationsVisible = true, onMoveAnnotationEndpoint, selectedAnnotationEndpoint = null, onSelectAnnotationEndpoint, annotationTool = null, editingAnnotationId = null, onPlaceAnnotation, onFinishAnnotation, onEditAnnotation, onCancelAnnotationTool, annotations, selectedAnnotationId = null, onProjectRename, mesh, objectRecords = [], objectColors, objectOrigins = [], operationOrigins = [], sketchOverlays = [], editableOriginId = null, selectedObjectOriginId = null, selectedOperationOriginId = null, selectedObjectIds = [], operationContext = null, isolatedHistoryObjectId = null, color, workplane = { width: 200, depth: 200, gridStep: 5, snapSpacing: 1, snapToGrid: true, gridVisible: true, origin: { x: 0, y: 0, z: 0 }, xAxis: { x: 1, y: 0, z: 0 }, yAxis: { x: 0, y: 1, z: 0 }, normal: { x: 0, y: 0, z: 1 } }, view, projection = "orthographic", renderQuality = "normal", displayMode = "solid", shadingMode = "shadows", displayUnit = "mm", locale = "en", parameterHandlesVisible = true, scaleTarget = null, onParametricScale, selection = null, snap = 1, onShapeParameterChange, onOperationModeChange, onObjectOriginMove, onObjectAxisMove, onObjectRotate, onOperationAxisMove, onOperationRotate, onCameraOrientation, onObjectSelect, onObjectsSelect, onEmptySelect, workplaneFaceSelection = false, onWorkplaneFaceSelect, topologyFaceSelection = false, onTopologyFaceSelect, topologyEdgeSelection = false, onTopologyEdgeSelect, topologySelections = [], topologyMultiSelection = true, historicalTopologySelections = [], historicalTopologyRecords = [], faceExtrudeHandle = null, onFaceExtrudeDistanceChange, onFaceExtrudeTaperChange, faceExtrudeDraft = null, onFaceExtrudeAccept, onFaceExtrudeCancel, faceExtrudeCanAccept = true, edgeTreatmentHandle = null, onEdgeTreatmentRadiusChange, onEdgeTreatmentTypeChange, onEdgeTreatmentAccept, onEdgeTreatmentCancel, edgeTreatmentCanAccept = true, revolveHandle = null, onRevolveAngleDragStart, onRevolveAnglePreview, onRevolveAngleChange, onRevolveAngleCancel, revolveDraft = null, onRevolveDraftChange, onRevolveAccept, onRevolveCancel, revolveCanAccept = true, distanceHandle = null, onDistanceParameterDragStart, onDistanceParameterPreview, onDistanceParameterChange, onDistanceParameterCancel, shellDraft = null, onShellDraftChange, onShellCornerTypeChange, onShellAccept, onShellCancel, shellCanAccept = true, floatingFeature = null, sweepPath = [], booleanObjects = [], patternSources = [], booleanAddOnly = false, operationModesVisible = true, contextToolbarVisible, manipulatorControls, onEditSketch, onEditEdgeTreatmentSelection, onEditFaceExtrudeSelection, onEditShellSelection, onEditRevolveFace, onEditRevolveAxis, onEditMirrorPlane, onFloatingFeatureChange, projectName = uiText("ui.parametricviewport.untitled.design.13ef08", {}, locale), onThumbnail, thumbnailRequestToken = 0, thumbnailRequestOptions, alignmentActive = false, alignmentBusy = false, alignmentTargets = [], alignmentReference = null, onAlignmentSelect, onAlign }: Props) {
+export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = null, referenceImageSelection = null, onReferenceImageScale, onSectionPlaneSelect, captureFrameActive = false, onCaptureFrame, onCancelCaptureFrame, visualSection = null, onUpdateAnnotation, onCircleAnnotationRadius, onAnnotationSelect, annotationsVisible = true, onMoveAnnotationEndpoint, selectedAnnotationEndpoint = null, onSelectAnnotationEndpoint, annotationTool = null, editingAnnotationId = null, onPlaceAnnotation, onFinishAnnotation, onEditAnnotation, onCancelAnnotationTool, annotations, selectedAnnotationId = null, onProjectRename, mesh, objectRecords = [], objectColors, objectOrigins = [], operationOrigins = [], sketchOverlays = [], editableOriginId = null, selectedObjectOriginId = null, selectedOperationOriginId = null, selectedObjectIds = [], operationContext = null, isolatedHistoryObjectId = null, color, workplane = { width: 200, depth: 200, gridStep: 5, snapSpacing: 1, snapToGrid: true, gridVisible: true, origin: { x: 0, y: 0, z: 0 }, xAxis: { x: 1, y: 0, z: 0 }, yAxis: { x: 0, y: 1, z: 0 }, normal: { x: 0, y: 0, z: 1 } }, view, projection = "orthographic", renderQuality = "normal", displayMode = "solid", hiddenEdgesVisible = false, shadingMode = "shadows", displayUnit = "mm", locale = "en", parameterHandlesVisible = true, scaleTarget = null, onParametricScale, selection = null, snap = 1, onShapeParameterChange, onOperationModeChange, onObjectOriginMove, onObjectAxisMove, onObjectRotate, onOperationAxisMove, onOperationRotate, onCameraOrientation, onObjectSelect, onObjectsSelect, onEmptySelect, workplaneFaceSelection = false, onWorkplaneFaceSelect, topologyFaceSelection = false, onTopologyFaceSelect, topologyEdgeSelection = false, onTopologyEdgeSelect, topologySelections = [], topologyMultiSelection = true, historicalTopologySelections = [], historicalTopologyRecords = [], faceExtrudeHandle = null, onFaceExtrudeDistanceChange, onFaceExtrudeTaperChange, faceExtrudeDraft = null, onFaceExtrudeAccept, onFaceExtrudeCancel, faceExtrudeCanAccept = true, edgeTreatmentHandle = null, onEdgeTreatmentRadiusChange, onEdgeTreatmentTypeChange, onEdgeTreatmentAccept, onEdgeTreatmentCancel, edgeTreatmentCanAccept = true, revolveHandle = null, onRevolveAngleDragStart, onRevolveAnglePreview, onRevolveAngleChange, onRevolveAngleCancel, revolveDraft = null, onRevolveDraftChange, onRevolveAccept, onRevolveCancel, revolveCanAccept = true, distanceHandle = null, onDistanceParameterDragStart, onDistanceParameterPreview, onDistanceParameterChange, onDistanceParameterCancel, shellDraft = null, onShellDraftChange, onShellCornerTypeChange, onShellAccept, onShellCancel, shellCanAccept = true, floatingFeature = null, sweepPath = [], booleanObjects = [], patternSources = [], booleanAddOnly = false, operationModesVisible = true, contextToolbarVisible, manipulatorControls, onEditSketch, onEditEdgeTreatmentSelection, onEditFaceExtrudeSelection, onEditShellSelection, onEditRevolveFace, onEditRevolveAxis, onEditMirrorPlane, onFloatingFeatureChange, projectName = uiText("ui.parametricviewport.untitled.design.13ef08", {}, locale), onThumbnail, thumbnailRequestToken = 0, thumbnailRequestOptions, alignmentActive = false, alignmentBusy = false, alignmentTargets = [], alignmentReference = null, onAlignmentSelect, onAlign }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const annotationSnapRef = useRef<(event: PointerEvent) => THREE.Vector3 | null>(() => null);
   const sectionPlaneSelectRef = useRef(onSectionPlaneSelect);
@@ -3205,6 +3209,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
       for (const cached of objectRenderCacheRef.current.values()) {
         const material = cached.wireframeEdges.material;
         if (material instanceof LineMaterial) material.resolution.set(width, height);
+        cached.hiddenEdges.material.resolution.set(width, height);
       }
       const aspect = width / height;
       if (camera instanceof THREE.PerspectiveCamera) camera.aspect = aspect;
@@ -3959,8 +3964,55 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
         edges.visible = false;
         wireframeEdges.visible = displayMode === "wireframe" || item.reference.displayMode !== "solid";
       }
-      group.add(edges, wireframeEdges);
-      objectRenderCacheRef.current.set(key, { geometryFingerprint: item.geometryFingerprint, body, edges, wireframeEdges, referenceDisplayMode: item.reference?.displayMode });
+      const hiddenGeometry = new LineSegmentsGeometry();
+      hiddenGeometry.setPositions(item.mesh.edges);
+      const hiddenMaterial = new LineMaterial({ color: "#000000", linewidth: 2, dashed: true, dashSize: 14, gapSize: 10, transparent: true, opacity: 1, depthTest: true, depthFunc: THREE.GreaterDepth, depthWrite: false });
+      hiddenMaterial.resolution.copy(wireframeMaterial.resolution);
+      // Distances start at each topological edge, in screen pixels. Compensate
+      // perspective interpolation to preserve their screen-space length.
+      hiddenMaterial.onBeforeCompile = (shader) => {
+        shader.vertexShader = shader.vertexShader.replace("vec3 ndcEnd = clipEnd.xyz / clipEnd.w;", `vec3 ndcEnd = clipEnd.xyz / clipEnd.w;
+          vLineDistance *= (position.y < 0.5 ? clipStart.w : clipEnd.w);`);
+        shader.fragmentShader = shader.fragmentShader.replace("mod( vLineDistance + dashOffset, dashSize + gapSize )", "mod( vLineDistance * gl_FragCoord.w + dashOffset, dashSize + gapSize )");
+      };
+      hiddenMaterial.customProgramCacheKey = () => "hidden-edges-screen-dashes-v2";
+      const hiddenEdges = new LineSegments2(hiddenGeometry, hiddenMaterial);
+      hiddenEdges.computeLineDistances();
+      const updateLineResolution = hiddenEdges.onBeforeRender.bind(hiddenEdges);
+      const edgeStarts = new Set((item.mesh.edgeGroups ?? []).map((edge) => edge.start * 3));
+      const projectedStart = new THREE.Vector3();
+      const projectedEnd = new THREE.Vector3();
+      const screenProjection = new THREE.Matrix4();
+      const previousProjection = new THREE.Matrix4().makeScale(0, 0, 0);
+      let previousWidth = 0;
+      let previousHeight = 0;
+      hiddenEdges.onBeforeRender = (renderer) => {
+        updateLineResolution(renderer);
+        const camera = cameraRef.current;
+        if (!camera) return;
+        screenProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(hiddenEdges.matrixWorld);
+        const { x: width, y: height } = hiddenMaterial.resolution;
+        if (screenProjection.equals(previousProjection) && width === previousWidth && height === previousHeight) return;
+        previousProjection.copy(screenProjection); previousWidth = width; previousHeight = height;
+        const starts = hiddenGeometry.getAttribute("instanceDistanceStart");
+        const ends = hiddenGeometry.getAttribute("instanceDistanceEnd");
+        let distance = 0;
+        for (let offset = 0, segment = 0; offset + 5 < item.mesh.edges.length; offset += 6, segment++) {
+          if (!edgeStarts.size || edgeStarts.has(offset)) distance = 0;
+          projectedStart.fromArray(item.mesh.edges, offset).applyMatrix4(screenProjection);
+          projectedEnd.fromArray(item.mesh.edges, offset + 3).applyMatrix4(screenProjection);
+          starts.setX(segment, distance);
+          distance += Math.hypot((projectedEnd.x - projectedStart.x) * width / 2, (projectedEnd.y - projectedStart.y) * height / 2);
+          ends.setX(segment, distance);
+        }
+        starts.needsUpdate = true;
+        ends.needsUpdate = true;
+        invalidateRef.current();
+      };
+      hiddenEdges.visible = false;
+      hiddenEdges.renderOrder = 18;
+      group.add(edges, wireframeEdges, hiddenEdges);
+      objectRenderCacheRef.current.set(key, { geometryFingerprint: item.geometryFingerprint, body, edges, wireframeEdges, hiddenEdges, referenceDisplayMode: item.reference?.displayMode });
       resourcesChanged = true;
     }
 
@@ -4036,7 +4088,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
     }
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    const batchedEdges = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color: "#000000", linewidth: 1, depthTest: true }));
+    const batchedEdges = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color: "#000000", linewidth: 1, depthTest: true, depthWrite: false }));
     batchedEdges.userData.sectionClip = true;
     batchedEdges.renderOrder = 17;
     group.add(batchedEdges);
@@ -4134,12 +4186,12 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
       cached.edges.visible = !cached.referenceDisplayMode && displayMode === "solid" && selectedIds.has(objectId);
       const materials = Array.isArray(cached.edges.material) ? cached.edges.material : [cached.edges.material];
       for (const material of materials) {
-        material.depthTest = finalReferenceWireframeDepthTest(objectId, selectedObjectIds);
+        material.depthTest = hiddenEdgesVisible || finalReferenceWireframeDepthTest(objectId, selectedObjectIds);
         material.needsUpdate = true;
       }
     }
     invalidateRef.current();
-  }, [displayMode, selectedObjectIds]);
+  }, [displayMode, hiddenEdgesVisible, selectedObjectIds]);
 
   useEffect(() => {
     for (const [objectId, cached] of objectRenderCacheRef.current) {
@@ -4149,6 +4201,33 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
     }
     invalidateRef.current();
   }, [displayMode, isolatedHistoryObjectId, projection, renderQuality, selectedObjectIds, shadingMode]);
+
+  useEffect(() => {
+    for (const [objectId, cached] of objectRenderCacheRef.current) {
+      const depthOnly = hiddenEdgesVisible && displayMode === "wireframe" && !cached.referenceDisplayMode && objectId !== isolatedHistoryObjectId;
+      cached.body.visible = depthOnly || (displayMode === "solid" && objectId !== isolatedHistoryObjectId && cached.referenceDisplayMode !== "wireframe");
+      const bodyMaterials = Array.isArray(cached.body.material) ? cached.body.material : [cached.body.material];
+      for (const material of bodyMaterials) {
+        material.colorWrite = !depthOnly;
+        if (!cached.referenceDisplayMode) material.transparent = depthOnly;
+      }
+      cached.body.renderOrder = depthOnly ? 16 : 0;
+      if (!cached.referenceDisplayMode) cached.body.castShadow = displayMode === "solid" && shadingMode !== "noShadows";
+      const wireMaterials = Array.isArray(cached.wireframeEdges.material) ? cached.wireframeEdges.material : [cached.wireframeEdges.material];
+      for (const material of wireMaterials) {
+        material.depthWrite = false;
+        material.transparent = depthOnly;
+      }
+      const materials = Array.isArray(cached.edges.material) ? cached.edges.material : [cached.edges.material];
+      for (const material of materials) {
+        material.depthWrite = false;
+        material.depthTest = hiddenEdgesVisible || finalReferenceWireframeDepthTest(cached.body.userData.objectId, selectedObjectIds);
+      }
+      cached.hiddenEdges.visible = hiddenEdgesVisible && cached.body.visible && !cached.referenceDisplayMode;
+      cached.hiddenEdges.material.color.copy(displayMode === "wireframe" ? cached.wireframeEdges.material.color : new THREE.Color("#000000"));
+    }
+    invalidateRef.current();
+  }, [hiddenEdgesVisible, displayMode, mesh, objectRecords, isolatedHistoryObjectId, projection, renderQuality, shadingMode, selectedObjectIds]);
 
   useEffect(() => {
     if (!objectColors) return;
@@ -4168,9 +4247,10 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
       if (!nextColor) continue;
       const materials = Array.isArray(cached.wireframeEdges.material) ? cached.wireframeEdges.material : [cached.wireframeEdges.material];
       for (const material of materials) setMaterialColor(material, nextColor);
+      setMaterialColor(cached.hiddenEdges.material, displayMode === "wireframe" ? nextColor : "#000000");
     }
     invalidateRef.current();
-  }, [objectColors, projection, renderQuality, shadingMode]);
+  }, [objectColors, displayMode, projection, renderQuality, shadingMode]);
 
   useEffect(() => {
     const group = modelRef.current;
@@ -4321,7 +4401,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
         } else if (previewParameters?.shape === "tube") {
           lineGeometry.setPositions(tubeWireframePositions(previewParameters, selection.height, selection.width / (2 * previewParameters.outerRadius), selection.depth / (2 * previewParameters.radius2)));
         } else lineGeometry.setPositions(operationPreviewWireframePositions(operationPreview.shape, selection.width, selection.depth, selection.height, topWidth, innerWidth, profileInsetWidth, radialSegments, cornerRadius, previewParameters?.shape === "torus" ? previewParameters.angle ?? 360 : 360));
-        const preview = new LineSegments2(lineGeometry, new LineMaterial({ color: roleColor, linewidth: 2, depthTest: false, transparent: true, opacity: 1 }));
+        const preview = new LineSegments2(lineGeometry, new LineMaterial({ color: roleColor, linewidth: 2, depthTest: hiddenEdgesVisible, depthWrite: false, transparent: true, opacity: 1 }));
         preview.userData.operationPreviewWireframe = true;
         preview.renderOrder = 18;
         previewRoot.add(preview);
@@ -4469,7 +4549,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
     selectionRootRef.current = root;
     selectionVisualRootRef.current = visualRoot;
     invalidateRef.current();
-  }, [displayMode, parameterHandlesVisible, selection, projection, renderQuality, shadingMode, workplane.normal.x, workplane.normal.y, workplane.normal.z, workplane.xAxis.x, workplane.xAxis.y, workplane.xAxis.z, workplane.yAxis.x, workplane.yAxis.y, workplane.yAxis.z]);
+  }, [displayMode, hiddenEdgesVisible, parameterHandlesVisible, selection, projection, renderQuality, shadingMode, workplane.normal.x, workplane.normal.y, workplane.normal.z, workplane.xAxis.x, workplane.xAxis.y, workplane.xAxis.z, workplane.yAxis.x, workplane.yAxis.y, workplane.yAxis.z]);
 
   useEffect(() => {
     const camera = cameraRef.current;

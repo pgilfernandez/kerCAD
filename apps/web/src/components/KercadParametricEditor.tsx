@@ -66,6 +66,7 @@ import {
   ToolbarEditOperationIcon,
   ToolbarPerspectiveIcon,
   ToolbarWireframeIcon,
+  ToolbarHiddenLinesIcon,
   ToolbarRedoIcon,
   ToolbarRotationManipulatorIcon,
   ToolbarRevolveIcon,
@@ -455,6 +456,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const [sectionRotationVisible, setSectionRotationVisible] = useState(true);
   useEffect(() => { setSectionEnabled(false); setSectionSelected(false); setPlacingSection(false); }, [document.id]);
   const [renderQuality, setRenderQuality] = useState<ViewportRenderQuality>("normal");
+  const [hiddenEdgesVisible, setHiddenEdgesVisible] = useState(false);
   const [displayMode, setDisplayMode] = useState<ViewportDisplayMode>("solid");
   const [shadingMode, setShadingMode] = useState<ViewportShadingMode>("shadows");
   const displayUnit = normalizeDisplayUnit(document.displayUnit);
@@ -4438,6 +4440,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
           projection={projection}
           renderQuality={renderQuality}
           displayMode={displayMode}
+          hiddenEdgesVisible={hiddenEdgesVisible}
           shadingMode={shadingMode}
           displayUnit={displayUnit}
           locale={locale}
@@ -4876,6 +4879,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
           <button className={displayMode === "wireframe" ? "active" : ""} aria-label={t("camera.wireframe")} aria-pressed={displayMode === "wireframe"} title={t("camera.wireframe")} onClick={() => setDisplayMode((current) => current === "solid" ? "wireframe" : "solid")}>
             <ToolbarWireframeIcon />
           </button>
+          <button className={hiddenEdgesVisible ? "active" : ""} aria-label={t("camera.hiddenEdges")} aria-pressed={hiddenEdgesVisible} title={t("camera.hiddenEdges")} onClick={() => setHiddenEdgesVisible((current) => !current)}><ToolbarHiddenLinesIcon /></button>
           <span className="camera-control-separator" aria-hidden="true" />
           <button aria-label={t("camera.fit")} title={t("camera.fit")} onClick={() => setCamera("fit")}><Maximize2 size={26} /></button>
           <button aria-label={t("camera.selection")} title={t("camera.selection")} disabled={!selectedBox} onClick={() => setCamera("selection")}><Focus size={26} /></button>

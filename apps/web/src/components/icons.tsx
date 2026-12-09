@@ -291,7 +291,7 @@ export function ToolbarDropToWorkplaneIcon() {
   return <ThemedToolbarImage aria-hidden="true" className="toolbar-command-icon toolbar-user-art-icon" src="/assets/kercad/toolbar-3d/drop-to-workplane.svg" alt="" draggable={false} />;
 }
 
-function ViewModeToolbarIcon({ file }: { file: "perspective" | "orthographic" | "wireframe" }) {
+function ViewModeToolbarIcon({ file }: { file: "perspective" | "orthographic" | "wireframe" | "hidden-lines" }) {
   const mask = `url("/assets/kercad/toolbar-vertical/${file}.svg")`;
   return <span aria-hidden="true" className="toolbar-command-icon toolbar-user-art-icon" style={{ width: 32, height: 32, backgroundColor: "currentColor", maskImage: mask, WebkitMaskImage: mask, maskSize: "contain", WebkitMaskSize: "contain", maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat", maskPosition: "center", WebkitMaskPosition: "center" }} />;
 }
@@ -306,4 +306,8 @@ export function ToolbarOrthographicIcon() {
 
 export function ToolbarWireframeIcon() {
   return <ViewModeToolbarIcon file="wireframe" />;
+}
+
+export function ToolbarHiddenLinesIcon() {
+  return <ViewModeToolbarIcon file="hidden-lines" />;
 }

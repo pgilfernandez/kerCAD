@@ -278,6 +278,7 @@
     "camera.rotationTriad": "Manipulateur de rotation",
     "camera.parameterHandles": "Manipulateur de paramètres",
     "camera.wireframe": "Vue filaire",
+    "camera.hiddenEdges": "Arêtes cachées",
     "camera.perspective": "Perspective",
     "camera.orthographic": "Orthographique",
     "camera.home": "Vue initiale",
