@@ -3848,7 +3848,7 @@ html[data-theme="dark"] .kercad-welcome-dialog { --welcome-text: #f0f2f4; }
 .kercad-about-dialog header button { padding: 2px 8px; font-size: 24px; color: var(--theme-text); background: transparent; border: 0; }
 .kercad-about-dialog p { margin-block: 16px; font-size: 14px; line-height: 1.5; }
 .kercad-about-dialog dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px; font-size: 13px; }
-.kercad-about-dialog dt { font-weight: 700; text-align: right; }
+.kercad-about-dialog dt { font-weight: 700; text-align: right; color: var(--accent-solid); }
 .kercad-about-dialog dd { margin: 0; overflow-wrap: anywhere; }
 .kercad-about-dialog footer { border-top: 1px solid var(--theme-line-d9e4eb); text-align: center; }
 .kercad-about-links { display: grid; gap: 8px; margin: 18px 0; }
