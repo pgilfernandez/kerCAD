@@ -350,7 +350,6 @@ type CachedObjectRender = {
   geometryFingerprint: string | null;
   body: THREE.Mesh;
   edges: THREE.LineSegments;
-  solidEdges: LineSegments2;
   wireframeEdges: LineSegments2;
   hiddenEdges: LineSegments2;
   referenceDisplayMode?: "solid" | "wireframe" | "solidEdges";
@@ -450,8 +449,6 @@ function disposeCachedObjectRender(group: THREE.Group | null, cached: CachedObje
   cached.hiddenEdges.material.dispose();
   cached.body.geometry.dispose();
   cached.edges.geometry.dispose();
-  cached.solidEdges.geometry.dispose();
-  cached.solidEdges.material.dispose();
   cached.wireframeEdges.geometry.dispose();
   const bodyMaterials = Array.isArray(cached.body.material) ? cached.body.material : [cached.body.material];
   const edgeMaterials = Array.isArray(cached.edges.material) ? cached.edges.material : [cached.edges.material];
@@ -770,7 +767,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
   const groundOpacityDirtyRef = useRef(true);
   const hasFittedRef = useRef(false);
   const objectRenderCacheRef = useRef(new Map<string, CachedObjectRender>());
-  const batchedSolidEdgesRef = useRef<LineSegments2 | null>(null);
+  const batchedSolidEdgesRef = useRef<THREE.LineSegments | null>(null);
 
   useEffect(() => {
     if (sceneRef.current) {
@@ -3946,15 +3943,8 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
       const edges = new THREE.LineSegments(edgeGeometry, new THREE.LineBasicMaterial({
         color: "#000000",
         linewidth: 1,
-        colorWrite: false,
-        depthWrite: false,
         depthTest: true,
       }));
-      const solidEdgeGeometry = new LineSegmentsGeometry();
-      solidEdgeGeometry.setPositions(item.mesh.edges);
-      const solidEdges = new LineSegments2(solidEdgeGeometry, new LineMaterial({ color: "#000000", linewidth: 2, depthTest: true, depthWrite: false }));
-      solidEdges.renderOrder = 17;
-      edges.add(solidEdges);
       if (item.objectId) edges.userData.objectId = item.objectId;
       edges.userData.renderId = item.renderId;
       edges.userData.finalReferenceWireframe = true;
@@ -3976,7 +3966,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
       }
       const hiddenGeometry = new LineSegmentsGeometry();
       hiddenGeometry.setPositions(item.mesh.edges);
-      const hiddenMaterial = new LineMaterial({ color: "#000000", linewidth: 2, dashed: true, dashSize: 14, gapSize: 10, transparent: true, opacity: 1, depthTest: true, depthFunc: THREE.GreaterDepth, depthWrite: false });
+      const hiddenMaterial = new LineMaterial({ color: "#000000", linewidth: 1, dashed: true, dashSize: 14, gapSize: 10, transparent: true, opacity: 1, depthTest: true, depthFunc: THREE.GreaterDepth, depthWrite: false });
       hiddenMaterial.resolution.copy(wireframeMaterial.resolution);
       // Distances start at each topological edge, in screen pixels. Compensate
       // perspective interpolation to preserve their screen-space length.
@@ -4022,7 +4012,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
       hiddenEdges.visible = false;
       hiddenEdges.renderOrder = 18;
       group.add(edges, wireframeEdges, hiddenEdges);
-      objectRenderCacheRef.current.set(key, { geometryFingerprint: item.geometryFingerprint, body, edges, solidEdges, wireframeEdges, hiddenEdges, referenceDisplayMode: item.reference?.displayMode });
+      objectRenderCacheRef.current.set(key, { geometryFingerprint: item.geometryFingerprint, body, edges, wireframeEdges, hiddenEdges, referenceDisplayMode: item.reference?.displayMode });
       resourcesChanged = true;
     }
 
@@ -4096,9 +4086,9 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
       positions.set(item, offset);
       offset += item.length;
     }
-    const geometry = new LineSegmentsGeometry();
-    geometry.setPositions(positions);
-    const batchedEdges = new LineSegments2(geometry, new LineMaterial({ color: "#000000", linewidth: 2, depthTest: true, depthWrite: false }));
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const batchedEdges = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color: "#000000", linewidth: 1, depthTest: true, depthWrite: false }));
     batchedEdges.userData.sectionClip = true;
     batchedEdges.renderOrder = 17;
     group.add(batchedEdges);
@@ -4194,7 +4184,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
     const selectedIds = new Set(selectedObjectIds);
     for (const [objectId, cached] of objectRenderCacheRef.current) {
       cached.edges.visible = !cached.referenceDisplayMode && displayMode === "solid" && selectedIds.has(objectId);
-      const materials = [...(Array.isArray(cached.edges.material) ? cached.edges.material : [cached.edges.material]), cached.solidEdges.material];
+      const materials = Array.isArray(cached.edges.material) ? cached.edges.material : [cached.edges.material];
       for (const material of materials) {
         material.depthTest = hiddenEdgesVisible || finalReferenceWireframeDepthTest(objectId, selectedObjectIds);
         material.needsUpdate = true;
@@ -4234,6 +4224,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
         material.depthTest = hiddenEdgesVisible || finalReferenceWireframeDepthTest(cached.body.userData.objectId, selectedObjectIds);
       }
       cached.hiddenEdges.visible = hiddenEdgesVisible && cached.body.visible && !cached.referenceDisplayMode;
+      cached.hiddenEdges.material.linewidth = displayMode === "wireframe" ? 2 : 1;
       cached.hiddenEdges.material.color.copy(displayMode === "wireframe" ? cached.wireframeEdges.material.color : new THREE.Color("#000000"));
     }
     invalidateRef.current();
