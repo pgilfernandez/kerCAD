@@ -575,7 +575,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const [selectedSketchAnnotationId, setSelectedSketchAnnotationId] = useState<string | null>(null);
   const selectedSketchAnnotation = sketchSession?.annotations.find((annotation) => annotation.id === selectedSketchAnnotationId) ?? null;
   const [sketchAnnotationClipboard, setSketchAnnotationClipboard] = useState<ParametricAnnotation | null>(null);
-  const [sketchTool, setSketchTool] = useState<SketchTool>("line");
+  const [sketchTool, setSketchTool] = useState<SketchTool>("select");
   const toolbarScrollRef = useRef<HTMLDivElement>(null);
   const constraintsScrollRef = useRef<HTMLElement>(null);
   const cameraControlsScrollRef = useRef<HTMLDivElement>(null);
@@ -1461,7 +1461,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     sketchHistoryRef.current = [cloneSketchProfile(profile)];
     sketchHistoryIndexRef.current = 0;
     setSketchHistoryIndex(0);
-    setSketchTool(mode === "scribble" ? "freehand" : feature ? "select" : "line");
+    setSketchTool(mode === "scribble" ? "freehand" : "select");
     setSketchActivePointId(null);
     setSketchSelection(null);
     setSketchMeasurement(null);
