@@ -356,7 +356,7 @@ type CachedObjectRender = {
 };
 
 function setMaterialColor(material: THREE.Material, color: THREE.ColorRepresentation) {
-  if (material instanceof THREE.MeshBasicMaterial || material instanceof THREE.MeshLambertMaterial || material instanceof THREE.MeshStandardMaterial) material.color.set(color);
+  if (material instanceof THREE.MeshBasicMaterial || material instanceof THREE.MeshLambertMaterial || material instanceof THREE.MeshStandardMaterial || material instanceof LineMaterial) material.color.set(color);
 }
 
 function workplaneMaterial(quality: ViewportRenderQuality, shading: ViewportShadingMode, color = "#ddf8ff", opacity = 0.68) {
