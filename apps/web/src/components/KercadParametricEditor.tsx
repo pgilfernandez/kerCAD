@@ -3986,7 +3986,8 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
           </ToolbarSection>
           <ToolbarSection label={t("annotation.group")} className="sketch-annotations-section">
             <SketchToolMenu initialTool="dimension" activeTool={sketchAnnotationTool} renderIcon={(option) => <AnnotationIcon kind={option.tool} />} options={(["dimension", "arrow", "dashedLine"] as const).map((tool) => ({ tool, label: t(`annotation.${tool}`), icon: tool }))} onChoose={(kind) => { chooseSketchTool("select"); setSketchAnnotationTool(sketchAnnotationTool === kind ? null : kind); }} />
-            {(["angle", "circle", "rectangle"] as const).map((kind) => <Tool key={kind} label={`${t("annotation.group")}: ${t(`annotation.${kind}`)}`} active={sketchAnnotationTool === kind} onClick={() => { chooseSketchTool("select"); setSketchAnnotationTool(sketchAnnotationTool === kind ? null : kind); }}><AnnotationIcon kind={kind} /></Tool>)}
+            {(["angle"] as const).map((kind) => <Tool key={kind} label={`${t("annotation.group")}: ${t(`annotation.${kind}`)}`} active={sketchAnnotationTool === kind} onClick={() => { chooseSketchTool("select"); setSketchAnnotationTool(sketchAnnotationTool === kind ? null : kind); }}><AnnotationIcon kind={kind} /></Tool>)}
+            <SketchToolMenu initialTool="circle" activeTool={sketchAnnotationTool} renderIcon={(option) => <AnnotationIcon kind={option.tool} />} options={(["circle", "rectangle"] as const).map((tool) => ({ tool, label: t(`annotation.${tool}`), icon: tool }))} onChoose={(kind) => { chooseSketchTool("select"); setSketchAnnotationTool(sketchAnnotationTool === kind ? null : kind); }} />
             <Tool label={t("annotation.text")} active={sketchAnnotationTool === "text"} onClick={() => { chooseSketchTool("select"); setSketchAnnotationTool(sketchAnnotationTool === "text" ? null : "text"); }}><AnnotationIcon kind="text" /></Tool>
           </ToolbarSection>
           <ToolbarSection label={t("toolbar.manage")} className="sketch-import-section">
@@ -4016,17 +4017,23 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
             <ToolbarSection label={t("toolbar.modify")} className="toolbar-modify-section">
               <Tool label={t("toolbar.chamfer")} active={pendingEdgeTreatment === "chamfer"} onClick={() => beginEdgeTreatment("chamfer")}><ToolbarChamferIcon /></Tool>
               <Tool label={t("toolbar.fillet")} active={pendingEdgeTreatment === "fillet"} onClick={() => beginEdgeTreatment("fillet")}><ToolbarFilletIcon /></Tool>
-              <Tool label={modelSelection.length === 2 && selectedSketches.length === 2 ? t("operation.loft") : selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? t("toolbar.extrudeSketch") : t("toolbar.extrudeFace")} active={Boolean(pendingFaceExtrude)} onClick={() => modelSelection.length === 2 && selectedSketches.length === 2 ? addExtrudeFromSketch(selectedSketches[0], selectedSketches[1]) : selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? addExtrudeFromSketch(selectedFeature) : beginFaceExtrude("add")}><ToolbarExtrudeIcon /></Tool>
-              <Tool label={t("bitmapTrace.title")} enabled={Boolean(bitmapTraceSource)} active={Boolean(bitmapTraceActive)} onClick={() => {
-                if (!bitmapTraceSource) return;
-                setBitmapTrace(bitmapTraceActive ? null : { sourceId: bitmapTraceSource.id, threshold: 0.5, resolution: 4096, invert: false, height: 0, details: defaultBitmapTraceDetails });
-              }}><ThemedToolbarImage className="toolbar-command-icon toolbar-user-art-icon" src="/assets/kercad/toolbar-3d/extrude-from-bitmap.svg" alt="" draggable={false} /></Tool>
-              <Tool label={selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? t("toolbar.revolveSketch") : t("toolbar.revolve")} active={Boolean(pendingRevolve)} onClick={() => selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? addRevolveFromSketch(selectedFeature) : beginRevolve()}><ToolbarRevolveIcon /></Tool>
-              <Tool label={t("operation.sweep")} active={Boolean(pendingSweepPathId)} onClick={beginSweep}><ToolbarSweepIcon /></Tool>
+              <SketchToolMenu initialTool="face" activeTool={pendingFaceExtrude ? "face" : bitmapTraceActive ? "bitmap" : pendingRevolve ? "revolve" : pendingSweepPathId ? "sweep" : null} options={[
+                { tool: "face", label: modelSelection.length === 2 && selectedSketches.length === 2 ? t("operation.loft") : selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? t("toolbar.extrudeSketch") : t("toolbar.extrudeFace"), icon: "face" },
+                { tool: "bitmap", label: t("bitmapTrace.title"), icon: "bitmap", enabled: Boolean(bitmapTraceSource) },
+                { tool: "revolve", label: selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn" ? t("toolbar.revolveSketch") : t("toolbar.revolve"), icon: "revolve" },
+                { tool: "sweep", label: t("operation.sweep"), icon: "sweep" },
+              ]} renderIcon={({ tool }) => tool === "face" ? <ToolbarExtrudeIcon /> : tool === "bitmap" ? <ThemedToolbarImage className="toolbar-command-icon toolbar-user-art-icon" src="/assets/kercad/toolbar-3d/extrude-from-bitmap.svg" alt="" draggable={false} /> : tool === "revolve" ? <ToolbarRevolveIcon /> : <ToolbarSweepIcon />} onChoose={(tool) => {
+                if (tool === "face") { if (modelSelection.length === 2 && selectedSketches.length === 2) addExtrudeFromSketch(selectedSketches[0], selectedSketches[1]); else if (selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn") addExtrudeFromSketch(selectedFeature); else beginFaceExtrude("add"); }
+                else if (tool === "bitmap") { if (bitmapTraceSource) setBitmapTrace(bitmapTraceActive ? null : { sourceId: bitmapTraceSource.id, threshold: 0.5, resolution: 4096, invert: false, height: 0, details: defaultBitmapTraceDetails }); }
+                else if (tool === "revolve") { if (selectedFeature?.kind === "sketch" && selectedFeature.profile.shape === "drawn") addRevolveFromSketch(selectedFeature); else beginRevolve(); }
+                else beginSweep();
+              }} />
               <Tool label={t("toolbar.shell")} active={Boolean(pendingShell)} onClick={() => beginShell()}><ToolbarShellIcon /></Tool>
               <Tool label={t("toolbar.mirror")} enabled={Boolean(selectedObjectId)} onClick={addMirrorOperation}><ToolbarMirrorIcon /></Tool>
-              <Tool label={t("toolbar.linearPattern")} enabled={Boolean(selectedObjectId)} onClick={addLinearPatternOperation}><ToolbarLinearPatternIcon /></Tool>
-              <Tool label={t("toolbar.polarPattern")} enabled={Boolean(selectedObjectId)} onClick={addPolarPatternOperation}><ToolbarPolarPatternIcon /></Tool>
+              <SketchToolMenu initialTool="linear" activeTool={null} options={[
+                { tool: "linear", label: t("toolbar.linearPattern"), icon: "linear", enabled: Boolean(selectedObjectId) },
+                { tool: "polar", label: t("toolbar.polarPattern"), icon: "polar", enabled: Boolean(selectedObjectId) },
+              ]} renderIcon={({ tool }) => tool === "linear" ? <ToolbarLinearPatternIcon /> : <ToolbarPolarPatternIcon />} onChoose={(tool) => { if (tool === "linear") addLinearPatternOperation(); else addPolarPatternOperation(); }} />
               <Tool label={t("toolbar.objectBoolean")} enabled={Boolean(selectedObjectId && document.objects.some((object) => object.id !== selectedObjectId))} onClick={addObjectBooleanOperation}><ToolbarObjectBooleanIcon /></Tool>
             </ToolbarSection>
             <ToolbarSection label={t("toolbar.helpers")} className="toolbar-helpers-section">
@@ -4071,6 +4078,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
             <ToolbarSection label={t("annotation.group")} className="toolbar-annotations-section">
               <SketchToolMenu initialTool="dimension" activeTool={annotationTool} renderIcon={(option) => <AnnotationIcon kind={option.tool} />} options={(["dimension", "arrow", "dashedLine"] as const).map((tool) => ({ tool, label: t(`annotation.${tool}`), icon: tool }))} onChoose={chooseAnnotationTool} />
               {(["angle", "circle", "rectangle"] as const).map((kind) => <Tool key={kind} label={t(`annotation.${kind}`)} active={annotationTool === kind} onClick={() => chooseAnnotationTool(kind)}><AnnotationIcon kind={kind} /></Tool>)}
+              <SketchToolMenu initialTool="circle" activeTool={annotationTool} renderIcon={(option) => <AnnotationIcon kind={option.tool} />} options={(["circle", "rectangle"] as const).map((tool) => ({ tool, label: t(`annotation.${tool}`), icon: tool }))} onChoose={chooseAnnotationTool} />
               <Tool label={t("annotation.text")} active={annotationTool === "text"} onClick={() => chooseAnnotationTool("text")}><AnnotationIcon kind="text" /></Tool>
             </ToolbarSection>
           </div>

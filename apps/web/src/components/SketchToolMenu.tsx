@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { SketchToolbarIcon } from "@/components/icons";
 
-type Option<T extends string> = { tool: T; label: string; icon: string };
+type Option<T extends string> = { tool: T; label: string; icon: string; enabled?: boolean };
 
 export function SketchToolMenu<T extends string>({ options, initialTool, activeTool, onChoose, renderIcon }: {
   options: Option<T>[];
@@ -44,12 +44,12 @@ export function SketchToolMenu<T extends string>({ options, initialTool, activeT
   }, [position]);
 
   return <>
-    <button ref={trigger} type="button" className={`toolbar-icon ${options.some((option) => option.tool === activeTool) ? "active" : ""}`} title={current.label} aria-label={current.label} aria-expanded={Boolean(position)} aria-controls={id} onClick={() => {
+    <button ref={trigger} type="button" className={`toolbar-icon ${options.some((option) => option.tool === activeTool) ? "active" : ""}`} title={current.label} aria-label={current.label} disabled={options.every((option) => option.enabled === false)} aria-expanded={Boolean(position)} aria-controls={id} onClick={() => {
       const bounds = trigger.current?.getBoundingClientRect();
       setPosition(position || !bounds ? null : { top: bounds.bottom + 6, left: Math.max(8, Math.min(bounds.left, window.innerWidth - 208)) });
     }}>{renderIcon ? renderIcon(current) : <SketchToolbarIcon file={current.icon} />}</button>
     {position && createPortal(<div ref={menu} id={id} className="kercad-polygon-menu" style={position}>
-      {options.map((option) => <button key={option.tool} type="button" aria-pressed={activeTool === option.tool} onClick={() => {
+      {options.map((option) => <button key={option.tool} type="button" disabled={option.enabled === false} aria-pressed={activeTool === option.tool} onClick={() => {
         setLastTool(option.tool); onChoose(option.tool); setPosition(null);
       }}>{renderIcon ? renderIcon(option) : <SketchToolbarIcon file={option.icon} />}<span>{option.label}</span></button>)}
     </div>, document.body)}
