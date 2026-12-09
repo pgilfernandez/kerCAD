@@ -10,10 +10,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { KERCAD_LOCALES, kercadTranslate, type KercadLocale, type KercadTranslationKey } from "@/lib/kercadI18n";
 import { AccentColorOptions } from "@/components/AccentColorOptions";
 import { useAppTheme } from "@/lib/useAppTheme";
-import { Moon, Sun } from "lucide-react";
+import { Bug, X, Moon, Sun } from "lucide-react";
 import { uiText, getLanguageName } from "@/lib/kercadI18n";
 
-const GITHUB_URL = "https://github.com/pgilfernandez/SketchForge-3D-App/";
+const GITHUB_URL = "https://github.com/pgilfernandez/kerCAD";
 
 export function EditorHeaderActions({ locale, onLocaleChange, onShowLanding, onLaunchTutorial, showDocumentation = true, startDesigning = false, startDesigningAfterDonation = false, showDonation = false, compactInformation = false, appearanceOpen, onAppearanceOpenChange }: { locale: KercadLocale; onLocaleChange: (locale: KercadLocale) => void; onShowLanding?: () => void; onLaunchTutorial?: () => void; showDocumentation?: boolean; startDesigning?: boolean; startDesigningAfterDonation?: boolean; showDonation?: boolean; compactInformation?: boolean; appearanceOpen?: boolean; onAppearanceOpenChange?: (open: boolean) => void }) {
   const t = (key: KercadTranslationKey) => kercadTranslate(locale, key);
@@ -85,14 +85,14 @@ export function EditorHeaderActions({ locale, onLocaleChange, onShowLanding, onL
     <PopupPointer open={open} panel="#kercad-header-language-menu" trigger='button[aria-controls="kercad-header-language-menu"]' />
     {infoOpen ? createPortal(
       <section ref={infoRef} id="kercad-about-panel" className="kercad-about-dialog" style={onShowLanding ? { top: infoTop, maxHeight: `calc(100dvh - ${infoTop + 12}px)` } : undefined} role="dialog" aria-modal="false" aria-labelledby="kercad-about-title" tabIndex={-1}>
-        <header><h2 id="kercad-about-title">{t("about.title")}</h2><button type="button" aria-label={t("common.close")} onClick={() => setInfoOpen(false)}>×</button></header>
-        <p>{t("about.description")}</p>
+        <header><h2 id="kercad-about-title">{t("about.title")}</h2><button type="button" aria-label={t("common.close")} onClick={() => setInfoOpen(false)}><X size={18} aria-hidden="true" /></button></header>
+        <p>{t("about.description").split("{brand}").map((part, index) => <span key={index}>{index > 0 && <strong>kerCAD</strong>}{part}</span>)}</p>
         <dl>
           <dt>{t("about.version")}</dt><dd>0.9 ({process.env.NEXT_PUBLIC_KERCAD_COMMIT ?? "—"})</dd>
           <dt>{t("about.cadEngine")}</dt><dd>{uiText("ui.editorheaderactions.opencascade.webassembly.occt.wasm.ee4783", {}, locale)}</dd>
           <dt>{t("about.viewer")}</dt><dd>{uiText("ui.editorheaderactions.three.js.webgl.a44d17", {}, locale)}</dd>
-          <dt>{t("about.sketches")}</dt><dd>{uiText("ui.editorheaderactions.svg.ec9928", {}, locale)}{" "}{t("about.constraints")}</dd>
           <dt>{t("about.license")}</dt><dd>{packageInfo.license}</dd>
+          <dt>{t("about.copyright")}</dt><dd>{t("about.authors")}</dd>
         </dl>
         <nav className="kercad-about-links" aria-label={t("about.resources")}>
           <a href={`/documentation?lang=${locale}`} target="_blank" rel="noopener noreferrer"><HeaderToolbarIcon file="documentation" />{t("about.documentation")}</a>
@@ -100,10 +100,10 @@ export function EditorHeaderActions({ locale, onLocaleChange, onShowLanding, onL
           {onLaunchTutorial && <button type="button" onClick={() => { setInfoOpen(false); onLaunchTutorial(); }}><HeaderToolbarIcon file="documentation" />{t("about.launchTutorial")}</button>}
           <div className="kercad-about-support-links">
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" title={uiText("ui.editorheaderactions.github.5442e2", {}, locale)}><HeaderToolbarIcon file="github" />{uiText("ui.editorheaderactions.github.5442e2", {}, locale)}</a>
-            <button type="button" aria-haspopup="dialog" title={t("about.donate")} onClick={(event) => donation.show(locale, event.currentTarget)}><HeaderToolbarIcon file="donate" />{t("about.donate")}</button>
+            <a href={`${GITHUB_URL}/issues/new/choose`} target="_blank" rel="noopener noreferrer"><Bug size={18} aria-hidden="true" />{t("about.reportBug")}</a>
           </div>
+          <button type="button" aria-haspopup="dialog" title={t("about.donate")} onClick={(event) => donation.show(locale, event.currentTarget)}><HeaderToolbarIcon file="donate" />{t("about.donate")}</button>
         </nav>
-        <footer><p lang={locale}>{t("about.credit")}</p></footer>
       </section>
     , document.body) : null}
     {open ? <div id="kercad-header-language-menu" className="kercad-header-language-menu" style={{ top: languageTop }} aria-label={t("settings.appearanceLanguage")}>

@@ -207,7 +207,7 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
       <div className="about2-container about2-footer-grid">
         <div className="about2-footer-intro">
           <a className="about2-footer-brand" href={`/?lang=${locale}`}><DashboardBrandLogo /><strong>{text.brand}</strong></a>
-          <p>{uiText("about.description", {}, locale)}</p>
+          <p>{uiText("about.description", { brand: "kerCAD" }, locale)}</p>
         </div>
         <nav aria-label={uiText("about.resources", {}, locale)}>
           <h2>{uiText("about.resources", {}, locale)}</h2>
