@@ -45,8 +45,13 @@ export function SketchToolMenu<T extends string>({ options, initialTool, activeT
 
   return <>
     <button ref={trigger} type="button" className={`toolbar-icon ${options.some((option) => option.tool === activeTool) ? "active" : ""}`} title={current.label} aria-label={current.label} disabled={options.every((option) => option.enabled === false)} aria-expanded={Boolean(position)} aria-controls={id} onClick={() => {
+      if (position) {
+        setPosition(null);
+        if (current.enabled !== false) onChoose(current.tool);
+        return;
+      }
       const bounds = trigger.current?.getBoundingClientRect();
-      setPosition(position || !bounds ? null : { top: bounds.bottom + 6, left: Math.max(8, Math.min(bounds.left, window.innerWidth - 208)) });
+      setPosition(!bounds ? null : { top: bounds.bottom + 6, left: Math.max(8, Math.min(bounds.left, window.innerWidth - 208)) });
     }}>{renderIcon ? renderIcon(current) : <SketchToolbarIcon file={current.icon} />}</button>
     {position && createPortal(<div ref={menu} id={id} className="kercad-polygon-menu" style={position}>
       {options.map((option) => <button key={option.tool} type="button" disabled={option.enabled === false} aria-pressed={activeTool === option.tool} onClick={() => {

@@ -3955,6 +3955,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
               { tool: "ellipse", label: t("cylinder.ellipse"), icon: "ellipse" },
             ]} />
             <button ref={polygonMenuTriggerRef} type="button" className={`toolbar-icon ${sketchTool === "polygon" ? "active" : ""}`} aria-label={t("sketch.polygonType")} title={t("sketch.polygonType")} aria-expanded={Boolean(polygonMenuPosition)} aria-controls="sketch-polygon-menu" onClick={() => {
+              if (polygonMenuPosition) { setPolygonMenuPosition(null); chooseSketchTool("polygon"); return; }
               const bounds = polygonMenuTriggerRef.current?.getBoundingClientRect();
               setPolygonMenuPosition(polygonMenuPosition || !bounds ? null : { top: bounds.bottom + 6, left: Math.max(8, Math.min(bounds.left, window.innerWidth - 208)) });
             }}><SketchToolbarIcon file={`polygon-${sketchPolygonSides}`} /></button>
