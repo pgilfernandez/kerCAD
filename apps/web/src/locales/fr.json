@@ -204,6 +204,7 @@
     "settings.unitsHint": "La modification des unités modifie uniquement la façon dont les mesures sont affichées et modifiées. Les dimensions physiques sont préservées et la géométrie est stockée en millimètres.",
     "settings.inches": "Impérial : pouces (po)",
     "settings.language": "Langue",
+    "settings.languageSystem": "langue du système",
     "settings.spanish": "Español",
     "settings.english": "English",
     "settings.showFps": "Afficher les FPS",

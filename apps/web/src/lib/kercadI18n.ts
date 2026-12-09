@@ -13,12 +13,35 @@ export const KERCAD_LANGUAGES = KERCAD_LOCALES.map((locale) => ({
 export const LOCALE_STORAGE_KEY = "kercad.locale";
 export const LOCALE_CHANGE_EVENT = "kercad:locale-change";
 
-export function normalizeKercadLocale(value: unknown): KercadLocale {
-  if (typeof value !== "string") return "en";
+export function matchKercadLocale(value: unknown): KercadLocale | undefined {
+  if (typeof value !== "string") return undefined;
   const normalized = value.trim().replace(/_/g, "-").toLowerCase();
   return KERCAD_LOCALES.find((locale) => locale.toLowerCase() === normalized)
-    ?? KERCAD_LOCALES.find((locale) => locale.toLowerCase() === normalized.split("-")[0])
-    ?? "en";
+    ?? KERCAD_LOCALES.find((locale) => locale.toLowerCase().split("-")[0] === normalized.split("-")[0]);
+}
+
+export function normalizeKercadLocale(value: unknown): KercadLocale {
+  return matchKercadLocale(value) ?? "en";
+}
+
+export function resolveSystemLocale(languages: readonly string[]): KercadLocale {
+  return languages.map(matchKercadLocale).find((locale) => locale !== undefined) ?? "en";
+}
+
+export function getSystemLocale(): KercadLocale {
+  return typeof navigator === "undefined" ? "en" : resolveSystemLocale(navigator.languages?.length ? navigator.languages : [navigator.language]);
+}
+
+export function getLocalePreference(): KercadLocale | "system" {
+  try { return matchKercadLocale(localStorage.getItem(LOCALE_STORAGE_KEY)) ?? "system"; }
+  catch { return "system"; }
+}
+
+export function getInitialLocale(): KercadLocale {
+  const requested = new URLSearchParams(window.location.search).get("lang");
+  let stored: string | null = null;
+  try { stored = localStorage.getItem(LOCALE_STORAGE_KEY); } catch { /* Use browser preferences. */ }
+  return stored === "system" ? getSystemLocale() : matchKercadLocale(requested) ?? matchKercadLocale(stored) ?? getSystemLocale();
 }
 
 export function getCurrentLocale(): KercadLocale {
@@ -81,4 +104,4 @@ export function pluralMessage(locale: KercadLocale, prefix: string, count: numbe
   return key in messages || key in english.messages ? key : `${prefix}.other`;
 }
 
-export const APP_LOCALE_INITIAL_SCRIPT = `(function(){var languages=${JSON.stringify(KERCAD_LANGUAGES)};var value="en";try{value=new URLSearchParams(location.search).get("lang")||localStorage.getItem("${LOCALE_STORAGE_KEY}")||"en";}catch(e){}value=value.trim().replace(/_/g,"-").toLowerCase();var selected=languages.find(function(l){return l.locale.toLowerCase()===value;})||languages.find(function(l){return l.locale.toLowerCase()===value.split("-")[0];})||languages.find(function(l){return l.locale==="en";});document.documentElement.lang=selected.locale;document.documentElement.dir=selected.direction;})();`;
+export const APP_LOCALE_INITIAL_SCRIPT = `(function(){var languages=${JSON.stringify(KERCAD_LANGUAGES)};function match(value){value=(value||"").trim().replace(/_/g,"-").toLowerCase();return languages.find(function(l){return l.locale.toLowerCase()===value;})||languages.find(function(l){return l.locale.toLowerCase().split("-")[0]===value.split("-")[0];});}var stored=null;try{stored=localStorage.getItem("${LOCALE_STORAGE_KEY}");}catch(e){}var system=Array.from(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language]).map(match).find(Boolean)||match("en");var selected=stored==="system"?system:match(new URLSearchParams(location.search).get("lang"))||match(stored)||system;document.documentElement.lang=selected.locale;document.documentElement.dir=selected.direction;})();`;

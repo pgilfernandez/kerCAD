@@ -204,6 +204,7 @@
     "settings.unitsHint": "Durch das Ändern der Einheiten ändert sich nur die Art und Weise, wie Messungen angezeigt und bearbeitet werden. Die physikalischen Abmessungen bleiben erhalten und die Geometrie wird in Millimetern gespeichert.",
     "settings.inches": "Imperial: Zoll (in)",
     "settings.language": "Sprache",
+    "settings.languageSystem": "Systemstandard",
     "settings.spanish": "Español",
     "settings.english": "English",
     "settings.showFps": "FPS anzeigen",

@@ -202,6 +202,7 @@
     "settings.unitsHint": "As unidades em mudança só mudam como as medições são exibidas e editadas. As dimensões físicas são preservadas e a geometria é armazenada em milímetros.",
     "settings.inches": "Imperial: polegadas (dentro)",
     "settings.language": "Idioma",
+    "settings.languageSystem": "padrão do sistema",
     "settings.spanish": "Español",
     "settings.english": "English",
     "settings.showFps": "Mostrar FPS",

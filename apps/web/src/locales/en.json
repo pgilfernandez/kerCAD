@@ -202,6 +202,7 @@
     "settings.unitsHint": "Changing units only changes how measurements are displayed and edited. Physical dimensions are preserved and geometry is stored in millimeters.",
     "settings.inches": "Imperial: inches (in)",
     "settings.language": "Language",
+    "settings.languageSystem": "system default",
     "settings.spanish": "Español",
     "settings.english": "English",
     "settings.showFps": "Show FPS",

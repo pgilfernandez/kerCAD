@@ -1,5 +1,6 @@
 "use client";
 
+import { useSystemLocalePreference } from "@/lib/useAppLocale";
 import { HeaderToolbarIcon } from "@/components/icons";
 import { PopupPointer } from "@/components/PopupPointer";
 import { useDonationPopup } from "@/components/DonationPopup";
@@ -17,6 +18,7 @@ const GITHUB_URL = "https://github.com/pgilfernandez/SketchForge-3D-App/";
 export function EditorHeaderActions({ locale, onLocaleChange, onShowLanding, onLaunchTutorial, showDocumentation = true, startDesigning = false, startDesigningAfterDonation = false, showDonation = false, compactInformation = false, appearanceOpen, onAppearanceOpenChange }: { locale: KercadLocale; onLocaleChange: (locale: KercadLocale) => void; onShowLanding?: () => void; onLaunchTutorial?: () => void; showDocumentation?: boolean; startDesigning?: boolean; startDesigningAfterDonation?: boolean; showDonation?: boolean; compactInformation?: boolean; appearanceOpen?: boolean; onAppearanceOpenChange?: (open: boolean) => void }) {
   const t = (key: KercadTranslationKey) => kercadTranslate(locale, key);
   const donation = useDonationPopup();
+  const [localePreference, selectSystemLocale] = useSystemLocalePreference();
   const startDesigningButton = <button type="button" className="kercad-header-start-designing" aria-label={t("about.startDesigning")} title={t("about.startDesigning")} onClick={onShowLanding}><HeaderToolbarIcon file="square-pen" /><span>{t("about.startDesigning")}</span></button>;
   const { theme, setTheme } = useAppTheme();
   const [internalOpen, setInternalOpen] = useState(false);
@@ -111,7 +113,8 @@ export function EditorHeaderActions({ locale, onLocaleChange, onShowLanding, onL
       </div>
       <hr className="kercad-header-preference-separator" />
       <div className="kercad-header-preference-group" role="group" aria-labelledby="kercad-header-language-heading"><span id="kercad-header-language-heading" className="kercad-header-preference-heading">{t("settings.language")}</span>
-      {KERCAD_LOCALES.map((language) => <button key={language} type="button" lang={language} aria-pressed={locale === language} onClick={() => { onLocaleChange(language); setOpen(false); }}>{getLanguageName(language)}</button>)}
+      <button type="button" aria-pressed={localePreference === "system"} onClick={() => { selectSystemLocale(); setOpen(false); }}>{t("settings.languageSystem")}</button>
+      {KERCAD_LOCALES.map((language) => <button key={language} type="button" lang={language} aria-pressed={localePreference !== "system" && locale === language} onClick={() => { onLocaleChange(language); setOpen(false); }}>{getLanguageName(language)}</button>)}
       </div>
     </div> : null}
   </div>;

@@ -204,6 +204,7 @@
     "settings.unitsHint": "La modifica delle unità cambia solo il modo in cui le misurazioni vengono visualizzate e modificate. Le dimensioni fisiche vengono preservate e la geometria viene memorizzata in millimetri.",
     "settings.inches": "Imperiale: pollici (in)",
     "settings.language": "Lingua",
+    "settings.languageSystem": "predefinita di sistema",
     "settings.spanish": "Español",
     "settings.english": "English",
     "settings.showFps": "Mostra FPS",

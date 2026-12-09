@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Moon, Sun } from "lucide-react";
-import { KERCAD_LOCALES, kercadTranslate, type KercadLocale } from "@/lib/kercadI18n";
+import { KERCAD_LOCALES, getInitialLocale, kercadTranslate, type KercadLocale } from "@/lib/kercadI18n";
 import { AccentColorOptions } from "@/components/AccentColorOptions";
 import { useAppTheme } from "@/lib/useAppTheme";
 import { useAccessibleDialog } from "@/components/useAccessibleDialog";
@@ -15,7 +15,7 @@ export function DashboardWelcomeDialog({ onLocaleChange, onConfirm }: {
   onLocaleChange: (locale: KercadLocale) => void;
   onConfirm: () => void;
 }) {
-  const [selectedLocale, setSelectedLocale] = useState<KercadLocale | null>(null);
+  const [selectedLocale, setSelectedLocale] = useState<KercadLocale>(() => getInitialLocale());
   const locale = selectedLocale ?? "en";
   const { theme, setTheme } = useAppTheme();
   const dialogRef = useAccessibleDialog<HTMLFormElement>(true, () => {});

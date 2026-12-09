@@ -202,6 +202,7 @@
     "settings.unitsHint": "Cambiar las unidades sólo cambia cómo se muestran y editan las medidas. El tamaño real se mantiene y la geometría se guarda en milímetros.",
     "settings.inches": "Imperiales: pulgadas (in)",
     "settings.language": "Idioma",
+    "settings.languageSystem": "predeterminado del sistema",
     "settings.spanish": "Español",
     "settings.english": "English",
     "settings.showFps": "Mostrar FPS",
