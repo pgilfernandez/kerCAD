@@ -384,9 +384,9 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const [modelSidebarMode, setModelSidebarMode] = useState<ModelSidebarMode | "hidden">("normal");
   const sidebarModeBeforeSketchRef = useRef<ModelSidebarMode | "hidden">("normal");
   useEffect(() => {
-    if (window.matchMedia("(max-width: 720px), (max-width: 980px) and (pointer: coarse)").matches) {
-      setModelSidebarMode("simplified");
-      sidebarModeBeforeSketchRef.current = "simplified";
+    if (window.matchMedia("(max-width: 980px)").matches) {
+      setModelSidebarMode("hidden");
+      sidebarModeBeforeSketchRef.current = "hidden";
     }
   }, []);
   const [compactSketchToolbar, setCompactSketchToolbar] = useState(false);

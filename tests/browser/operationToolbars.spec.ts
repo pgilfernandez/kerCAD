@@ -9,11 +9,10 @@ test("Shell and Boolean controls work in both operation panels", async ({ page }
   await page.locator(".card-open").filter({ hasText: "Operation controls" }).click();
   const editor = page.locator("main.kercad-reference-shell");
   await expect(editor).not.toHaveAttribute("inert", "", { timeout: 90_000 });
-  const compact = await page.evaluate(() => matchMedia("(max-width: 720px), (max-width: 980px) and (pointer: coarse)").matches);
-  await expect(editor).toHaveClass(compact ? /sidebar-simplified/ : /sidebar-normal/);
-  // This test compares the toolbar with the full inspector. Mobile starts simplified.
+  const compact = await page.evaluate(() => matchMedia("(max-width: 980px)").matches);
+  await expect(editor).toHaveClass(compact ? /sidebar-hidden/ : /sidebar-normal/);
+  // This test compares the toolbar with the full inspector. Small windows start hidden.
   if (compact) {
-    await page.getByRole("button", { name: "Hide hierarchy", exact: true }).click();
     await page.getByRole("button", { name: "Show hierarchy", exact: true }).click();
     await expect(editor).toHaveClass(/sidebar-normal/);
   }
