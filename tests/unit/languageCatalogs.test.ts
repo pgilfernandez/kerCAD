@@ -39,7 +39,19 @@ describe("language catalogs", () => {
   it("applies stored language, URL preference and text direction before hydration", () => {
     for (const [query, saved, expected] of [["", "es", "es"], ["?lang=en", "es", "en"], ["?lang=ES-MX", null, "es"], ["?lang=pt-br", "es", "pt-BR"], ["", "invalid", "en"]]) {
       const document = { documentElement: { lang: "", dir: "" } };
-      runInNewContext(APP_LOCALE_INITIAL_SCRIPT, { document, URLSearchParams, location: { search: query }, localStorage: { getItem: () => saved } });
+      runInNewContext(APP_LOCALE_INITIAL_SCRIPT, { document, URLSearchParams, navigator: { languages: ["en-US"], language: "en-US" }, location: { search: query }, localStorage: { getItem: () => saved } });
+      expect(document.documentElement).toEqual({ lang: expected, dir: "ltr" });
+    }
+  });
+
+  it("detects system languages before hydration and respects the system preference", () => {
+    for (const [saved, query, languages, expected] of [
+      [null, "", ["xx", "es-MX"], "es"],
+      ["system", "?lang=en", ["pt-PT"], "pt-BR"],
+      [null, "", ["xx"], "en"],
+    ] as const) {
+      const document = { documentElement: { lang: "", dir: "" } };
+      runInNewContext(APP_LOCALE_INITIAL_SCRIPT, { document, URLSearchParams, navigator: { languages }, location: { search: query }, localStorage: { getItem: () => saved } });
       expect(document.documentElement).toEqual({ lang: expected, dir: "ltr" });
     }
   });
