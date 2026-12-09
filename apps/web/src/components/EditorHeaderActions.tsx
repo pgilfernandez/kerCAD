@@ -10,12 +10,12 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { KERCAD_LOCALES, kercadTranslate, type KercadLocale, type KercadTranslationKey } from "@/lib/kercadI18n";
 import { AccentColorOptions } from "@/components/AccentColorOptions";
 import { useAppTheme } from "@/lib/useAppTheme";
-import { Bug, X, Moon, Sun } from "lucide-react";
+import { Bug, Pencil, X, Moon, Sun } from "lucide-react";
 import { uiText, getLanguageName } from "@/lib/kercadI18n";
 
 const GITHUB_URL = "https://github.com/pgilfernandez/kerCAD";
 
-export function EditorHeaderActions({ locale, onLocaleChange, onShowLanding, onLaunchTutorial, showDocumentation = true, startDesigning = false, startDesigningAfterDonation = false, showDonation = false, compactInformation = false, appearanceOpen, onAppearanceOpenChange }: { locale: KercadLocale; onLocaleChange: (locale: KercadLocale) => void; onShowLanding?: () => void; onLaunchTutorial?: () => void; showDocumentation?: boolean; startDesigning?: boolean; startDesigningAfterDonation?: boolean; showDonation?: boolean; compactInformation?: boolean; appearanceOpen?: boolean; onAppearanceOpenChange?: (open: boolean) => void }) {
+export function EditorHeaderActions({ locale, onLocaleChange, onShowLanding, onLaunchTutorial, onEditProject, showDocumentation = true, startDesigning = false, startDesigningAfterDonation = false, showDonation = false, compactInformation = false, appearanceOpen, onAppearanceOpenChange }: { locale: KercadLocale; onLocaleChange: (locale: KercadLocale) => void; onShowLanding?: () => void; onLaunchTutorial?: () => void; onEditProject?: () => void; showDocumentation?: boolean; startDesigning?: boolean; startDesigningAfterDonation?: boolean; showDonation?: boolean; compactInformation?: boolean; appearanceOpen?: boolean; onAppearanceOpenChange?: (open: boolean) => void }) {
   const t = (key: KercadTranslationKey) => kercadTranslate(locale, key);
   const donation = useDonationPopup();
   const [localePreference, selectSystemLocale] = useSystemLocalePreference();
@@ -73,6 +73,7 @@ export function EditorHeaderActions({ locale, onLocaleChange, onShowLanding, onL
     return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
   }, [open, infoOpen, donation.open]);
   return <div ref={root} className={`kercad-header-actions${onShowLanding ? " dashboard-header-actions" : ""}`}>
+    {onEditProject && <button className="kercad-project-edit-mobile" type="button" aria-label={uiText("dashboard.rename.project.633018", {}, locale)} title={uiText("dashboard.rename.project.633018", {}, locale)} onClick={onEditProject}><Pencil size={20} aria-hidden="true" /></button>}
     {onShowLanding && <>
       {showDonation && startDesigning && !startDesigningAfterDonation && startDesigningButton}
       {showDonation ? <button type="button" aria-haspopup="dialog" aria-label={t("about.donate")} title={t("about.donate")} onClick={(event) => { setOpen(false); setInfoOpen(false); donation.show(locale, event.currentTarget); }}><HeaderToolbarIcon file="donate" /><span>{t("about.donate")}</span></button> : <button type="button" className={startDesigning ? "kercad-header-start-designing" : undefined} aria-label={t(startDesigning ? "about.startDesigning" : "about.projectOverview")} title={t(startDesigning ? "about.startDesigning" : "about.projectOverview")} onClick={onShowLanding}><HeaderToolbarIcon file={startDesigning ? "square-pen" : "project-overview"} /><span>{t(startDesigning ? "about.startDesigning" : "about.projectOverview")}</span></button>}

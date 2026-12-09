@@ -4014,7 +4014,9 @@ html[data-theme="dark"] .kercad-documentation-page {
 .kercad-project-rename-field { display: grid; gap: 8px; padding: 18px; }
 .kercad-project-rename-field input { width: 100%; padding: 9px; border: 1px solid var(--theme-line-b6cbd6); border-radius: 5px; }
 .kercad-toolbar-titlebar .kercad-project-name span { font-weight: 400; }
+.toolbar-workspace-tabs .kercad-header-actions > .kercad-project-edit-mobile { display: none; }
 @media (max-width: 720px) {
+  .toolbar-workspace-tabs .kercad-header-actions > .kercad-project-edit-mobile { display: grid; }
   .kercad-toolbar-titlebar .kercad-project-name > strong:not(.kercad-sketcher-badge),
   .kercad-toolbar-titlebar .kercad-project-name > .kercad-editor-brand > strong,
   .kercad-toolbar-titlebar .kercad-project-name > span,
