@@ -3952,7 +3952,7 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
       edges.visible = displayMode === "solid" && Boolean(item.objectId && selectedObjectIds.includes(item.objectId));
       const wireframeGeometry = new LineSegmentsGeometry();
       wireframeGeometry.setPositions(item.mesh.edges);
-      const wireframeMaterial = new LineMaterial({ color: item.reference?.image ? "#173b5a" : item.color, linewidth: 2, depthTest: true });
+      const wireframeMaterial = new LineMaterial({ color: item.reference?.image ? "#173b5a" : item.color, linewidth: 2, transparent: true, opacity: 1, depthTest: true, depthWrite: false });
       wireframeMaterial.resolution.set(Math.max(1, rendererRef.current?.domElement.clientWidth ?? 1), Math.max(1, rendererRef.current?.domElement.clientHeight ?? 1));
       const wireframeEdges = new LineSegments2(wireframeGeometry, wireframeMaterial);
       if (item.objectId) wireframeEdges.userData.referenceTransformObjectId = item.objectId;
@@ -4216,7 +4216,9 @@ export function ParametricViewport({ workplaneGeometryBounds: workplaneBounds = 
       const wireMaterials = Array.isArray(cached.wireframeEdges.material) ? cached.wireframeEdges.material : [cached.wireframeEdges.material];
       for (const material of wireMaterials) {
         material.depthWrite = false;
-        material.transparent = depthOnly;
+        // Draw after translucent grid layers in both wireframe modes.
+        material.transparent = true;
+        material.opacity = 1;
       }
       const materials = Array.isArray(cached.edges.material) ? cached.edges.material : [cached.edges.material];
       for (const material of materials) {
