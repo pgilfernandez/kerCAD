@@ -382,6 +382,9 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const [shapeMenuPosition, setShapeMenuPosition] = useState({ top: 0, left: 10 });
   const shapeMenuTriggerRef = useRef<HTMLButtonElement>(null);
   const [modelSidebarMode, setModelSidebarMode] = useState<ModelSidebarMode | "hidden">("normal");
+  const showModelSidebarOnDesktop = () => {
+    if (!window.matchMedia("(max-width: 980px)").matches) setModelSidebarMode("normal");
+  };
   const sidebarModeBeforeSketchRef = useRef<ModelSidebarMode | "hidden">("normal");
   useEffect(() => {
     if (window.matchMedia("(max-width: 980px)").matches) {
@@ -1015,7 +1018,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
         setInitialModelSettled(true);
         if (result.failedFeatureId && buildDocument.features.some((feature) => feature.id === result.failedFeatureId)) {
           setModelSelection([{ id: result.failedFeatureId, kind: "feature" }]);
-          setModelSidebarMode("normal");
+          showModelSidebarOnDesktop();
         }
         setKernelBusy(false);
       }).catch((error: unknown) => {
@@ -1446,7 +1449,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
 
   const beginSketch = (featureId: string | null = null) => {
     if (featureId && document.features.some((item) => item.id === featureId && item.kind === "sketch" && item.generatedPath)) {
-      setModelSidebarMode("normal");
+      showModelSidebarOnDesktop();
       setNotice({ type: "info", text: t("path.editParameters") });
       return;
     }
@@ -3363,7 +3366,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     setEditingShellId(null);
     setPendingRevolve(null);
     setEditingRevolveId(null);
-    setModelSidebarMode("normal");
+    showModelSidebarOnDesktop();
     setEdgeTreatmentRadius(feature?.kind === "fillet" ? feature.radius : 2);
     setEditingEdgeTreatmentId(featureId);
     setSelectingTopologyFaces(true);
@@ -3430,7 +3433,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     setEditingRevolveId(null);
     setPendingFaceExtrude({ operation: feature?.kind === "faceExtrude" ? feature.operation : operation, distance: feature?.kind === "faceExtrude" ? feature.distance : 10, taperAngle: feature?.kind === "faceExtrude" ? feature.taperAngle ?? 0 : 0 });
     setEditingFaceExtrudeId(featureId);
-    setModelSidebarMode("normal");
+    showModelSidebarOnDesktop();
     setSelectingTopologyFaces(true);
     setSelectingTopologyEdges(false);
     setSelectedTopologyFaces(saved ? [saved] : []);
@@ -3491,7 +3494,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     setEditingRevolveId(null);
     setPendingShell({ thickness: feature?.kind === "shell" ? feature.thickness : 2, cornerType: feature?.kind === "shell" ? feature.cornerType ?? "rounded" : "rounded" });
     setEditingShellId(featureId);
-    setModelSidebarMode("normal");
+    showModelSidebarOnDesktop();
     setSelectingTopologyFaces(true);
     setSelectingTopologyEdges(false);
     setSelectedTopologyFaces(saved);
@@ -3549,7 +3552,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
     setEditingShellId(null);
     setPendingRevolve({ operation: feature?.kind === "revolve" ? feature.operation : "add", angle: feature?.kind === "revolve" ? feature.angle : 360, axis: target === "axis" ? "edge" : feature?.kind === "revolve" ? feature.axis : "edge" });
     setEditingRevolveId(featureId);
-    setModelSidebarMode("normal");
+    showModelSidebarOnDesktop();
     setSelectingTopologyFaces(target !== "axis");
     setSelectingTopologyEdges(target !== "face");
     setSelectedTopologyFaces(saved ? [saved] : []);
@@ -4368,7 +4371,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
                 : kind === "angle" ? { ...common, kind, start, center: center ?? start, end: end ?? start, color: "#233c52" }
                 : { ...common, kind: "dimension", start, end: end ?? start, ...annotationDimensionPreset(kind) });
             });
-            setAnnotationTool(null); setModelSelection([]); setSelectedAnnotationId(id); setModelSidebarMode("normal");
+            setAnnotationTool(null); setModelSelection([]); setSelectedAnnotationId(id); showModelSidebarOnDesktop();
             setEditingAnnotationId(kind === "text" ? id : null);
           }}
           onFinishAnnotation={(id, text, size) => {
