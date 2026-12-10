@@ -101,7 +101,7 @@ export function EditorHeaderActions({ locale, onLocaleChange, onShowLanding, onL
           {onLaunchTutorial && <button type="button" onClick={() => { setInfoOpen(false); onLaunchTutorial(); }}><HeaderToolbarIcon file="documentation" />{t("about.launchTutorial")}</button>}
           <div className="kercad-about-support-links">
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" title={uiText("ui.editorheaderactions.github.5442e2", {}, locale)}><HeaderToolbarIcon file="github" />{uiText("ui.editorheaderactions.github.5442e2", {}, locale)}</a>
-            <a href={`${GITHUB_URL}/issues/new/choose`} target="_blank" rel="noopener noreferrer"><Bug size={18} aria-hidden="true" />{t("about.reportBug")}</a>
+            <a href={`${GITHUB_URL}/issues/`} target="_blank" rel="noopener noreferrer"><Bug size={18} aria-hidden="true" />{t("about.reportBug")}</a>
           </div>
           <button type="button" aria-haspopup="dialog" title={t("about.donate")} onClick={(event) => donation.show(locale, event.currentTarget)}><HeaderToolbarIcon file="donate" />{t("about.donate")}</button>
         </nav>
