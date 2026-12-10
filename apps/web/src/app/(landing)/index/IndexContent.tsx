@@ -10,8 +10,7 @@ import { EditorHeaderActions } from "@/components/EditorHeaderActions";
 import { About2HeroCarousel } from "@/components/About2HeroCarousel";
 import { About2FeatureImage } from "@/components/About2FeatureImage";
 import { About2CommunityCard } from "@/components/About2CommunityCard";
-import { donationOptions } from "@/components/DonationPopup";
-import { reportUsage } from "@/lib/usageMetrics";
+import { PublicSiteFooter } from "@/components/PublicSiteFooter";
 import { getLocaleContent, uiText } from "@/lib/kercadI18n";
 import { useAppLocale } from "@/lib/useAppLocale";
 import { ACCENT_COLOR_PRESETS } from "@/lib/colorPalette";
@@ -204,24 +203,7 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
     </section>
 
     <section id="about2-stories" className="about2-container about2-section about2-stories"><h2>{text.stories.title}</h2><p>{text.stories.description}</p></section>
-    <footer className="about2-footer">
-      <div className="about2-container about2-footer-grid">
-        <div className="about2-footer-intro">
-          <a className="about2-footer-brand" href={`/?lang=${locale}`}><DashboardBrandLogo /><strong>{text.brand}</strong></a>
-          <p>{uiText("about.description", { brand: "kerCAD" }, locale)}</p>
-        </div>
-        <nav aria-label={uiText("about.resources", {}, locale)}>
-          <h2>{uiText("about.resources", {}, locale)}</h2>
-          <a href={`/documentation?lang=${locale}`}>{uiText("about.documentation", {}, locale)}</a>
-          <a href="https://github.com/pgilfernandez/kerCAD" target="_blank" rel="noopener noreferrer">{uiText("ui.editorheaderactions.github.5442e2", {}, locale)}<ArrowUpRight size={14} aria-hidden="true" /></a>
-        </nav>
-        <nav aria-label={uiText("about.donate", {}, locale)}>
-          <h2>{uiText("about.donate", {}, locale)}</h2>
-          {donationOptions.map(({ name, event, url }) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" onClick={() => { void reportUsage(event); }}>{name}<ArrowUpRight size={14} aria-hidden="true" /></a>)}
-        </nav>
-      </div>
-      <div className="about2-container about2-footer-bottom"><span>© {new Date().getFullYear()} {text.brand}</span><p>{uiText("about.credit", {}, locale)}</p></div>
-    </footer>
+    <PublicSiteFooter locale={locale} />
     {showBackToTop && <button type="button" className="kercad-documentation-control kercad-documentation-back-to-top about2-back-to-top"
       aria-label={uiText("documentation.backToTop", {}, locale)} title={uiText("documentation.backToTop", {}, locale)}
       onClick={scrollToTop}>

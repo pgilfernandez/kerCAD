@@ -1,11 +1,13 @@
 "use client";
 
-import { ArrowDownToLine, ArrowUpRight, Container } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDownToLine, ArrowUp, ArrowUpRight, Container } from "lucide-react";
 import { DashboardBrandLogo } from "@/components/DashboardBrandLogo";
 import { EditorHeaderActions } from "@/components/EditorHeaderActions";
+import { PublicSiteFooter } from "@/components/PublicSiteFooter";
 import { getLocaleContent, uiText } from "@/lib/kercadI18n";
 import { useAppLocale } from "@/lib/useAppLocale";
-import { downloadGroups, DOWNLOAD_RELEASE_URL, DOWNLOAD_VERSION, releaseDownloadUrl } from "@/lib/downloads";
+import { downloadGroups, DOWNLOAD_VERSION, releaseDownloadUrl } from "@/lib/downloads";
 import "../(landing)/index/index.css";
 import "./downloads.css";
 
@@ -21,11 +23,22 @@ export default function DownloadsContent() {
   const text = getLocaleContent(locale, "downloads");
   const index = getLocaleContent(locale, "about2");
   const home = `/?lang=${locale}`;
+  const scroller = useRef<HTMLElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  useEffect(() => {
+    const root = scroller.current;
+    if (!root) return;
+    const update = () => setShowBackToTop(root.scrollTop > 240);
+    update();
+    root.addEventListener("scroll", update, { passive: true });
+    return () => root.removeEventListener("scroll", update);
+  }, []);
 
-  return <main className="about2-page downloads-page">
+  return <main ref={scroller} className="about2-page downloads-page">
     <header className="about2-header kercad-dashboard-topbar" data-visible="true">
       <a className="about2-brand kercad-dashboard-brand" href={home} aria-label={index.brand}><DashboardBrandLogo /><span>{index.brand}</span></a>
-      <h1 className="kercad-documentation-header-title">{text.navigationLabel}</h1>
+      <h1 ref={title} tabIndex={-1} className="kercad-documentation-header-title">{text.navigationLabel}</h1>
       <EditorHeaderActions locale={locale} onLocaleChange={setLocale} onShowLanding={() => { window.location.href = `/app?lang=${locale}`; }} showDocumentation={false} startDesigning compactInformation />
     </header>
 
@@ -72,7 +85,14 @@ export default function DownloadsContent() {
         })}
       </div>
 
-      <footer className="downloads-footer"><a href={home}>{index.home}</a><a href={`/documentation?lang=${locale}`}>{uiText("about.documentation", {}, locale)}</a><a href={DOWNLOAD_RELEASE_URL} target="_blank" rel="noopener noreferrer">{text.releaseNotes}<ArrowUpRight size={14} aria-hidden="true" /></a></footer>
     </div>
+    <PublicSiteFooter locale={locale} />
+    {showBackToTop && <button type="button" className="kercad-documentation-control kercad-documentation-back-to-top about2-back-to-top"
+      aria-label={uiText("documentation.backToTop", {}, locale)} title={uiText("documentation.backToTop", {}, locale)}
+      onClick={() => {
+        title.current?.focus({ preventScroll: true });
+        if (window.location.hash) window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+        scroller.current?.scrollTo({ top: 0 });
+      }}><ArrowUp size={21} aria-hidden="true" /></button>}
   </main>;
 }

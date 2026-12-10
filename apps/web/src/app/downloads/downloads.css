@@ -32,8 +32,7 @@
 .downloads-installation pre { margin: 10px 0 5px; padding: 14px 16px; border: 1px solid var(--theme-border); border-radius: 8px; background: color-mix(in srgb, var(--theme-text) 5%, var(--theme-surface)); color: var(--theme-text); font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 .downloads-note { margin: 17px 0 0; color: var(--theme-text-muted); font-size: 13px; line-height: 1.65; }
 .downloads-docker-links { display: flex; flex-wrap: wrap; gap: 18px; margin: 18px 0 0; font-size: 13px; color: var(--theme-link); }
-.downloads-docker-links a, .downloads-footer a { display: inline-flex; align-items: center; gap: 5px; text-underline-offset: 3px; }
-.downloads-footer { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--theme-border); color: var(--theme-text-muted); font-size: 13px; }
+.downloads-docker-links a { display: inline-flex; align-items: center; gap: 5px; text-underline-offset: 3px; }
 .downloads-page a:focus-visible { outline: 2px solid var(--accent-solid); outline-offset: 4px; }
 .downloads-page .about2-header a:focus-visible { outline-color: white; }
 @media (max-width: 720px) {

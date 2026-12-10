@@ -12,8 +12,16 @@ test("downloads provide direct release links with a persistent header and locali
   for (const [index, file] of files.entries()) await expect(links.nth(index)).toHaveAttribute("href", releaseDownloadUrl(file));
   const header = page.locator(".downloads-page > header");
   await expect(header).toBeVisible();
+  const backToTop = page.getByRole("button", { name: "Back to top", exact: true });
+  await expect(backToTop).toHaveCount(0);
   await page.locator(".downloads-page").evaluate((element) => { element.scrollTop = element.scrollHeight; });
   await expect.poll(async () => (await header.boundingBox())?.y).toBe(0);
+  await expect(page.locator(".downloads-page > .about2-footer")).toBeInViewport();
+  const footerLinks = await page.locator(".about2-footer a").evaluateAll((elements) => elements.map((element) => element.getAttribute("href")));
+  await expect(backToTop).toBeVisible();
+  await backToTop.click();
+  await expect.poll(() => page.locator(".downloads-page").evaluate((element) => element.scrollTop)).toBe(0);
+  await expect(page.getByRole("heading", { level: 1, name: "Downloads", exact: true })).toBeFocused();
   expect(await page.locator(".downloads-page").evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
   await page.getByRole("button", { name: "Theme and language", exact: true }).click();
   await page.locator(".kercad-header-theme-options button").nth(1).click();
@@ -22,6 +30,7 @@ test("downloads provide direct release links with a persistent header and locali
   await expect(page.getByRole("heading", { level: 1, name: "Descargas", exact: true })).toBeVisible();
   await expect(links.first()).toHaveAttribute("href", releaseDownloadUrl("windows-x64"));
   await page.goto("/?lang=es");
+  expect(await page.locator(".about2-footer a").evaluateAll((elements) => elements.map((element) => element.getAttribute("href")?.replace("lang=es", "lang=en")))).toEqual(footerLinks);
   const download = page.locator(".about2-flavor").nth(2).locator("a");
   await expect(download).toHaveAttribute("href", "/downloads?lang=es");
   await download.click();
