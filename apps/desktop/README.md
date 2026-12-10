@@ -63,8 +63,8 @@ KERCAD_DESKTOP_VARIANT=legacy npm --prefix apps/desktop run package -- --mac --d
 packaged Legacy `.app` instead when testing on Monterey.
 Actions produces both Mac variants for Intel and Apple Silicon. The artifact
 name includes only the OS, architecture and commit; each Mac artifact contains only `kerCAD.dmg`.
-The desktop package uses version 0.9.0 independently of the historical root npm
-version. The application's information panel retains the compiled Git commit.
+The desktop and root npm packages use version 1.0.0. The application's
+information panel displays that version and the compiled Git commit.
 No external Node installation or Docker is needed to run an installed package.
 
 ## Persistence and server lifecycle

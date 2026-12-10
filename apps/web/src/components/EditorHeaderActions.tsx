@@ -89,7 +89,7 @@ export function EditorHeaderActions({ locale, onLocaleChange, onShowLanding, onL
         <header><h2 id="kercad-about-title">{t("about.title")}</h2><button type="button" aria-label={t("common.close")} onClick={() => setInfoOpen(false)}><X size={18} aria-hidden="true" /></button></header>
         <p>{t("about.description").split("{brand}").map((part, index) => <span key={index}>{index > 0 && <strong>kerCAD</strong>}{part}</span>)}</p>
         <dl>
-          <dt>{t("about.version")}</dt><dd>0.9 ({process.env.NEXT_PUBLIC_KERCAD_COMMIT ?? "—"})</dd>
+          <dt>{t("about.version")}</dt><dd>{packageInfo.version} ({process.env.NEXT_PUBLIC_KERCAD_COMMIT ?? "—"})</dd>
           <dt>{t("about.cadEngine")}</dt><dd>{uiText("ui.editorheaderactions.opencascade.webassembly.occt.wasm.ee4783", {}, locale)}</dd>
           <dt>{t("about.viewer")}</dt><dd>{uiText("ui.editorheaderactions.three.js.webgl.a44d17", {}, locale)}</dd>
           <dt>{t("about.license")}</dt><dd>{packageInfo.license}</dd>
