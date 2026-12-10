@@ -25,21 +25,11 @@ export default function DownloadsContent() {
   return <main className="about2-page downloads-page">
     <header className="about2-header kercad-dashboard-topbar" data-visible="true">
       <a className="about2-brand kercad-dashboard-brand" href={home} aria-label={index.brand}><DashboardBrandLogo /><span>{index.brand}</span></a>
-      <nav aria-label={index.navigationLabel}>
-        <a href={`${home}#about2-home`}>{index.home}</a>
-        <a href={`/downloads?lang=${locale}`} aria-current="page">{text.navigationLabel}</a>
-        {(["features", "community", "stories"] as const).map((id) => <a key={id} href={`${home}#about2-${id}`}>{index[id].title}</a>)}
-      </nav>
+      <h1 className="kercad-documentation-header-title">{text.navigationLabel}</h1>
       <EditorHeaderActions locale={locale} onLocaleChange={setLocale} onShowLanding={() => { window.location.href = `/app?lang=${locale}`; }} showDocumentation={false} startDesigning compactInformation />
     </header>
 
     <div className="about2-container downloads-content">
-      <section className="downloads-intro" aria-labelledby="downloads-title">
-        <h1 id="downloads-title">{text.title}</h1>
-        <p>{text.description}</p>
-        <a className="downloads-web-link" href={`/app?lang=${locale}`}>{text.webAction}<ArrowUpRight size={18} aria-hidden="true" /></a>
-      </section>
-
       <nav className="downloads-platform-nav" aria-label={text.chooseSystem}>
         {downloadGroups.map(({ id }) => <a key={id} href={`#download-${id}`}>{text.platforms[id].title}</a>)}
       </nav>

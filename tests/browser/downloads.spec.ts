@@ -4,7 +4,8 @@ import { downloadGroups, releaseDownloadUrl } from "../../apps/web/src/lib/downl
 test("downloads provide direct release links with a persistent header and localized navigation", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("kercad.locale", "en"));
   await page.goto("/downloads?lang=en");
-  await expect(page.getByRole("heading", { level: 1, name: "downloads", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Downloads", exact: true })).toBeVisible();
+  await expect(page.locator(".downloads-page > header > nav")).toHaveCount(0);
   const links = page.locator(".downloads-button");
   const files = downloadGroups.flatMap((group) => group.targets.map(({ file }) => file));
   await expect(links).toHaveCount(7);
@@ -18,12 +19,12 @@ test("downloads provide direct release links with a persistent header and locali
   await page.locator(".kercad-header-theme-options button").nth(1).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.getByRole("button", { name: "Español", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "descargas", exact: true })).toBeAttached();
+  await expect(page.getByRole("heading", { level: 1, name: "Descargas", exact: true })).toBeVisible();
   await expect(links.first()).toHaveAttribute("href", releaseDownloadUrl("windows-x64"));
   await page.goto("/?lang=es");
   const download = page.locator(".about2-flavor").nth(2).locator("a");
   await expect(download).toHaveAttribute("href", "/downloads?lang=es");
   await download.click();
   await expect(page).toHaveURL(/\/downloads\?lang=es$/);
-  await expect(page.getByRole("heading", { level: 1, name: "descargas", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Descargas", exact: true })).toBeVisible();
 });
