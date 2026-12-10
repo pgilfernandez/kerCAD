@@ -151,7 +151,7 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
     <section id="about2-flavors" className="about2-container about2-section">
       <h2 className="about2-section-title"><Markdown options={markdownOptions}>{text.flavorsHeading}</Markdown></h2>
       <div className="about2-flavors">
-        {text.flavors.items.map((item, index) => <article className="about2-card about2-flavor" key={item.title} style={{ "--card-color": flavorColors[index] } as CSSProperties}>
+        {text.flavors.items.map((item, index) => <article className={`about2-card about2-flavor${index === 0 ? " about2-flavor-online" : ""}`} key={item.title} style={{ "--card-color": flavorColors[index] } as CSSProperties}>
           <h3>{item.title}</h3>
           <p>{index === 3 ? null : index === 2 ? item.description.replace(" Linux / macOS / Windows", "") : item.description}
             {index === 2 && <span className="about2-desktop-platforms">
@@ -164,7 +164,7 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
               <span role="img" aria-label={text.platforms.ios} title={text.platforms.ios}><span className="about2-platform-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/apple.svg)" }} /></span>
             </span>}
           </p>
-          {index === 0 && <a className="about2-flavor-action about2-flavor-open" href={`/app?lang=${locale}`}><ArrowUpRight size={19} aria-hidden="true" />{uiText("common.open", {}, locale)}</a>}
+          {index === 0 && <a className="about2-flavor-action about2-flavor-open" href={`/app?lang=${locale}`}><ArrowUpRight size={19} aria-hidden="true" />{text.startProject}</a>}
           {index === 1 && <a className="about2-flavor-action" href={flavorLinks[index]} target="_blank" rel="noopener noreferrer"><span className="about2-action-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/github.svg)" }} aria-hidden="true" />{uiText("ui.editorheaderactions.github.5442e2", {}, locale)}</a>}
           {index === 2 && <a className="about2-flavor-action" href={`${flavorLinks[index]}?lang=${locale}`}><span className="about2-action-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/download.svg)" }} aria-hidden="true" />{text.download}</a>}
           {index === 3 && <button type="button" className="about2-flavor-action coming-soon" disabled>{text.comingSoon}</button>}
