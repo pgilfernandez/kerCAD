@@ -27,7 +27,8 @@ export default function DownloadsContent() {
       <a className="about2-brand kercad-dashboard-brand" href={home} aria-label={index.brand}><DashboardBrandLogo /><span>{index.brand}</span></a>
       <nav aria-label={index.navigationLabel}>
         <a href={`${home}#about2-home`}>{index.home}</a>
-        {(["flavors", "features", "community", "stories"] as const).map((id) => <a key={id} href={`${home}#about2-${id}`}>{index[id].title}</a>)}
+        <a href={`/downloads?lang=${locale}`} aria-current="page">{text.navigationLabel}</a>
+        {(["features", "community", "stories"] as const).map((id) => <a key={id} href={`${home}#about2-${id}`}>{index[id].title}</a>)}
       </nav>
       <EditorHeaderActions locale={locale} onLocaleChange={setLocale} onShowLanding={() => { window.location.href = `/app?lang=${locale}`; }} showDocumentation={false} startDesigning compactInformation />
     </header>

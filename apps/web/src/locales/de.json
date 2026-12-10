@@ -3406,7 +3406,8 @@
             "Starte kerCAD mit einem persistenten Volume für gemeinsame Projekte. Öffne anschließend die lokale Adresse unten oder verwende die IP-Adresse deines Servers:"
           ]
         }
-      }
+      },
+      "navigationLabel": "Downloads"
     }
   }
 }

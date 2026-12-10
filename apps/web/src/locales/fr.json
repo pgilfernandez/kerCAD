@@ -3406,7 +3406,8 @@
             "Démarrez kerCAD en conservant les projets partagés dans un volume persistant. Ouvrez ensuite l’adresse locale ci-dessous ou utilisez l’adresse IP de votre serveur :"
           ]
         }
-      }
+      },
+      "navigationLabel": "Téléchargements"
     }
   }
 }

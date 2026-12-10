@@ -108,7 +108,8 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
       <a className="about2-brand kercad-dashboard-brand" href="#about2-home" aria-label={text.brand} onClick={(event) => { event.preventDefault(); scrollToTop(); }}><DashboardBrandLogo /><span>{text.brand}</span></a>
       <nav aria-label={text.navigationLabel}>
         <a href="#about2-home" onClick={(event) => { event.preventDefault(); scrollToTop(); }}>{text.home}</a>
-        {(["flavors", "features", "community", "stories"] as const).map((id) => <a key={id} href={`#about2-${id}`}>{text[id].title}</a>)}
+        <a href={`/downloads?lang=${locale}`}>{getLocaleContent(locale, "downloads").navigationLabel}</a>
+        {(["features", "community", "stories"] as const).map((id) => <a key={id} href={`#about2-${id}`}>{text[id].title}</a>)}
       </nav>
       <EditorHeaderActions locale={locale} onLocaleChange={setLocale} onShowLanding={() => { window.location.href = "/app"; }} showDocumentation={false} startDesigning compactInformation appearanceOpen={appearanceOpen} onAppearanceOpenChange={(open) => { setAppearanceRequested(false); setAppearanceOpen(open); }} />
     </header>
