@@ -359,7 +359,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   useEffect(() => setAnnotationEndpoint(null), [selectedAnnotationId]);
   const latestDocumentRef = useRef(document);
   latestDocumentRef.current = document;
-  const [modelSelection, setModelSelection] = useState<ModelTreeSelection[]>(initialDocument.objects[0] ? [{ id: initialDocument.objects[0].id, kind: "object" }] : []);
+  const [modelSelection, setModelSelection] = useState<ModelTreeSelection[]>([]);
   useEffect(() => { if (modelSelection.length) { setSelectedAnnotationId(null); setAnnotationTool(null); } }, [modelSelection]);
   useEffect(() => { if (selectedAnnotationId !== editingAnnotationId) setEditingAnnotationId(null); }, [selectedAnnotationId, editingAnnotationId]);
   useEffect(() => {
@@ -375,7 +375,6 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const initialModelSettledRef = useRef(false);
   const [initialLoadProgress, setInitialLoadProgress] = useState<ParametricBuildProgress | null>(null);
   const [showProjectLoading, setShowProjectLoading] = useState(true);
-  const finishProjectLoading = useCallback(() => setShowProjectLoading(false), []);
   const [contextBusy, setContextBusy] = useState(false);
   const [topologyPreviewBusy, setTopologyPreviewBusy] = useState(false);
   const [topologySelectionBusy, setTopologySelectionBusy] = useState(false);
@@ -445,6 +444,13 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const [topologySelectionBuild, setTopologySelectionBuild] = useState<BuildResult | null>(null);
   const [topologyPreviewContext, setTopologyPreviewContext] = useState<BuildResult["operationContext"]>(null);
   const [view, setView] = useState<CameraView>({ name: "home", token: 0 });
+  const [fitImportedProject, setFitImportedProject] = useState(false);
+  const finishProjectLoading = useCallback(() => {
+    setModelSelection([]);
+    setSelectedAnnotationId(null);
+    setView((current) => ({ name: "fit", token: current.token + 1 }));
+    setShowProjectLoading(false);
+  }, []);
   const [projection, setProjection] = useState<CameraProjection>("orthographic");
   const [sectionEnabled, setSectionEnabled] = useState(false);
   const [sectionSelected, setSectionSelected] = useState(false);
@@ -3336,6 +3342,14 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
       : { type: "info", text: t("notice.noMovableAlignment") });
   };
 
+  useEffect(() => {
+    if (!fitImportedProject || kernelBusy || renderedGeometryFingerprintRef.current !== geometryFingerprint) return;
+    setFitImportedProject(false);
+    setModelSelection([]);
+    setSelectedAnnotationId(null);
+    setView((current) => ({ name: "fit", token: current.token + 1 }));
+  }, [fitImportedProject, kernelBusy, geometryFingerprint, build]);
+
   const setCamera = (name: CameraView["name"]) => setView((current) => ({ name, token: current.token + 1 }));
   const undo = () => setHistory(undoParametricHistory);
   const redo = () => setHistory(redoParametricHistory);
@@ -3840,8 +3854,10 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   const openPendingProject = () => {
     if (!pendingProjectImport) return;
     const opened = pendingProjectImport.document;
+    setFitImportedProject(true);
     setHistory(createParametricHistory(opened));
-    setModelSelection(opened.objects[0] ? [{ id: opened.objects[0].id, kind: "object" }] : []);
+    setModelSelection([]);
+    setSelectedAnnotationId(null);
     setNotice({ type: "ok", text: pendingProjectImport.assetCount ? `${t("notice.projectOpened")} · ${pendingProjectImport.assetCount} ${t(pendingProjectImport.assetCount === 1 ? "notice.resource" : "notice.resources")}` : t("notice.projectOpened") });
     setPendingProjectImport(null);
   };
