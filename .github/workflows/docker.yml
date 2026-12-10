@@ -50,6 +50,8 @@ jobs:
       - name: Build and Push Docker Image
         id: build
         uses: docker/build-push-action@v6
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: 'false'
         with:
           context: .
           file: deploy/docker/Dockerfile
