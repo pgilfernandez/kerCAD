@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   desktop:
-    name: Desktop ${{ matrix.os }} ${{ matrix.arch }} (${{ matrix.variant }})
+    name: Desktop ${{ matrix.os }} ${{ matrix.arch }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     strategy:
@@ -52,7 +52,7 @@ jobs:
       - name: Upload application installers
         uses: actions/upload-artifact@v4
         with:
-          name: kercad-desktop-${{ matrix.os }}-${{ matrix.arch }}-${{ matrix.variant }}-${{ steps.revision.outputs.sha }}
+          name: kercad-desktop-${{ matrix.os }}-${{ matrix.arch }}-${{ steps.revision.outputs.sha }}
           path: |
             dist/desktop/${{ matrix.variant }}/*.dmg
             dist/desktop/${{ matrix.variant }}/*.exe
