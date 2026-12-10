@@ -7,6 +7,7 @@ import { CylinderProfileButtons } from "@/components/CylinderProfileButtons";
 import { reportUsage } from "@/lib/usageMetrics";
 import { PopupPointer } from "@/components/PopupPointer";
 import { updateAutoSmoothNodes } from "@/lib/sketchAutoSmooth";
+import { splitSketchPointHandles } from "@/lib/sketchSplitHandles";
 import { ToolbarSweepIcon } from "@/components/icons";
 import { ThemedToolbarImage } from "@/components/ThemedToolbarImage";
 import { appendBitmapTrace, defaultBitmapTraceDetails, sampleTraceImage, type traceBitmap, type BitmapTraceDetails } from "@/lib/bitmapTrace";
@@ -2434,6 +2435,7 @@ export function KercadParametricEditor({ initialProject, sharedFileName, onSaveS
   });
 
   const setSketchPointModes = (ids: string[], mode: "corner" | "smooth" | "autoSmooth" | "split") => setSketchProfile((profile) => {
+    if (mode === "split") return splitSketchPointHandles(profile, ids);
     let next = cloneSketchProfile(profile);
     const selectedIds = new Set(ids);
     for (const id of selectedIds) {
