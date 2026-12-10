@@ -1,10 +1,18 @@
 # Shell corner modes
 
-The local `occt-wasm-3.6.1+kercad.1.tgz` package retains the upstream 3.6.1
+The local `occt-wasm-3.6.1+kercad.2.tgz` package retains the upstream 3.6.1
 JavaScript API and adds two native Embind methods: `shellSharp` and
 `shellSharpWithHistory`. Both use `GeomAbs_Intersection` joins, including the
 normal topology-history path used by brepjs. Existing `shell` methods retain
 their original `GeomAbs_Arc` behavior.
+
+It also adds `shellRobust` and `shellRobustWithHistory`, with a final options
+bitmask: 1 selects intersection joins, 2 intersects all offset surfaces, and 4
+removes internal edges. The application retries failed rounded shells with
+option 2, retaining native topology history and accepting only valid results.
+This handles cylindrical faces trimmed across fused primitives. The global
+intersection variant is deliberately not used for sharp joins: it can leave
+part of the source solid un-hollowed while returning valid topology.
 
 Source: https://github.com/andymai/occt-wasm at
 `c4a96db7bb6ec7eed294dec42ba92fe4b6e0f580` (tag `v3.6.1`).
@@ -34,8 +42,8 @@ at `ghcr.io/andymai/occt-wasm-builder` (OCCT 8.0.1, Emscripten 5.0.3).
 
 Install the generated tarball with npm, then run `npm run copy:occt`. Normal
 `npm ci`, development and production builds use this packaged runtime without
-requiring a C++ compiler. The app keeps two brepjs adapters sharing one native
-shape store; sharp Shell calls switch adapters synchronously and restore the
+requiring a C++ compiler. The app keeps three brepjs adapters sharing one native
+shape store; sharp and recovery Shell calls switch adapters synchronously and restore the
 normal adapter even on failure.
 
 The package includes the upstream MIT/Apache licenses and the OCCT LGPL 2.1

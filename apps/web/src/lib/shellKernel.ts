@@ -7,12 +7,13 @@ import { uiText } from "@/lib/kercadI18n";
 type OcctKernelOwner = Parameters<Brep["OcctWasmAdapter"]["fromKernel"]>[0];
 
 const SHARP_SHELL_KERNEL = "kercad-shell-sharp";
+const ROUNDED_INTERSECTION_KERNEL = "kercad-shell-rounded-intersections";
 
-/** Both adapters share the same shape store; only shell joins differ. */
+/** All adapters share the same shape store; only shell reconstruction differs. */
 export function registerShellKernels(brep: Brep, kernel: OcctKernelOwner) {
   brep.registerKernel("occt-wasm", brep.OcctWasmAdapter.fromKernel(kernel));
   const raw = kernel.getRawKernel() as Record<string, unknown>;
-  if (typeof raw.shellSharp !== "function" || typeof raw.shellSharpWithHistory !== "function") {
+  if (["shellSharp", "shellSharpWithHistory", "shellRobust", "shellRobustWithHistory"].some((method) => typeof raw[method] !== "function")) {
     throw new Error("The Shell kernel is outdated. Reinstall dependencies and run npm run copy:occt.");
   }
   const sharpRaw = new Proxy(raw, {
@@ -23,9 +24,20 @@ export function registerShellKernels(brep: Brep, kernel: OcctKernelOwner) {
     },
   });
   // Retain the original owner through these closures so its WASM store lives
-  // for both adapters. Native history tracking stays enabled in either mode.
+  // for every adapter. Native history tracking stays enabled in every mode.
   const sharpOwner = { getRawModule: () => kernel.getRawModule(), getRawKernel: () => sharpRaw };
   brep.registerKernel(SHARP_SHELL_KERNEL, brep.OcctWasmAdapter.fromKernel(sharpOwner));
+  const robustRaw = new Proxy(raw, {
+    get(target, property) {
+      const method = property === "shell" ? "shellRobust" : property === "shellWithHistory" ? "shellRobustWithHistory" : property;
+      const value = Reflect.get(target, method, target);
+      if (typeof value !== "function") return value;
+      return property === "shell" || property === "shellWithHistory"
+        ? (...args: unknown[]) => value.apply(target, [...args, 2])
+        : value.bind(target);
+    },
+  });
+  brep.registerKernel(ROUNDED_INTERSECTION_KERNEL, brep.OcctWasmAdapter.fromKernel({ getRawModule: () => kernel.getRawModule(), getRawKernel: () => robustRaw }));
 }
 
 export function shellWithCorners(brep: Brep, shape: ValidSolid, faces: Face[], thickness: number, cornerType: ShellCornerType = "rounded") {
@@ -40,6 +52,13 @@ export function shellWithCorners(brep: Brep, shape: ValidSolid, faces: Face[], t
   };
   const initial = run(shape, faces);
   if (valid(initial) || !faces.length || !Number.isFinite(thickness) || thickness === 0) return initial;
+  // The default adjacent-face reconstruction can miss intersections where a
+  // curved face spans several fused features. Retry using all offset surfaces,
+  // keeping both the requested join type and native topology history.
+  if (cornerType === "rounded") {
+    const robust = brep.withKernel(ROUNDED_INTERSECTION_KERNEL, () => brep.shell(shape, faces, thickness));
+    if (valid(robust)) return robust;
+  }
   try {
     const prepared = simplifyShellInput(brep, shape, faces);
     if (prepared) {

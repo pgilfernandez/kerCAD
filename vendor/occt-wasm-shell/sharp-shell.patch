@@ -1,16 +1,18 @@
 diff --git a/facade/generated/bindings.cpp b/facade/generated/bindings.cpp
-index ef288cf..bdb8855 100644
+index ef288cf..608753b 100644
 --- a/facade/generated/bindings.cpp
 +++ b/facade/generated/bindings.cpp
-@@ -133,6 +133,7 @@ EMSCRIPTEN_BINDINGS(occt_wasm) {
+@@ -133,6 +133,9 @@ EMSCRIPTEN_BINDINGS(occt_wasm) {
          .function("chamfer", &OcctKernel::chamfer)
          .function("chamferDistAngle", &OcctKernel::chamferDistAngle)
          .function("shell", &OcctKernel::shell)
 +        .function("shellSharp", &OcctKernel::shellSharp)
++        .function("shellRobust", &OcctKernel::shellRobust)
++        .function("shellRobustWithHistory", &OcctKernel::shellRobustWithHistory)
          .function("offset", &OcctKernel::offset)
          .function("draft", &OcctKernel::draft)
          .function("thicken", &OcctKernel::thicken)
-@@ -291,6 +292,7 @@ EMSCRIPTEN_BINDINGS(occt_wasm) {
+@@ -291,6 +294,7 @@ EMSCRIPTEN_BINDINGS(occt_wasm) {
          .function("intersectWithHistory", &OcctKernel::intersectWithHistory)
          .function("chamferWithHistory", &OcctKernel::chamferWithHistory)
          .function("shellWithHistory", &OcctKernel::shellWithHistory)
@@ -19,7 +21,7 @@ index ef288cf..bdb8855 100644
          .function("thickenWithHistory", &OcctKernel::thickenWithHistory)
  
 diff --git a/facade/generated/kernel.cpp b/facade/generated/kernel.cpp
-index ce61cde..ed35b4e 100644
+index ce61cde..56e0fb8 100644
 --- a/facade/generated/kernel.cpp
 +++ b/facade/generated/kernel.cpp
 @@ -678,6 +678,24 @@ uint32_t OcctKernel::shell(uint32_t solidId, std::vector<uint32_t> faceIds, doub
@@ -74,20 +76,66 @@ index ce61cde..ed35b4e 100644
  EvolutionData OcctKernel::offsetWithHistory(uint32_t solidId, double distance, double tolerance, std::vector<int> inputFaceHashes, int hashUpperBound) {
      try {
          const auto& solid = get(solidId);
+@@ -3978,3 +4016,43 @@ std::vector<int> OcctKernel::vectorI32FromHeap(int ptr, int count) {
+         reinterpret_cast<const int*>(static_cast<uintptr_t>(static_cast<uint32_t>(ptr)));
+     return std::vector<int>(p, p + count);
+ }
++
++
++
++uint32_t OcctKernel::shellRobust(uint32_t solidId, std::vector<uint32_t> faceIds, double thickness, double tolerance, int options) {
++    try {
++        NCollection_List<TopoDS_Shape> facesToRemove;
++        for (uint32_t fid : faceIds) {
++            facesToRemove.Append(get(fid));
++        }
++        BRepOffsetAPI_MakeThickSolid maker;
++        maker.MakeThickSolidByJoin(get(solidId), facesToRemove, -thickness, tolerance, BRepOffset_Skin, (options & 2) != 0, false, (options & 1) ? GeomAbs_Intersection : GeomAbs_Arc, (options & 4) != 0);
++        maker.Build();
++        if (!maker.IsDone()) {
++            throw std::runtime_error("shellRobust: operation failed");
++        }
++        return store(maker.Shape());
++    } catch (const Standard_Failure& e) {
++        throw std::runtime_error(std::string("shellRobust: ") + e.what());
++    }
++}
++
++EvolutionData OcctKernel::shellRobustWithHistory(uint32_t solidId, std::vector<uint32_t> faceIds, double thickness, double tolerance, std::vector<int> inputFaceHashes, int hashUpperBound, int options) {
++    try {
++        const auto& solid = get(solidId);
++        NCollection_List<TopoDS_Shape> facesToRemove;
++        for (uint32_t fid : faceIds) {
++            facesToRemove.Append(get(fid));
++        }
++        BRepOffsetAPI_MakeThickSolid maker;
++        maker.MakeThickSolidByJoin(solid, facesToRemove, -thickness, tolerance, BRepOffset_Skin, (options & 2) != 0, false, (options & 1) ? GeomAbs_Intersection : GeomAbs_Arc, (options & 4) != 0);
++        maker.Build();
++        if (!maker.IsDone()) {
++            throw std::runtime_error("shellRobustWithHistory: operation failed");
++        }
++        uint32_t resultId = store(maker.Shape());
++        return buildEvolution(maker, resultId, solid, inputFaceHashes, hashUpperBound);
++    } catch (const Standard_Failure& e) {
++        throw std::runtime_error(std::string("shellRobustWithHistory: ") + e.what());
++    }
++}
 diff --git a/facade/include/occt_kernel.h b/facade/include/occt_kernel.h
-index 24fe74b..c87c83e 100644
+index 24fe74b..210ae56 100644
 --- a/facade/include/occt_kernel.h
 +++ b/facade/include/occt_kernel.h
-@@ -163,6 +163,8 @@ class OcctKernel {
+@@ -163,6 +163,10 @@ class OcctKernel {
                                double angleDeg);
      uint32_t shell(uint32_t solidId, std::vector<uint32_t> faceIds, double thickness,
                     double tolerance);
++    uint32_t shellRobust(uint32_t solidId, std::vector<uint32_t> faceIds, double thickness, double tolerance, int options);
++    EvolutionData shellRobustWithHistory(uint32_t solidId, std::vector<uint32_t> faceIds, double thickness, double tolerance, std::vector<int> inputFaceHashes, int hashUpperBound, int options);
 +    uint32_t shellSharp(uint32_t solidId, std::vector<uint32_t> faceIds, double thickness,
 +                        double tolerance);
      uint32_t offset(uint32_t solidId, double distance, double tolerance);
      uint32_t draft(uint32_t shapeId, uint32_t faceId, double angleRad, double dx, double dy,
                     double dz);
-@@ -352,6 +354,9 @@ class OcctKernel {
+@@ -352,6 +356,9 @@ class OcctKernel {
      EvolutionData shellWithHistory(uint32_t solidId, std::vector<uint32_t> faceIds,
                                     double thickness, double tolerance,
                                     std::vector<int> inputFaceHashes, int hashUpperBound);

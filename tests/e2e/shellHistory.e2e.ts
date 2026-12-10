@@ -14,6 +14,37 @@ vi.mock("@/lib/brepKernel", async () => {
 });
 
 describe("Shell corner changes in an existing operation history", () => {
+  it("rebuilds and exports the reported cylinder fused into a box corner", async () => {
+    const { buildParametricModel, exportParametricStep } = await import("@/lib/parametricKernel");
+    const document = createStarterDocument();
+    const objectId = document.objects[0].id;
+    const circle = createSketchFeature("circle", 2);
+    circle.objectId = objectId;
+    circle.profile = { shape: "circle", diameter: 20 };
+    const cylinder = createExtrudeFeature(circle.id, 2, false);
+    cylinder.objectId = objectId;
+    cylinder.distance = 31;
+    cylinder.transform.position.x = 10;
+    cylinder.transform.position.y = -10;
+    document.features.push(circle, cylinder);
+    const shell = createShellFeature(1);
+    shell.objectId = objectId;
+    shell.faceReferenceIds = ["cylinder-top"];
+    document.topologyReferences.push({
+      id: "cylinder-top", name: "Top", objectId, sourceFeatureId: cylinder.id,
+      reference: { origin: `${cylinder.id}:result`, role: "top", hint: { entityType: "face", centroid: [10, -10, 31], normal: [0, 0, 1], area: Math.PI * 100, surfaceType: "plane" } },
+    });
+    document.features.push(shell);
+    const model = await buildParametricModel(document);
+    expect(model.warning).toBeFalsy();
+    expect(model.failedFeatureId).toBeFalsy();
+    expect(model.objectRecords).toHaveLength(1);
+    const blob = await exportParametricStep(document);
+    const brep = await import("brepjs");
+    const reimported = brep.unwrap(await brep.importSTEP(blob));
+    expect(brep.isValid(reimported)).toBe(true);
+    expect(brep.unwrap(brep.measureVolume(reimported))).toBeCloseTo(6560.496670165829, 4);
+  });
   it("rebuilds the reported box and blind-hole project, including a later cut", async () => {
     const { buildParametricModel } = await import("@/lib/parametricKernel");
     const document = createStarterDocument();

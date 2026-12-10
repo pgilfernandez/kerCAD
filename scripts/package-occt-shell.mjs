@@ -16,7 +16,7 @@ for (const name of ["LICENSE", "LICENSE-APACHE", "LICENSE-MIT"]) await cp(join(s
 for (const name of ["LICENSE_LGPL_21.txt", "OCCT_LGPL_EXCEPTION.txt"]) await cp(join(source, "occt", name), join(pkg, name));
 const manifestPath = join(pkg, "package.json");
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
-manifest.version = "3.6.1+kercad.1";
+manifest.version = "3.6.1+kercad.2";
 manifest.files = [...manifest.files, "LICENSE*", "OCCT_LGPL_EXCEPTION.txt"];
 // The published base package has prepack paths that refer to its source checkout.
 delete manifest.scripts;

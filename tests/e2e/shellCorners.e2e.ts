@@ -79,4 +79,30 @@ describe("Shell corners with the real OpenCascade kernel", () => {
     const faces = brep.faceFinder().inDirection("Z").when((face) => Math.abs(brep.faceCenter(face)[2] - 20) < 1e-6).findAll(solid);
     expect(shellWithCorners(brep, solid, [faces[0]], 2).ok).toBe(false);
   });
+
+  it("opens the top of a cylinder fused into a box corner with rounded joins", () => {
+    const shape = brep.unwrap(brep.fuse(
+      brep.translate(brep.box(20, 20, 20), [-10, -10, 0]),
+      brep.translate(brep.cylinder(10, 31), [10, -10, 0]),
+    ));
+    const faces = brep.faceFinder().inDirection("Z").when((face) => Math.abs(brep.faceCenter(face)[2] - 31) < 1e-6).findAll(shape);
+    const originalKernel = brep.getKernel();
+    const hollow = brep.unwrap(shellWithCorners(brep, shape, faces, 2, "rounded"));
+    expect(brep.getKernel()).toBe(originalKernel);
+    expect(brep.isValid(hollow)).toBe(true);
+    expect(brep.getSolids(hollow)).toHaveLength(1);
+    expect(brep.getBounds(hollow)).toEqual(brep.getBounds(shape));
+    // The global sharp-join algorithm can return a formally valid shape with
+    // the box left solid. Do not silently accept that partial hollowing.
+    expect(shellWithCorners(brep, shape, faces, 2, "sharp").ok).toBe(false);
+    for (const [position, material] of [
+      [[10, -10, 30], false], [[19, -10, 30], true],
+      [[17, -10, 30], false], [[-9, 0, 10], true], [[-5, 0, 10], false],
+      [[0, 0, 1], true], [[10, -10, 1], true],
+    ] as const) {
+      const sample = brep.translate(brep.box(0.2, 0.2, 0.2), [position[0] - 0.1, position[1] - 0.1, position[2] - 0.1]);
+      const common = brep.unwrap(brep.intersect(hollow, sample));
+      expect(brep.unwrap(brep.measureVolume(common)), position.join(",")).toBeCloseTo(material ? 0.008 : 0, 6);
+    }
+  });
 });

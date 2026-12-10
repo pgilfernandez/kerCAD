@@ -47,7 +47,7 @@
     "manifold-3d": "^3.5.0",
     "markdown-to-jsx": "9.11.0",
     "next": "^15.5.28",
-    "occt-wasm": "file:vendor/occt-wasm-shell/occt-wasm-3.6.1+kercad.1.tgz",
+    "occt-wasm": "file:vendor/occt-wasm-shell/occt-wasm-3.6.1+kercad.2.tgz",
     "react": "^19.1.0",
     "react-colorful": "^5.8.0",
     "react-dom": "^19.1.0",
