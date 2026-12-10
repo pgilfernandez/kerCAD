@@ -3323,6 +3323,90 @@
           "intersect": "Intersection"
         }
       }
+    },
+    "downloads": {
+      "title": "téléchargements",
+      "description": "Installez kerCAD sur votre ordinateur ou déployez votre propre serveur privé avec Docker.",
+      "webAction": "Vous préférez le navigateur ? Commencez à concevoir",
+      "chooseSystem": "Choisissez votre système",
+      "download": "Télécharger",
+      "installation": "Comment installer",
+      "releaseNotes": "Notes de version et tous les téléchargements",
+      "dockerHelp": "Installer Docker",
+      "macosNote": "Si macOS vous demande d’autoriser l’application, consultez Réglages Système → Confidentialité et sécurité après avoir essayé de l’ouvrir.",
+      "platforms": {
+        "windows": {
+          "title": "Windows",
+          "description": "Votre espace de conception CAO sur ordinateur, sans installation séparée de Node.js.",
+          "choices": {
+            "x64": {
+              "title": "Intel / AMD (x64)",
+              "description": "Pour les ordinateurs Windows équipés d’un processeur Intel ou AMD 64 bits."
+            }
+          },
+          "steps": [
+            "Téléchargez et décompressez le ZIP.",
+            "Lancez « kerCAD installer.exe » et suivez l’assistant d’installation. Ouvrez kerCAD depuis le menu Démarrer."
+          ]
+        },
+        "macos": {
+          "title": "macOS",
+          "description": "Choisissez le téléchargement adapté au processeur de votre Mac.",
+          "choices": {
+            "arm64": {
+              "title": "Apple Silicon (ARM64)",
+              "description": "Pour les Mac équipés d’une puce de série M. Nécessite macOS 13 ou ultérieur."
+            },
+            "x64": {
+              "title": "Intel (x64)",
+              "description": "Pour les Mac Intel. Nécessite macOS 12 ou ultérieur."
+            }
+          },
+          "steps": [
+            "Téléchargez et décompressez le ZIP adapté à votre Mac.",
+            "Ouvrez « kerCAD.dmg » et faites glisser kerCAD dans Applications.",
+            "Ouvrez kerCAD depuis Applications."
+          ]
+        },
+        "linux": {
+          "title": "Linux",
+          "description": "Choisissez le téléchargement adapté à votre processeur. Chaque ZIP contient les paquets AppImage et DEB.",
+          "choices": {
+            "x64": {
+              "title": "Intel / AMD (x64)",
+              "description": "Pour les ordinateurs Linux équipés d’un processeur Intel ou AMD 64 bits."
+            },
+            "arm64": {
+              "title": "ARM64",
+              "description": "Pour les appareils Linux équipés d’un processeur ARM 64 bits."
+            }
+          },
+          "steps": [
+            "Téléchargez et décompressez le ZIP adapté à votre processeur.",
+            "Sous Debian ou Ubuntu, installez « kerCAD.deb » avec votre gestionnaire de logiciels.",
+            "Vous pouvez aussi autoriser l’exécution de « kerCAD.AppImage » comme programme dans ses propriétés, puis l’ouvrir."
+          ]
+        },
+        "docker": {
+          "title": "Docker",
+          "description": "Exécutez kerCAD sur votre serveur et accédez-y depuis un navigateur. Docker Engine ou Docker Desktop est nécessaire.",
+          "choices": {
+            "x64": {
+              "title": "Intel / AMD (amd64)",
+              "description": "Pour les serveurs équipés d’un processeur Intel ou AMD 64 bits."
+            },
+            "arm64": {
+              "title": "ARM64",
+              "description": "Pour les serveurs ARM 64 bits, y compris les machines Apple Silicon utilisant Docker."
+            }
+          },
+          "steps": [
+            "Installez Docker et décompressez le ZIP adapté à l’architecture de votre serveur.",
+            "Chargez l’image compressée fournie :",
+            "Démarrez kerCAD en conservant les projets partagés dans un volume persistant. Ouvrez ensuite l’adresse locale ci-dessous ou utilisez l’adresse IP de votre serveur :"
+          ]
+        }
+      }
     }
   }
 }

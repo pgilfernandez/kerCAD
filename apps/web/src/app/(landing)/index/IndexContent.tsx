@@ -24,7 +24,7 @@ const essentialIcons = [BadgeDollarSign, CodeXml, Globe, HardDriveDownload, User
 const flavorLinks = [
   "/app",
   "https://github.com/pgilfernandez/kerCAD/tree/main/deploy",
-  "https://github.com/pgilfernandez/kerCAD/releases",
+  "/downloads",
 ];
 
 export default function IndexContent({ heroImages }: { heroImages: string[] }) {
@@ -166,7 +166,7 @@ export default function IndexContent({ heroImages }: { heroImages: string[] }) {
           </p>
           {index === 0 && <a className="about2-flavor-action about2-flavor-open" href={`/app?lang=${locale}`}><ArrowUpRight size={19} aria-hidden="true" />{uiText("common.open", {}, locale)}</a>}
           {index === 1 && <a className="about2-flavor-action" href={flavorLinks[index]} target="_blank" rel="noopener noreferrer"><span className="about2-action-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/github.svg)" }} aria-hidden="true" />{uiText("ui.editorheaderactions.github.5442e2", {}, locale)}</a>}
-          {index === 2 && <a className="about2-flavor-action" href={flavorLinks[index]} target="_blank" rel="noopener noreferrer"><span className="about2-action-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/download.svg)" }} aria-hidden="true" />{text.download}</a>}
+          {index === 2 && <a className="about2-flavor-action" href={`${flavorLinks[index]}?lang=${locale}`}><span className="about2-action-icon" style={{ maskImage: "url(/assets/kercad/index/bootstrap-icons/download.svg)" }} aria-hidden="true" />{text.download}</a>}
           {index === 3 && <button type="button" className="about2-flavor-action coming-soon" disabled>{text.comingSoon}</button>}
         </article>)}
       </div>

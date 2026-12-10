@@ -3323,6 +3323,90 @@
           "intersect": "Intersezione"
         }
       }
+    },
+    "downloads": {
+      "title": "download",
+      "description": "Installa kerCAD sul tuo computer oppure crea il tuo server privato con Docker.",
+      "webAction": "Preferisci il browser? Inizia subito a progettare",
+      "chooseSystem": "Scegli il tuo sistema",
+      "download": "Scarica",
+      "installation": "Come installare",
+      "releaseNotes": "Note di rilascio e tutti i download",
+      "dockerHelp": "Installa Docker",
+      "macosNote": "Se macOS richiede di autorizzare l’app, consulta Impostazioni di Sistema → Privacy e sicurezza dopo aver provato ad aprirla.",
+      "platforms": {
+        "windows": {
+          "title": "Windows",
+          "description": "Il tuo ambiente CAD desktop, senza installare Node.js separatamente.",
+          "choices": {
+            "x64": {
+              "title": "Intel / AMD (x64)",
+              "description": "Per computer Windows con processore Intel o AMD a 64 bit."
+            }
+          },
+          "steps": [
+            "Scarica ed estrai lo ZIP.",
+            "Esegui «kerCAD installer.exe» e segui la procedura di installazione. Apri kerCAD dal menu Start."
+          ]
+        },
+        "macos": {
+          "title": "macOS",
+          "description": "Scegli il download adatto al processore del tuo Mac.",
+          "choices": {
+            "arm64": {
+              "title": "Apple Silicon (ARM64)",
+              "description": "Per Mac con chip della serie M. Richiede macOS 13 o successivo."
+            },
+            "x64": {
+              "title": "Intel (x64)",
+              "description": "Per Mac Intel. Richiede macOS 12 o successivo."
+            }
+          },
+          "steps": [
+            "Scarica ed estrai lo ZIP adatto al tuo Mac.",
+            "Apri «kerCAD.dmg» e trascina kerCAD in Applicazioni.",
+            "Apri kerCAD da Applicazioni."
+          ]
+        },
+        "linux": {
+          "title": "Linux",
+          "description": "Scegli il download adatto al tuo processore. Ogni ZIP include i pacchetti AppImage e DEB.",
+          "choices": {
+            "x64": {
+              "title": "Intel / AMD (x64)",
+              "description": "Per computer Linux con processore Intel o AMD a 64 bit."
+            },
+            "arm64": {
+              "title": "ARM64",
+              "description": "Per dispositivi Linux con processore ARM a 64 bit."
+            }
+          },
+          "steps": [
+            "Scarica ed estrai lo ZIP adatto al tuo processore.",
+            "Su Debian o Ubuntu, installa «kerCAD.deb» con il gestore dei programmi.",
+            "In alternativa, consenti l’esecuzione di «kerCAD.AppImage» come programma nelle proprietà del file, quindi aprilo."
+          ]
+        },
+        "docker": {
+          "title": "Docker",
+          "description": "Esegui kerCAD sul tuo server e accedi dal browser. Richiede Docker Engine o Docker Desktop.",
+          "choices": {
+            "x64": {
+              "title": "Intel / AMD (amd64)",
+              "description": "Per server con processore Intel o AMD a 64 bit."
+            },
+            "arm64": {
+              "title": "ARM64",
+              "description": "Per server con processore ARM a 64 bit, inclusi i computer Apple Silicon con Docker."
+            }
+          },
+          "steps": [
+            "Installa Docker ed estrai lo ZIP adatto all’architettura del tuo server.",
+            "Carica l’immagine compressa inclusa:",
+            "Avvia kerCAD conservando i progetti condivisi in un volume persistente. Poi apri l’indirizzo locale qui sotto oppure usa l’indirizzo IP del tuo server:"
+          ]
+        }
+      }
     }
   }
 }
