@@ -10,11 +10,14 @@ test("challenge editing, progress saves and ZIP exports never retain the author'
   const legacy = { ...createEmptyChallenge(), title: "Tutorial privacy", workspaceDocument: createStarterDocument() };
   const showHierarchy = async () => {
     const editor = page.locator("main.kercad-reference-shell");
-    await expect(editor).not.toHaveAttribute("inert", "", { timeout: 60_000 });
+    // The pre-hydration shell has no inert attribute either. Wait positively
+    // for a mounted control inside the fully loaded, interactive editor.
+    const sidebarControl = page.locator("main.kercad-reference-shell:not([inert]):not([aria-busy='true']) .kercad-sidebar-mode-control");
+    await expect(sidebarControl).toBeVisible({ timeout: 60_000 });
     if (await editor.evaluate((element) => element.classList.contains("sidebar-hidden"))) {
       // The challenge author panel overlaps this control on narrow screens.
       // Use its keyboard action to inspect the canvas without moving the panel.
-      await page.getByRole("button", { name: "Show hierarchy", exact: true }).press("Enter");
+      await sidebarControl.press("Enter");
     }
     await expect(editor).toHaveClass(/sidebar-normal/);
   };
