@@ -29,6 +29,15 @@ To build installers, on the target OS and CPU architecture:
 npm run desktop:package
 ```
 
+The Actions Apple Silicon build uses `macos-15-intel` because hosted ARM64
+runners have repeatedly failed to acquire a machine. Next.js builds with
+host-native tools; `KERCAD_DESKTOP_ARCH=arm64` then replaces the staged macOS
+native packages with ARM64 versions pinned in the root lockfile. The host
+dependencies remain untouched. Every staged `.node` and `.dylib` must contain
+the target Mach-O architecture before electron-builder packages the ARM64 app.
+This verifies binary architecture, not execution on an Apple Silicon Mac;
+launch and CAD behavior still need testing on that hardware.
+
 Outputs go to `dist/desktop`: macOS DMG, Windows NSIS EXE, Linux AppImage/DEB.
 Build outputs are separated into `dist/desktop/current` and `dist/desktop/legacy`.
 Installers use only the application name: `kerCAD.dmg`, `kerCAD.exe`,

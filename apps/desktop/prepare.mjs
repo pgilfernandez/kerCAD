@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import sharp from 'sharp';
+import { retargetDarwinRuntime } from './target-runtime.mjs';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(directory, '../..');
@@ -53,4 +54,8 @@ const iconPlatform = { darwin: 'macos', win32: 'windows', linux: 'linux' }[proce
 await sharp(path.join(root, `apps/web/public/assets/kercad/kercad_app_${iconPlatform}.svg`))
   .resize(1024, 1024, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
   .png().toFile(path.join(staging, 'icons/icon.png'));
-console.log('Desktop staging prepared. Packaging must run on its target OS/architecture.');
+if (process.platform === 'darwin') {
+  const lock = JSON.parse(await readFile(path.join(root, 'package-lock.json'), 'utf8'));
+  await retargetDarwinRuntime(server, lock, process.arch, process.env.KERCAD_DESKTOP_ARCH || process.arch);
+}
+console.log('Desktop staging prepared for its target runtime architecture.');

@@ -16,7 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macOS, arch: arm64, runner: macos-15, variant: current }
+          # Avoid unavailable hosted Apple Silicon runners; retarget native
+          # standalone dependencies before packaging the ARM64 Electron app.
+          - { os: macOS, arch: arm64, runner: macos-15-intel, variant: current }
           - { os: macOS, arch: x64, runner: macos-15-intel, variant: legacy }
           - { os: windows, arch: x64, runner: windows-latest, variant: current }
           - { os: linux, arch: x64, runner: ubuntu-24.04, variant: current }
@@ -26,6 +28,7 @@ jobs:
       KERCAD_COMMIT: ${{ github.sha }}
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       KERCAD_DESKTOP_VARIANT: ${{ matrix.variant }}
+      KERCAD_DESKTOP_ARCH: ${{ matrix.arch }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,7 +42,7 @@ jobs:
         run: npm ci
       - name: Install desktop tools
         run: npm ci --prefix apps/desktop
-      - name: Package for the native architecture
+      - name: Package for the target architecture
         run: npm --prefix apps/desktop run package -- --${{ matrix.arch }}
       - name: Set short artifact revision
         id: revision
