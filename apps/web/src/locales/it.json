@@ -1643,7 +1643,8 @@
     "about2.media.play": "Riproduci {title}",
     "about2.media.pause": "Metti in pausa {title}",
     "about2.media.expand": "Ingrandisci {title}",
-    "about2.media.instructions": "Fai clic per mettere in pausa o riprodurre; fai doppio clic o premi F per ingrandire."
+    "about2.media.instructions": "Fai clic per mettere in pausa o riprodurre; fai doppio clic o premi F per ingrandire.",
+    "rebuild.shellInvalidResult": "Lo svuotamento non ha prodotto un solido cavo valido."
   },
   "content": {
     "about2": {

@@ -1643,7 +1643,8 @@
     "about2.media.play": "Play {title}",
     "about2.media.pause": "Pause {title}",
     "about2.media.expand": "Enlarge {title}",
-    "about2.media.instructions": "Click to pause or play; double-click or press F to enlarge."
+    "about2.media.instructions": "Click to pause or play; double-click or press F to enlarge.",
+    "rebuild.shellInvalidResult": "Shell did not produce a valid hollow solid."
   },
   "content": {
     "about2": {

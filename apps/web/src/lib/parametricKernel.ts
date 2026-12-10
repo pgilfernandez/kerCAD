@@ -879,7 +879,7 @@ function applyShellFeature(brep: Brep, document: ParametricDocument, current: An
     return resolveStoredFace(brep, document, current, stored, feature.name);
   });
   if (faces.length === 0) throw new Error(`${feature.name}: select at least one face to open.`);
-  return resultValue<AnySolid>(brep, shellWithCorners(brep, current, faces as Parameters<Brep["shell"]>[1], feature.thickness, feature.cornerType));
+  return resultValue<AnySolid>(brep, shellWithCorners(brep, current, faces, feature.thickness, feature.cornerType));
 }
 
 function sketchRevolveAxis(sketch: SketchFeature, segmentId: string, featureName: string) {

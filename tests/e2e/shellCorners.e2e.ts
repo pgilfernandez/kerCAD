@@ -41,4 +41,42 @@ describe("Shell corners with the real OpenCascade kernel", () => {
     expect(shellWithCorners(brep, solid, [], 2, "sharp").ok).toBe(false);
     expect(brep.getKernel()).toBe(normal);
   });
+
+  it.each(["rounded", "sharp"] as const)("hollows a box with a blind cylindrical cut using %s corners", (mode) => {
+    const solid = brep.unwrap(brep.cut(brep.box(20, 20, 20), brep.translate(brep.cylinder(5, 20), [10, 10, 10])));
+    const faces = brep.faceFinder().inDirection("Z").when((face) => Math.abs(brep.faceCenter(face)[2] - 20) < 1e-6).findAll(solid);
+    expect(faces).toHaveLength(1);
+    expect(brep.shell(solid, faces, 2).ok).toBe(false);
+    const hollow = brep.unwrap(shellWithCorners(brep, solid, faces, 2, mode));
+    expect(brep.isValid(hollow)).toBe(true);
+    expect(brep.getSolids(hollow)).toHaveLength(2);
+    const expected = mode === "sharp" ? (8000 - Math.PI * 25 * 10) - (16 * 16 * 18 - Math.PI * 49 * 12) : 4418.51307437108;
+    expect(brep.unwrap(brep.measureVolume(hollow))).toBeCloseTo(expected, 4);
+    expect(brep.getBounds(hollow)).toEqual(brep.getBounds(solid));
+    // At the top the 2 mm outer wall and the 2 mm wall around the blind hole
+    // remain, while the region between them is open.
+    for (const [position, material] of [
+      [[1, 10, 19], true], [[16, 10, 19], true],
+      [[17.5, 10, 19], false], [[14, 10, 19], false], [[10, 10, 9], true],
+    ] as const) {
+      const sample = brep.translate(brep.box(0.2, 0.2, 0.2), [position[0] - 0.1, position[1] - 0.1, position[2] - 0.1]);
+      const common = brep.unwrap(brep.intersect(hollow, sample));
+      expect(brep.unwrap(brep.measureVolume(common))).toBeCloseTo(material ? 0.008 : 0, 6);
+    }
+  });
+
+  it.each(["rounded", "sharp"] as const)("recovers %s shells on fused coplanar faces", (mode) => {
+    const solid = brep.unwrap(brep.fuse(brep.box(30, 20, 20), brep.translate(brep.box(20, 30, 20), [15, 0, 0])));
+    const faces = brep.faceFinder().inDirection("Z").when((face) => Math.abs(brep.faceCenter(face)[2] - 20) < 1e-6).findAll(solid);
+    expect(faces.length).toBeGreaterThan(1);
+    const hollow = brep.unwrap(shellWithCorners(brep, solid, faces, 2, mode));
+    expect(brep.isValid(hollow)).toBe(true);
+    expect(brep.unwrap(brep.measureVolume(hollow))).toBeCloseTo(mode === "sharp" ? 6192 : 6176.5486677646195, 4);
+  });
+
+  it("does not expand a partially selected coplanar opening", () => {
+    const solid = brep.unwrap(brep.fuse(brep.box(30, 20, 20), brep.translate(brep.box(20, 30, 20), [15, 0, 0])));
+    const faces = brep.faceFinder().inDirection("Z").when((face) => Math.abs(brep.faceCenter(face)[2] - 20) < 1e-6).findAll(solid);
+    expect(shellWithCorners(brep, solid, [faces[0]], 2).ok).toBe(false);
+  });
 });

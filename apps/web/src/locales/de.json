@@ -1643,7 +1643,8 @@
     "about2.media.play": "{title} abspielen",
     "about2.media.pause": "{title} pausieren",
     "about2.media.expand": "{title} vergrößern",
-    "about2.media.instructions": "Zum Pausieren oder Abspielen klicken; zum Vergrößern doppelklicken oder F drücken."
+    "about2.media.instructions": "Zum Pausieren oder Abspielen klicken; zum Vergrößern doppelklicken oder F drücken.",
+    "rebuild.shellInvalidResult": "Die Aushöhlung hat keinen gültigen Hohlkörper erzeugt."
   },
   "content": {
     "about2": {

@@ -1643,7 +1643,8 @@
     "about2.media.play": "Reproducir {title}",
     "about2.media.pause": "Pausar {title}",
     "about2.media.expand": "Ampliar {title}",
-    "about2.media.instructions": "Pulsa para pausar o reproducir; haz doble clic o pulsa F para ampliar."
+    "about2.media.instructions": "Pulsa para pausar o reproducir; haz doble clic o pulsa F para ampliar.",
+    "rebuild.shellInvalidResult": "El vaciado no ha generado un sólido hueco válido."
   },
   "content": {
     "about2": {

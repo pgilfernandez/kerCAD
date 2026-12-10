@@ -1643,7 +1643,8 @@
     "about2.media.play": "Lire {title}",
     "about2.media.pause": "Mettre {title} en pause",
     "about2.media.expand": "Agrandir {title}",
-    "about2.media.instructions": "Cliquez pour mettre en pause ou lire ; double-cliquez ou appuyez sur F pour agrandir."
+    "about2.media.instructions": "Cliquez pour mettre en pause ou lire ; double-cliquez ou appuyez sur F pour agrandir.",
+    "rebuild.shellInvalidResult": "L’évidement n’a pas produit de solide creux valide."
   },
   "content": {
     "about2": {
