@@ -35,7 +35,6 @@ export default function DownloadsContent() {
 
     <div className="about2-container downloads-content">
       <section className="downloads-intro" aria-labelledby="downloads-title">
-        <span className="downloads-version">kerCAD {DOWNLOAD_VERSION}</span>
         <h1 id="downloads-title">{text.title}</h1>
         <p>{text.description}</p>
         <a className="downloads-web-link" href={`/app?lang=${locale}`}>{text.webAction}<ArrowUpRight size={18} aria-hidden="true" /></a>
@@ -60,6 +59,7 @@ export default function DownloadsContent() {
               {targets.map(({ id: architecture, file }) => {
                 const choice = platform.choices[architecture as keyof typeof platform.choices];
                 return <article className="downloads-option" key={file}>
+                  <span className="downloads-version">kerCAD {DOWNLOAD_VERSION}</span>
                   <h3>{choice.title}</h3>
                   <p>{choice.description}</p>
                   <a className="downloads-button" href={releaseDownloadUrl(file)}><ArrowDownToLine size={19} aria-hidden="true" /><span>{text.download}</span><small>{archiveFormat}</small></a>
