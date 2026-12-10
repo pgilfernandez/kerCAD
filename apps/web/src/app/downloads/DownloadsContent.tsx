@@ -59,8 +59,10 @@ export default function DownloadsContent() {
               {targets.map(({ id: architecture, file }) => {
                 const choice = platform.choices[architecture as keyof typeof platform.choices];
                 return <article className="downloads-option" key={file}>
-                  <span className="downloads-version">kerCAD {DOWNLOAD_VERSION}</span>
-                  <h3>{choice.title}</h3>
+                  <div className="downloads-option-heading">
+                    <h3>{choice.title}</h3>
+                    <span className="downloads-version">kerCAD {DOWNLOAD_VERSION}</span>
+                  </div>
                   <p>{choice.description}</p>
                   <a className="downloads-button" href={releaseDownloadUrl(file)}><ArrowDownToLine size={19} aria-hidden="true" /><span>{text.download}</span><small>{archiveFormat}</small></a>
                 </article>;
